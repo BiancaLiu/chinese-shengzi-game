@@ -142,6 +142,8 @@ button:focus-visible{outline:3px solid var(--chalk);outline-offset:2px}
 .sh .x{float:right;border:0;background:var(--line);color:var(--ink);border-radius:999px;width:40px;height:40px;font-size:20px;cursor:pointer}
 .src{font-size:13px;color:var(--mute);margin-top:22px}
 .src a{color:inherit}
+.src h2{font-size:16px;margin:0 0 6px;color:var(--ink)}.src ul{margin:0 0 8px;padding-left:1.2em}.src li{margin:4px 0}
+.src{border-top:1px solid var(--line);padding-top:14px}
 .loading{padding:40px;text-align:center;color:var(--mute)}
 </style>
 </head>
@@ -161,7 +163,17 @@ button:focus-visible{outline:3px solid var(--chalk);outline-offset:2px}
 <nav class="modes" role="tablist" id="modes"></nav>
 <main>
   <div id="stage"><div class="loading">載入生字資料中…</div></div>
-  <p class="src">生字、注音與語詞資料：<a href="https://leyleyaiink.github.io/kids-chinese/" target="_blank" rel="noopener">國語生字學習站</a>（整理自教育部教育百科生字詞彙表、《國語辭典簡編本》）；字義取自教育部《國語小字典》（創用CC 姓名標示－禁止改作 3.0），其餘約八百字的解釋與例句由本站編寫；圖示為各裝置內建的表情符號。上學期為 115 學年版本，下學期為 114 學年版本，若與手上課本不同，請以課本為準。</p>
+  <section class="src" id="sources" aria-labelledby="srcH">
+    <h2 id="srcH">資料來源</h2>
+    <ul>
+      <li><b>各版本各課生字、注音、語詞</b>：<a href="https://leyleyaiink.github.io/kids-chinese/" target="_blank" rel="noopener">國語生字學習站</a>（作者 leyleyaiink），該站整理自<a href="https://pedia.cloud.edu.tw/" target="_blank" rel="noopener">教育部教育百科</a>的生字詞彙表。上學期為 115 學年版本，下學期為 114 學年版本，若與課本不同，請以課本為準。</li>
+      <li><b>字義</b>：教育部<a href="https://dict.mini.moe.edu.tw/" target="_blank" rel="noopener">《國語小字典》</a>，依<a href="https://creativecommons.org/licenses/by-nd/3.0/tw/" target="_blank" rel="noopener">創用CC 姓名標示－禁止改作 3.0 臺灣</a>授權使用，原文照錄未改寫。</li>
+      <li><b>其餘約 800 字的解釋與例句</b>：本站自行編寫，若有錯誤歡迎回報。</li>
+      <li><b>圖示</b>：各裝置內建的表情符號（emoji）。</li>
+      <li><b>朗讀</b>：裝置內建的語音合成，不是真人錄音。</li>
+    </ul>
+    <p>本遊戲為非官方的學習輔助工具，與南一、康軒、翰林各出版社無關；只收錄單字、注音與常用語詞，不含課文與課本插圖。</p>
+  </section>
 </main>
 <script>
 {
