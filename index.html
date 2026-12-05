@@ -115,6 +115,13 @@ button:focus-visible{outline:3px solid var(--chalk);outline-offset:2px}
 .voice details{margin:0;background:none;border:0;padding:0}.voice summary{font-weight:700}
 @media(max-width:600px){.seg button{padding:6px 11px}.pick{gap:6px 8px}}
 .wz{display:block;font:700 15px "Noto Sans TC";color:var(--red);letter-spacing:.15em;margin-top:-2px}
+.lsh{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;margin:18px 0 8px}
+.lsh .ls{margin:0}
+.play{border:0;border-radius:999px;background:var(--red);color:#fff;font:700 15px "Noto Sans TC";padding:8px 16px;min-height:42px;cursor:pointer}
+.play.on{background:var(--board)}
+.li.playing{border-color:var(--red);box-shadow:0 0 0 3px var(--red) inset;transform:scale(1.04)}
+.li{transition:transform .15s}
+@media(prefers-reduced-motion:reduce){.li{transition:none}.li.playing{transform:none}}
 .src{font-size:13px;color:var(--mute);margin-top:22px}
 .src a{color:inherit}
 .loading{padding:40px;text-align:center;color:var(--mute)}
@@ -164,7 +171,21 @@ function voiceNote(){VOICE=twVoice();const n=$("voice");if(!HASTTS){n.className=
   const ua=navigator.userAgent;const how=/iphone|ipad|ipod|macintosh/i.test(ua)?"iPhone／iPad／Mac：設定 → 輔助使用 → 朗讀內容 → 聲音 → 中文 → 下載「中文（台灣）」，再重新開啟這個網頁。":/android/i.test(ua)?"Android：設定 → 系統 → 語言 → 文字轉語音 → Google 語音服務 → 安裝語音資料 →「中文（台灣）」。":/windows/i.test(ua)?"Windows：設定 → 時間與語言 → 語音 → 新增語音 →「中文（台灣）」，或改用 Edge 瀏覽器（內建台灣語音）。":"請在裝置設定裡安裝「中文（台灣）」語音。";
   n.className="voice warn";n.innerHTML="<details><summary>⚠️ 沒有台灣中文語音，朗讀可能是中國腔或念錯（點我看設定方法）</summary>"+esc(how)+"</details>"}
 try{speechSynthesis.onvoiceschanged=voiceNote}catch(e){}
-function speak(t){if(!HASTTS)return;try{const u=new SpeechSynthesisUtterance(t);VOICE=VOICE||twVoice();if(VOICE){u.voice=VOICE;u.lang=VOICE.lang}else u.lang="zh-TW";u.rate=.8;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+function speak(t,done){if(!HASTTS){if(done)setTimeout(done,600);return}try{const u=new SpeechSynthesisUtterance(t);VOICE=VOICE||twVoice();if(VOICE){u.voice=VOICE;u.lang=VOICE.lang}else u.lang="zh-TW";u.rate=.8;
+  if(done){let fired=false;const fin=()=>{if(fired)return;fired=true;clearTimeout(tm);done()};u.onend=fin;u.onerror=fin;const tm=setTimeout(fin,1500+[...t].length*450)}
+  speechSynthesis.speak(u)}catch(e){if(done)setTimeout(done,600)}}
+function say(t){stopPlay();try{speechSynthesis.cancel()}catch(e){}speak(t)}
+/* 整課播放：依序念「語詞的字」，例如「沙灘的灘」，有上下文破音字才不會念錯 */
+let PLAY=null;
+function stopPlay(){if(!PLAY)return;PLAY.stop=true;try{speechSynthesis.cancel()}catch(e){}document.querySelectorAll(".li.playing").forEach(x=>x.classList.remove("playing"));const b=document.querySelector(".play.on");if(b){b.classList.remove("on");b.textContent=b.dataset.label}PLAY=null}
+function playLesson(btn){const was=PLAY&&PLAY.btn===btn;stopPlay();if(was)return;
+  const cards=[...document.querySelectorAll(`.list[data-lk="${btn.dataset.play}"] .li`)];if(!cards.length)return;
+  const P={btn,stop:false,i:0};PLAY=P;btn.classList.add("on");btn.textContent="■ 停止播放";
+  const step=()=>{if(P.stop)return;cards.forEach(c=>c.classList.remove("playing"));
+    if(P.i>=cards.length){stopPlay();return}
+    const c=cards[P.i++];c.classList.add("playing");try{c.scrollIntoView({block:"nearest",behavior:"smooth"})}catch(e){}
+    const w=c.dataset.say,ch=c.dataset.c;speak(w===ch?ch:w+"的"+ch,()=>setTimeout(step,450))};
+  try{speechSynthesis.cancel()}catch(e){}step()}
 /* ---------- 選單 ---------- */
 function segs(){
   $("segV").innerHTML=Object.entries(VN).map(([k,n])=>`<button data-v="${k}" aria-pressed="${cfg.v===k}">${n}</button>`).join("");
@@ -193,6 +214,7 @@ const wzLine=w=>w.wz?`<span class="wz">${esc(w.wz)}</span>`:"";
 let G=null;const N=10;
 function empty(msg){$("stage").innerHTML=`<div class="card end"><p style="font-size:18px">${msg}</p></div>`}
 function start(){
+  stopPlay();
   $("stage").onclick=null;
   if(!DATA)return;
   if(!lessons().length)return empty("這個年級學期目前沒有資料。");
@@ -223,7 +245,8 @@ function ask(){
   G.opts=opts;G.locked=false;
 }
 $("stage").addEventListener("click",e=>{
-  const s=e.target.closest("[data-say]");if(s)return speak(s.dataset.say);
+  const pb=e.target.closest("[data-play]");if(pb)return playLesson(pb);
+  const s=e.target.closest("[data-say]");if(s)return say(s.dataset.say);
   const o=e.target.closest(".opt");if(o&&G&&!G.locked){G.locked=true;const k=+o.dataset.k,w=G.qs[G.i],ok=G.opts[k].ok;
     document.querySelectorAll(".opt").forEach((b,j)=>{if(G.opts[j].ok)b.classList.add("good")});
     if(ok){G.score+=10;$("fb").innerHTML=`<span style="color:var(--ok)">答對了！「${esc(w.w)}」</span>${wzLine(w)}`;if(mode==="wrong")removeWrong(w)}
@@ -276,7 +299,7 @@ function memGame(){
 }
 function showList(){
   const L=lessons().filter((l,k)=>sel.has(k));if(!L.length)return empty("先在上面點選課次，就能看到生字表。");
-  $("stage").innerHTML=L.map(l=>`<div class="ls">${esc(l.t)}</div><div class="list">${l.c.map(x=>`<div class="li" data-say="${esc(x[2])}"><div class="c kai">${esc(x[0])}</div><div class="z">${esc(x[1])}</div><div class="w">${esc(x[2])}</div></div>`).join("")}</div>`).join("")+`<p class="note">點字卡可以聽語詞發音。</p>`;
+  $("stage").innerHTML=L.map(l=>`<div class="lsh"><div class="ls">${esc(l.t)}</div><button class="play" data-play="${l.i}" data-label="▶ 播放整課生字">▶ 播放整課生字</button></div><div class="list" data-lk="${l.i}">${l.c.map(x=>`<div class="li" data-say="${esc(x[2])}" data-c="${esc(x[0])}"><div class="c kai">${esc(x[0])}</div><div class="z">${esc(x[1])}</div><div class="w">${esc(x[2])}</div></div>`).join("")}</div>`).join("")+`<p class="note">點字卡聽單一語詞；按「播放整課生字」會依序念「語詞的字」，例如「沙灘的灘」，再按一次可停止。</p>`;
 }
 segs();tabs();voiceNote();
 fetch("data.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{DATA=d;segs();chips();start()}).catch(()=>empty("生字資料載入失敗，請重新整理頁面。"));
