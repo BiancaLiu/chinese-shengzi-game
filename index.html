@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="南一版國小五年級上學期國語第1～12課生字練習小遊戲：注音找國字、選注音、語詞補字、翻牌配對、田字格寫字。">
+<meta name="description" content="國小一～六年級國語生字練習小遊戲（南一、康軒、翰林），上下學期各課生字：注音找國字、選注音、語詞補字、翻牌配對、田字格寫字。">
 <meta name="theme-color" content="#1f4d45">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -12,7 +12,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<title>五上生字闖關</title>
+<title>國語生字闖關</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
@@ -102,76 +102,103 @@ button:focus-visible{outline:3px solid var(--chalk);outline-offset:2px}
 .pop{animation:pop .35s}
 @media(prefers-reduced-motion:reduce){.pop{animation:none}.bar i{transition:none}}
 @media(max-width:600px){.sub{font-size:13px;margin:2px 0 8px}.chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-14px;padding:0 14px 4px;scroll-snap-type:x proximity}.chips::-webkit-scrollbar{display:none}.chip{flex:none;scroll-snap-align:start}header{padding-bottom:10px}main{padding-top:12px}.card:has(.write){padding:12px}.q,.write{grid-template-columns:1fr;justify-items:center;text-align:center}.opts{grid-template-columns:repeat(2,minmax(0,1fr))}.mem{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+.pick{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:4px 0 10px}
+.seg{display:inline-flex;background:#ffffff1f;border-radius:999px;padding:3px}
+.seg button{border:0;background:transparent;color:#fff;font:700 15px "Noto Sans TC";padding:6px 14px;min-height:38px;border-radius:999px;cursor:pointer}
+.seg button[aria-pressed=true]{background:#fff;color:#1f4d45}
+.lbl{font-size:13px;opacity:.8;margin-right:2px}
+.voice{font-size:13px;margin:8px 0 0;opacity:.9}
+.voice b{color:var(--chalk)}
+.voice.warn{background:#ffd84a;color:#1b2422;border-radius:10px;padding:8px 12px;opacity:1}
+.voice.warn b{color:#1b2422}
+.voice details{margin:0;background:none;border:0;padding:0}.voice summary{font-weight:700}
+@media(max-width:600px){.seg button{padding:6px 11px}.pick{gap:6px 8px}}
+.wz{display:block;font:700 15px "Noto Sans TC";color:var(--red);letter-spacing:.15em;margin-top:-2px}
+.src{font-size:13px;color:var(--mute);margin-top:22px}
+.src a{color:inherit}
+.loading{padding:40px;text-align:center;color:var(--mute)}
 </style>
 </head>
 <body>
 <header>
-  <div class="top"><h1>五上國語 <span>生字闖關</span></h1><button class="inst" id="installBtn" hidden>📲 安裝到裝置</button></div>
+  <div class="top"><h1>國語 <span>生字闖關</span></h1><button class="inst" id="installBtn" hidden>📲 安裝到裝置</button></div>
   <p id="iosTip" hidden>iPhone／iPad：按 Safari 下方的「分享」→「加入主畫面」，就能像 App 一樣開啟。</p>
-  <p class="sub">南一版第九冊・第 1～12 課　選好要練的課，再挑一種玩法</p>
+  <div class="pick">
+    <div class="seg" id="segV" role="group" aria-label="出版社"></div>
+    <div class="seg" id="segS" role="group" aria-label="學期"></div>
+    <div class="seg" id="segG" role="group" aria-label="年級"></div>
+  </div>
+  <p class="sub" id="sub"></p>
   <div class="chips" id="chips"></div>
+  <p class="voice" id="voice"></p>
 </header>
 <nav class="modes" role="tablist" id="modes"></nav>
 <main>
-  <div id="stage"></div>
-  <details id="editBox">
-    <summary>✏️ 對照課本修改生字表</summary>
-    <p class="note">每行一課：<code>課次|課名|字 注音 語詞,字 注音 語詞…</code>。標「部分核對」的課，請拿課本生字表對一下，增刪後按「儲存」，之後就用你的版本出題（只存在這台裝置的瀏覽器）。</p>
-    <textarea id="ta" spellcheck="false"></textarea>
-    <div class="row" style="justify-content:flex-start"><button class="btn" id="save">儲存</button><button class="btn alt" id="reset">還原預設</button><span class="note" id="saveMsg"></span></div>
-  </details>
+  <div id="stage"><div class="loading">載入生字資料中…</div></div>
+  <p class="src">生字、注音與語詞資料：<a href="https://leyleyaiink.github.io/kids-chinese/" target="_blank" rel="noopener">國語生字學習站</a>（整理自教育部教育百科生字詞彙表、《國語辭典簡編本》）。上學期為 115 學年版本，下學期為 114 學年版本，若與手上課本不同，請以課本為準。</p>
 </main>
 <script>
 {
-const DEF=[
-[1,"幸福筆記本",0,"灘 ㄊㄢ 淨灘,某 ㄇㄡˇ 某天,邁 ㄇㄞˋ 年邁,拖 ㄊㄨㄛ 拖著,疲 ㄆㄧˊ 疲累,倦 ㄐㄩㄢˋ 疲倦,擁 ㄩㄥˇ 擁抱,燦 ㄘㄢˋ 燦爛,恩 ㄣ 感恩,賠 ㄆㄟˊ 賠償,謹 ㄐㄧㄣˇ 謹慎,慎 ㄕㄣˋ 謹慎,焦 ㄐㄧㄠ 焦急"],
-[2,"做人做事做長久",0,"傅 ㄈㄨˋ 師傅,釘 ㄉㄧㄥ 鐵釘,延 ㄧㄢˊ 延長線,遞 ㄉㄧˋ 傳遞,富 ㄈㄨˋ 豐富,穩 ㄨㄣˇ 平穩,序 ㄒㄩˋ 順序,碑 ㄅㄟ 口碑,績 ㄐㄧ 業績,效 ㄒㄧㄠˋ 效率,率 ㄌㄩˋ 效率"],
-[3,"孔雀錯了",0,"評 ㄆㄧㄥˊ 評語,性 ㄒㄧㄥˋ 索性,似 ㄙˋ 相似,卷 ㄐㄩㄢˋ 考卷,楚 ㄔㄨˇ 清楚,簿 ㄅㄨˋ 作文簿,攤 ㄊㄢ 攤開,妒 ㄉㄨˋ 妒忌,慚 ㄘㄢˊ 慚愧,愧 ㄎㄨㄟˋ 慚愧,倚 ㄧˇ 倚靠,毽 ㄐㄧㄢˋ 毽子"],
-[4,"特別的海",1,"乳 ㄖㄨˇ 乳白色,渲 ㄒㄩㄢˋ 渲染,臭 ㄔㄡˋ 臭美,漿 ㄐㄧㄤ 岩漿,泉 ㄑㄩㄢˊ 熱泉,質 ㄓˊ 物質,眺 ㄊㄧㄠˋ 眺望,列 ㄌㄧㄝˋ 排列,羅 ㄌㄨㄛˊ 星羅棋布,耀 ㄧㄠˋ 閃耀,眩 ㄒㄩㄢˋ 目眩神迷,係 ㄒㄧˋ 關係,漲 ㄓㄤˇ 漲潮,殊 ㄕㄨ 特殊,呈 ㄔㄥˊ 呈現,貌 ㄇㄠˋ 面貌"],
-[5,"漫遊花東",1,"駛 ㄕˇ 行駛,陡 ㄉㄡˇ 陡峭,峭 ㄑㄧㄠˋ 陡峭,蕾 ㄌㄟˇ 花蕾,崖 ㄧㄞˊ 斷崖,躍 ㄩㄝˋ 跳躍,燕 ㄧㄢˋ 燕子,凹 ㄠ 凹凸,凸 ㄊㄨ 凸出,坑 ㄎㄥ 坑洞,斧 ㄈㄨˇ 斧頭,臨 ㄌㄧㄣˊ 臨海,縱 ㄗㄨㄥˋ 縱谷,澄 ㄔㄥˊ 澄澈,稻 ㄉㄠˋ 稻田"],
-[6,"護送螃蟹過馬路",0,"綻 ㄓㄢˋ 綻放,暇 ㄒㄧㄚˊ 目不暇給,螃 ㄆㄤˊ 螃蟹,乎 ㄏㄨ 似乎,溝 ㄍㄡ 水溝,蟹 ㄒㄧㄝˋ 螃蟹,墾 ㄎㄣˇ 墾丁,筒 ㄊㄨㄥˇ 手電筒,仿 ㄈㄤˇ 仿相手蟹"],
-[7,"高第的魔法建築",1,"設 ㄕㄜˋ 設計,弧 ㄏㄨˊ 圓弧,杆 ㄍㄢ 欄杆,棟 ㄉㄨㄥˋ 一棟,磁 ㄘˊ 磁磚,鱗 ㄌㄧㄣˊ 鱗片,薑 ㄐㄧㄤ 薑餅屋,霜 ㄕㄨㄤ 糖霜,爪 ㄓㄠˇ 張牙舞爪,聖 ㄕㄥˋ 聖家堂,際 ㄐㄧˋ 天際,瞪 ㄉㄥˋ 目瞪口呆,繪 ㄏㄨㄟˋ 彩繪,玻 ㄅㄛ 玻璃,璃 ㄌㄧˊ 玻璃,遺 ㄧˊ 世界遺產,偉 ㄨㄟˇ 偉大,堅 ㄐㄧㄢ 堅持"],
-[8,"嘗嘗我的家鄉味",0,"鄉 ㄒㄧㄤ 家鄉,撲 ㄆㄨ 相撲,螺 ㄌㄨㄛˊ 螺貝,鮭 ㄍㄨㄟ 鮭魚,葵 ㄎㄨㄟˊ 山葵,鹹 ㄒㄧㄢˊ 鹹水,稠 ㄔㄡˊ 濃稠,瑜 ㄩˊ 瑜伽,缸 ㄍㄤ 大缸,疊 ㄉㄧㄝˊ 疊羅漢,蒜 ㄙㄨㄢˋ 大蒜,椒 ㄐㄧㄠ 辣椒,黏 ㄋㄧㄢˊ 黏黏的"],
-[9,"小小力量將世界照亮",1,"股 ㄍㄨˇ 股東,藉 ㄐㄧㄝˋ 憑藉,訪 ㄈㄤˇ 拜訪,購 ㄍㄡˋ 購買,票 ㄆㄧㄠˋ 鈔票,售 ㄕㄡˋ 銷售,協 ㄒㄧㄝˊ 協助,譯 ㄧˋ 翻譯,局 ㄐㄩˊ 郵局,款 ㄎㄨㄢˇ 存款,挖 ㄨㄚ 挖土,賺 ㄓㄨㄢˋ 賺錢,雜 ㄗㄚˊ 雜貨,鄰 ㄌㄧㄣˊ 鄰居,幣 ㄅㄧˋ 錢幣,夠 ㄍㄡˋ 足夠"],
-[10,"男生說，女生說",0,"閒 ㄒㄧㄢˊ 閒事,罵 ㄇㄚˋ 罵人,究 ㄐㄧㄡˋ 究竟,營 ㄧㄥˊ 陣營,擔 ㄉㄢ 擔心,慰 ㄨㄟˋ 慰問,彆 ㄅㄧㄝˋ 彆扭,扭 ㄋㄧㄡˇ 扭轉,勸 ㄑㄩㄢˋ 規勸,鍋 ㄍㄨㄛ 一鍋湯,繫 ㄒㄧˋ 聯繫,誼 ㄧˊ 情誼,坦 ㄊㄢˇ 坦誠,磊 ㄌㄟˇ 光明磊落"],
-[11,"耶誕禮物",0,"瀑 ㄆㄨˋ 瀑布,垂 ㄔㄨㄟˊ 垂下,財 ㄘㄞˊ 財富,炫 ㄒㄩㄢˋ 炫耀,黯 ㄢˋ 黯然失色,鍊 ㄌㄧㄢˋ 錶鍊,窖 ㄐㄧㄠˋ 地窖,鬍 ㄏㄨˊ 鬍子,掀 ㄒㄧㄢ 掀開,貨 ㄏㄨㄛˋ 百貨公司,司 ㄙ 公司,禱 ㄉㄠˇ 禱告,睜 ㄓㄥ 睜開"],
-[12,"漫遊詩情",0,"鳴 ㄇㄧㄥˊ 鳥鳴,澗 ㄐㄧㄢˋ 山澗,桂 ㄍㄨㄟˋ 桂花,詩 ㄕ 詩人,幽 ㄧㄡ 幽靜,辭 ㄘˊ 辭別,帝 ㄉㄧˋ 白帝城,陵 ㄌㄧㄥˊ 江陵,猿 ㄩㄢˊ 猿猴,啼 ㄊㄧˊ 啼叫,繚 ㄌㄧㄠˊ 繚繞,繞 ㄖㄠˋ 圍繞"]];
+const VN={n:"南一",k:"康軒",h:"翰林"},GN=["一","二","三","四","五","六"];
 const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const toText=L=>L.map(l=>l[0]+"|"+l[1]+(l[2]?"":"（部分核對）")+"|"+l[3]).join("\n");
-function parse(t){return t.split(/\n+/).map(r=>r.trim()).filter(Boolean).map(r=>{const p=r.split("|");if(p.length<3)return null;const part=/部分核對/.test(p[1]);
-return [+p[0]||0,p[1].replace(/（部分核對）/,"").trim(),part?0:1,p.slice(2).join("|")]}).filter(Boolean)}
-let LES=DEF,custom=store.get("w5_custom",null);
-if(custom){const c=parse(custom);if(c.length)LES=c}
-let words=[];
-function build(){words=[];LES.forEach(l=>l[3].split(/[,，]/).forEach(e=>{const [c,z,w]=e.trim().split(/\s+/);if(c&&z)words.push({c,z,w:w||c,l:l[0]})}))}
-build();
-let sel=new Set(store.get("w5_sel",[1,2,3]));
-let wrongBook=store.get("w5_wrong",[]);
-const MODES=[["zy2c","注音找國字"],["c2zy","國字選注音"],["fill","語詞補字"],["mem","翻牌配對"],["write","田字格寫字"],["wrong","錯字本"],["list","生字表"]];
-let mode=store.get("w5_mode","zy2c");
 const $=id=>document.getElementById(id);
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
-const pool=()=>words.filter(w=>sel.has(w.l));
-function speak(t){try{const u=new SpeechSynthesisUtterance(t);u.lang="zh-TW";u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
-function chips(){$("chips").innerHTML=LES.map(l=>`<button class="chip" data-l="${l[0]}" aria-pressed="${sel.has(l[0])}" title="${esc(l[1])}">第${l[0]}課 <small>${esc(l[1])}</small></button>`).join("")+`<button class="chip all" data-l="all" aria-pressed="false">${sel.size===LES.length?"全部取消":"全選"}</button>`}
+let DATA=null;
+let cfg=Object.assign({v:"n",g:5,s:"上"},store.get("sz_cfg",{}));
+let sel=new Set(store.get("sz_sel_"+key(),[0]));
+let wrongBook=store.get("sz_wrong",[]);
+const MODES=[["zy2c","注音找國字"],["c2zy","國字選注音"],["fill","語詞補字"],["mem","翻牌配對"],["write","田字格寫字"],["wrong","錯字本"],["list","生字表"]];
+let mode=store.get("w5_mode","zy2c");
+function key(){return cfg.v+cfg.g+cfg.s}
+function lessons(){if(!DATA)return[];return ((DATA.v[cfg.v]||{})[cfg.s]||[]).map((l,i)=>({i,g:l[0],n:l[1],t:l[2],c:l[3]})).filter(l=>l.g===cfg.g)}
+function short(t){const m=t.match(/^(第.+?課)[:：](.*)$/);return m?[m[1],m[2]]:["",t]}
+function pool(){const out=[];lessons().forEach((l,k)=>{if(sel.has(k))l.c.forEach(x=>out.push({c:x[0],z:x[1],w:x[2],wz:x[3],l:short(l.t)[0]||l.t}))});return out}
+/* ---------- 朗讀：一定要挑台灣中文語音，否則多音字、腔調都會怪 ---------- */
+const TWRE=/zh[-_]TW|zh[-_]Hant|Mei-?Jia|美佳|臺灣|台灣|Taiwan|HsiaoChen|HsiaoYu|Yating|Hanhan|Zhiwei|YunJhe/i;
+let VOICE=null,HASTTS="speechSynthesis" in window;
+function twVoice(){try{const v=speechSynthesis.getVoices();return v.find(x=>/zh[-_]TW/i.test(x.lang)&&/Mei-?Jia|美佳/i.test(x.name))||v.find(x=>/zh[-_]TW/i.test(x.lang)&&/online|natural/i.test(x.name))||v.find(x=>/zh[-_]TW/i.test(x.lang))||v.find(x=>TWRE.test(x.name)&&!/zh[-_](CN|HK)/i.test(x.lang))||null}catch(e){return null}}
+function voiceNote(){VOICE=twVoice();const n=$("voice");if(!HASTTS){n.className="voice warn";n.textContent="這個瀏覽器不支援朗讀，聽語詞按鈕會沒有聲音。";return}
+  if(VOICE){n.className="voice";n.innerHTML="🔈 朗讀語音：<b>"+esc(VOICE.name)+"</b>（台灣中文）";return}
+  const ua=navigator.userAgent;const how=/iphone|ipad|ipod|macintosh/i.test(ua)?"iPhone／iPad／Mac：設定 → 輔助使用 → 朗讀內容 → 聲音 → 中文 → 下載「中文（台灣）」，再重新開啟這個網頁。":/android/i.test(ua)?"Android：設定 → 系統 → 語言 → 文字轉語音 → Google 語音服務 → 安裝語音資料 →「中文（台灣）」。":/windows/i.test(ua)?"Windows：設定 → 時間與語言 → 語音 → 新增語音 →「中文（台灣）」，或改用 Edge 瀏覽器（內建台灣語音）。":"請在裝置設定裡安裝「中文（台灣）」語音。";
+  n.className="voice warn";n.innerHTML="<details><summary>⚠️ 沒有台灣中文語音，朗讀可能是中國腔或念錯（點我看設定方法）</summary>"+esc(how)+"</details>"}
+try{speechSynthesis.onvoiceschanged=voiceNote}catch(e){}
+function speak(t){if(!HASTTS)return;try{const u=new SpeechSynthesisUtterance(t);VOICE=VOICE||twVoice();if(VOICE){u.voice=VOICE;u.lang=VOICE.lang}else u.lang="zh-TW";u.rate=.8;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+/* ---------- 選單 ---------- */
+function segs(){
+  $("segV").innerHTML=Object.entries(VN).map(([k,n])=>`<button data-v="${k}" aria-pressed="${cfg.v===k}">${n}</button>`).join("");
+  $("segG").innerHTML=GN.map((n,i)=>`<button data-g="${i+1}" aria-pressed="${cfg.g===i+1}">${n}</button>`).join("");
+  $("segS").innerHTML=["上","下"].map(s=>`<button data-s="${s}" aria-pressed="${cfg.s===s}">${s}</button>`).join("");
+  $("sub").textContent=`${VN[cfg.v]}版 ${GN[cfg.g-1]}年級${cfg.s}學期（${DATA?DATA.sem[cfg.s]:""}）　點課次可以複選`;
+  document.title=`${GN[cfg.g-1]}${cfg.s}國語生字闖關`;
+}
+function onPick(e){const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.v)cfg.v=b.dataset.v;if(b.dataset.g)cfg.g=+b.dataset.g;if(b.dataset.s)cfg.s=b.dataset.s;
+  store.set("sz_cfg",cfg);sel=new Set(store.get("sz_sel_"+key(),[0]));segs();chips();start()}
+["segV","segG","segS"].forEach(id=>$(id).onclick=onPick);
+function chips(){const L=lessons();
+  $("chips").innerHTML=L.map((l,k)=>{const [a,b]=short(l.t);return `<button class="chip" data-k="${k}" aria-pressed="${sel.has(k)}">${esc(a||b)}${a?` <small>${esc(b)}</small>`:""}</button>`}).join("")+(L.length?`<button class="chip all" data-k="all" aria-pressed="false">${sel.size===L.length?"全部取消":"全選"}</button>`:"")}
 function tabs(){$("modes").innerHTML=MODES.map(m=>`<button class="mode" role="tab" data-m="${m[0]}" aria-selected="${m[0]===mode}">${m[1]}${m[0]==="wrong"&&wrongBook.length?` (${wrongBook.length})`:""}</button>`).join("")}
-$("chips").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;const v=b.dataset.l;
-if(v==="all"){sel=sel.size===LES.length?new Set():new Set(LES.map(l=>l[0]))}else{const n=+v;sel.has(n)?sel.delete(n):sel.add(n)}
-store.set("w5_sel",[...sel]);chips();start()};
+$("chips").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;const v=b.dataset.k,L=lessons();
+  if(v==="all")sel=sel.size===L.length?new Set():new Set(L.map((_,k)=>k));else{const n=+v;sel.has(n)?sel.delete(n):sel.add(n)}
+  store.set("sz_sel_"+key(),[...sel]);chips();start()};
 $("modes").onclick=e=>{const b=e.target.closest(".mode");if(!b)return;mode=b.dataset.m;store.set("w5_mode",mode);tabs();start()};
-function addWrong(w){if(!wrongBook.some(x=>x.c===w.c)){wrongBook.push(w);store.set("w5_wrong",wrongBook);tabs()}}
-function removeWrong(w){const n=wrongBook.length;wrongBook=wrongBook.filter(x=>x.c!==w.c);if(n!==wrongBook.length){store.set("w5_wrong",wrongBook);tabs()}}
+function addWrong(w){if(!wrongBook.some(x=>x.c===w.c)){wrongBook.push({c:w.c,z:w.z,w:w.w,wz:w.wz,l:w.l});store.set("sz_wrong",wrongBook);tabs()}}
+function removeWrong(w){const n=wrongBook.length;wrongBook=wrongBook.filter(x=>x.c!==w.c);if(n!==wrongBook.length){store.set("sz_wrong",wrongBook);tabs()}}
 const TONES=["","ˊ","ˇ","ˋ"];
 function toneVariants(z){const base=z.replace(/[ˊˇˋ˙]/g,"");return TONES.map(t=>base+t).filter(v=>v!==z)}
-let G=null;
-const N=10;
+const blankW=w=>w.w.split(w.c).map(esc).join('<span class="blank">　</span>');
+const wzLine=w=>w.wz?`<span class="wz">${esc(w.wz)}</span>`:"";
+let G=null;const N=10;
 function empty(msg){$("stage").innerHTML=`<div class="card end"><p style="font-size:18px">${msg}</p></div>`}
 function start(){
   $("stage").onclick=null;
+  if(!DATA)return;
+  if(!lessons().length)return empty("這個年級學期目前沒有資料。");
   if(mode==="list")return showList();
   if(mode==="mem")return memGame();
-  let src=mode==="wrong"?wrongBook.slice():pool();
+  const src=mode==="wrong"?wrongBook.slice():pool();
   if(mode!=="wrong"&&!src.length)return empty("先在上面點選要練習的課次喔！");
   if(mode==="wrong"&&!src.length)return empty("錯字本是空的，太棒了！答錯的字會自動收進這裡。");
   const qs=shuffle(src).slice(0,Math.min(N,src.length));
@@ -179,21 +206,18 @@ function start(){
   G.type==="write"?writeQ():ask();
 }
 function hud(){return `<div class="hud"><span>第 <b>${G.i+1}</b> / ${G.qs.length} 題</span><div class="bar"><i style="width:${G.i/G.qs.length*100}%"></i></div><span>得分 <b>${G.score}</b></span></div>`}
+function distractPool(){const p=pool();return p.length>=4?p:p.concat(wrongBook).concat(lessons().flatMap(l=>l.c.map(x=>({c:x[0],z:x[1]}))))}
 function ask(){
-  const w=G.qs[G.i],P=(mode==="wrong"?words:pool()),t=G.type;let opts,html;
+  const w=G.qs[G.i],P=distractPool(),t=G.type;let opts,html;
   if(t==="c2zy"){
     const tv=shuffle(toneVariants(w.z)).slice(0,1);
     const others=shuffle([...new Set(P.map(x=>x.z))].filter(z=>z!==w.z&&!tv.includes(z))).slice(0,3-tv.length);
     opts=shuffle([w.z,...tv,...others]).map(z=>({v:z,ok:z===w.z}));
     html=`<div class="q"><div class="tian kai pop">${esc(w.c)}</div><div><div class="prompt">這個字怎麼念？選出正確的注音</div><div class="word kai">${esc(w.w)}</div><button class="say" data-say="${esc(w.w)}">🔈 聽語詞</button></div></div>`;
   }else{
-    const same=shuffle(P.filter(x=>x.c!==w.c&&x.l===w.l)),rest=shuffle(P.filter(x=>x.c!==w.c&&x.l!==w.l));
-    const ds=[...new Set([...same,...rest].map(x=>x.c))].slice(0,3);
+    const ds=[...new Set(shuffle(P.filter(x=>x.c!==w.c)).map(x=>x.c))].slice(0,3);
     opts=shuffle([w.c,...ds]).map(c=>({v:c,ok:c===w.c}));
-    const bl=w.w.replace(w.c,'<span class="blank">　</span>');
-    html=t==="fill"
-      ?`<div class="q"><div class="tian zy pop">${esc(w.z)}</div><div><div class="prompt">補上缺少的字（第${w.l}課）</div><div class="word kai">${w.w.split(w.c).map(esc).join('<span class="blank">　</span>')}</div><button class="say" data-say="${esc(w.w)}">🔈 聽語詞</button></div></div>`
-      :`<div class="q"><div class="tian zy pop">${esc(w.z)}</div><div><div class="prompt">看注音，找出正確的國字</div><div class="word kai">提示：${w.w.split(w.c).map(esc).join('<span class="blank">　</span>')}</div><button class="say" data-say="${esc(w.w)}">🔈 聽語詞</button></div></div>`;
+    html=`<div class="q"><div class="tian zy pop">${esc(w.z)}</div><div><div class="prompt">${t==="fill"?"補上缺少的字（"+esc(w.l)+"）":"看注音，找出正確的國字"}</div><div class="word kai">${t==="fill"?"":"提示："}${blankW(w)}</div><button class="say" data-say="${esc(w.w)}">🔈 聽語詞</button></div></div>`;
   }
   $("stage").innerHTML=hud()+`<div class="card">${html}<div class="opts">${opts.map((o,k)=>`<button class="opt ${t==="c2zy"?"zy":"kai"}" data-k="${k}">${esc(o.v)}</button>`).join("")}</div><div class="fb" id="fb"></div></div>`;
   G.opts=opts;G.locked=false;
@@ -202,9 +226,9 @@ $("stage").addEventListener("click",e=>{
   const s=e.target.closest("[data-say]");if(s)return speak(s.dataset.say);
   const o=e.target.closest(".opt");if(o&&G&&!G.locked){G.locked=true;const k=+o.dataset.k,w=G.qs[G.i],ok=G.opts[k].ok;
     document.querySelectorAll(".opt").forEach((b,j)=>{if(G.opts[j].ok)b.classList.add("good")});
-    if(ok){G.score+=10;$("fb").innerHTML=`<span style="color:var(--ok)">答對了！${esc(w.c)}（${esc(w.z)}）${esc(w.w)}</span>`;if(mode==="wrong")removeWrong(w)}
-    else{o.classList.add("bad");G.miss.push(w);addWrong(w);$("fb").innerHTML=`<span style="color:var(--red)">再記一次：${esc(w.c)} 念 ${esc(w.z)}，「${esc(w.w)}」</span>`}
-    speak(w.w);setTimeout(next,ok?900:2000);return}
+    if(ok){G.score+=10;$("fb").innerHTML=`<span style="color:var(--ok)">答對了！「${esc(w.w)}」</span>${wzLine(w)}`;if(mode==="wrong")removeWrong(w)}
+    else{o.classList.add("bad");G.miss.push(w);addWrong(w);$("fb").innerHTML=`<span style="color:var(--red)">再記一次：${esc(w.c)} 念 ${esc(w.z)}，「${esc(w.w)}」</span>${wzLine(w)}`}
+    speak(w.w);setTimeout(next,ok?1100:2400);return}
   const a=e.target.closest("[data-act]");if(a)act(a.dataset.act);
 });
 function next(){G.i++;if(G.i>=G.qs.length)return finish();G.type==="write"?writeQ():ask()}
@@ -223,10 +247,10 @@ let ctx,drawing=false;
 function writeQ(){
   const w=G.qs[G.i];
   $("stage").innerHTML=hud()+`<div class="card"><div class="write"><div class="pad"><div class="tian kai" id="ans">${esc(w.c)}</div><canvas id="cv"></canvas></div>
-  <div><div class="prompt">看注音和語詞，在田字格裡寫出這個字</div><div class="hint">${esc(w.z)}</div><div class="word kai">${w.w.split(w.c).map(esc).join('<span class="blank">　</span>')}</div>
+  <div><div class="prompt">看注音和語詞，在田字格裡寫出這個字</div><div class="hint">${esc(w.z)}</div><div class="word kai">${blankW(w)}</div>
   <button class="say" data-say="${esc(w.w)}">🔈 聽語詞</button>
-  <div class="row" style="justify-content:flex-start"><button class="btn alt" data-act="clear">擦掉重寫</button><button class="btn" data-act="show">看答案</button></div>
-  <p class="fb" id="wfb" style="text-align:left"></p><div class="row" id="judge" hidden style="justify-content:flex-start"><button class="btn red" data-act="right">我寫對了 ✓</button><button class="btn alt" data-act="redo">寫錯了，收進錯字本</button></div></div></div></div>`;
+  <div class="row"><button class="btn alt" data-act="clear">擦掉重寫</button><button class="btn" data-act="show">看答案</button></div>
+  <p class="fb" id="wfb"></p><div class="row" id="judge" hidden><button class="btn red" data-act="right">我寫對了 ✓</button><button class="btn alt" data-act="redo">寫錯了，收進錯字本</button></div></div></div></div>`;
   const cv=$("cv"),r=cv.getBoundingClientRect(),d=window.devicePixelRatio||1;cv.width=r.width*d;cv.height=r.height*d;ctx=cv.getContext("2d");ctx.scale(d,d);
   ctx.lineWidth=Math.max(6,r.width/32);ctx.lineCap=ctx.lineJoin="round";ctx.strokeStyle=getComputedStyle(document.body).color;
   const pt=e=>{const b=cv.getBoundingClientRect();return [e.clientX-b.left,e.clientY-b.top]};
@@ -237,7 +261,7 @@ function writeQ(){
 function clearPad(){const cv=$("cv");if(cv)ctx.clearRect(0,0,cv.width,cv.height)}
 function memGame(){
   const P=pool();if(P.length<3)return empty("翻牌配對至少要 3 個生字，請多選幾課。");
-  const pick=shuffle(P).filter((w,i,a)=>a.findIndex(x=>x.z===w.z)===i).slice(0,6);
+  const pick=shuffle(P).filter((w,i,a)=>a.findIndex(x=>x.z===w.z||x.c===w.c)===i).slice(0,6);
   const cards=shuffle(pick.flatMap((w,i)=>[{id:i,t:w.c,zy:0},{id:i,t:w.z,zy:1}]));
   let open=[],moves=0,done=0,lock=false;
   const draw=()=>{$("stage").innerHTML=`<div class="hud"><span>把國字和注音配成一對</span><span>翻牌 <b>${moves}</b> 次・配對 <b>${done}</b>/${pick.length}</span></div><div class="card"><div class="mem">${cards.map((c,k)=>`<button class="mc ${c.zy?"zy":"kai"} ${c.done?"done":c.open?"open":""}" data-mk="${k}" aria-label="${c.open||c.done?esc(c.t):"蓋著的牌"}">${esc(c.t)}</button>`).join("")}</div>
@@ -251,14 +275,11 @@ function memGame(){
     else draw()};
 }
 function showList(){
-  const ls=LES.filter(l=>sel.has(l[0]));if(!ls.length)return empty("先在上面點選課次，就能看到生字表。");
-  $("stage").innerHTML=ls.map(l=>`<div class="ls">第${l[0]}課　${esc(l[1])} <span class="tag ${l[2]?"":"p"}">${l[2]?"已對照教育部生字表":"部分核對，請對照課本"}</span></div><div class="list">${words.filter(w=>w.l===l[0]).map(w=>`<div class="li" data-say="${esc(w.w)}"><div class="c kai">${esc(w.c)}</div><div class="z">${esc(w.z)}</div><div class="w">${esc(w.w)}</div></div>`).join("")}</div>`).join("")+`<p class="note">點字卡可以聽語詞發音（需要裝置支援中文語音）。</p>`;
+  const L=lessons().filter((l,k)=>sel.has(k));if(!L.length)return empty("先在上面點選課次，就能看到生字表。");
+  $("stage").innerHTML=L.map(l=>`<div class="ls">${esc(l.t)}</div><div class="list">${l.c.map(x=>`<div class="li" data-say="${esc(x[2])}"><div class="c kai">${esc(x[0])}</div><div class="z">${esc(x[1])}</div><div class="w">${esc(x[2])}</div></div>`).join("")}</div>`).join("")+`<p class="note">點字卡可以聽語詞發音。</p>`;
 }
-$("ta").value=toText(LES);
-$("save").onclick=()=>{const c=parse($("ta").value);if(!c.length){$("saveMsg").textContent="格式看不懂，請檢查每行的 | 分隔";return}
-  LES=c;store.set("w5_custom",$("ta").value);build();chips();start();$("saveMsg").textContent="已儲存 ✓"};
-$("reset").onclick=()=>{LES=DEF;store.set("w5_custom",null);try{localStorage.removeItem("w5_custom")}catch(e){}$("ta").value=toText(LES);build();chips();start();$("saveMsg").textContent="已還原預設"};
-chips();tabs();start();
+segs();tabs();voiceNote();
+fetch("data.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{DATA=d;segs();chips();start()}).catch(()=>empty("生字資料載入失敗，請重新整理頁面。"));
 let deferred=null;
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e;$("installBtn").hidden=false});
 $("installBtn").onclick=async()=>{if(!deferred)return;deferred.prompt();try{await deferred.userChoice}catch(e){}deferred=null;$("installBtn").hidden=true};

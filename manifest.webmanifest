@@ -1,7 +1,7 @@
 {
-  "name": "五上國語生字闖關",
+  "name": "國語生字闖關",
   "short_name": "生字闖關",
-  "description": "南一版國小五年級上學期國語第1～12課生字練習小遊戲",
+  "description": "國小一～六年級國語生字練習小遊戲（南一、康軒、翰林）",
   "lang": "zh-Hant-TW",
   "start_url": "./",
   "scope": "./",
