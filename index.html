@@ -110,6 +110,7 @@ button:focus-visible{outline:3px solid var(--chalk);outline-offset:2px}
 .lbl{font-size:13px;opacity:.8;margin-right:2px}
 .voice{font-size:13px;margin:8px 0 0;opacity:.9}
 .voice b{color:var(--chalk)}
+.voice select{font:14px "Noto Sans TC";max-width:min(70vw,360px);min-height:34px;border-radius:8px;padding:2px 6px;margin:4px 0}
 .voice.warn{background:#ffd84a;color:#1b2422;border-radius:10px;padding:8px 12px;opacity:1}
 .voice.warn b{color:#1b2422}
 .voice details{margin:0;background:none;border:0;padding:0}.voice summary{font-weight:700}
@@ -165,13 +166,20 @@ function pool(){const out=[];lessons().forEach((l,k)=>{if(sel.has(k))l.c.forEach
 /* ---------- 朗讀：一定要挑台灣中文語音，否則多音字、腔調都會怪 ---------- */
 const TWRE=/zh[-_]TW|zh[-_]Hant|Mei-?Jia|美佳|臺灣|台灣|Taiwan|HsiaoChen|HsiaoYu|Yating|Hanhan|Zhiwei|YunJhe/i;
 let VOICE=null,HASTTS="speechSynthesis" in window;
-function twVoice(){try{const v=speechSynthesis.getVoices();return v.find(x=>/zh[-_]TW/i.test(x.lang)&&/Mei-?Jia|美佳/i.test(x.name))||v.find(x=>/zh[-_]TW/i.test(x.lang)&&/online|natural/i.test(x.name))||v.find(x=>/zh[-_]TW/i.test(x.lang))||v.find(x=>TWRE.test(x.name)&&!/zh[-_](CN|HK)/i.test(x.lang))||null}catch(e){return null}}
+const isTW=x=>/zh[-_]TW/i.test(x.lang)||(TWRE.test(x.name)&&!/zh[-_](CN|HK)|cmn[-_]CN/i.test(x.lang));
+const isZH=x=>/^(zh|cmn|yue)/i.test(x.lang)||/chinese|中文|國語|普通话/i.test(x.name);
+function zhVoices(){try{const v=speechSynthesis.getVoices().filter(isZH);const rank=x=>isTW(x)?(/natural|online|neural/i.test(x.name)?0:1):/HK|yue/i.test(x.lang)?3:2;return v.sort((a,b)=>rank(a)-rank(b))}catch(e){return[]}}
+function twVoice(){const v=zhVoices(),want=store.get("sz_voice","");return v.find(x=>x.name===want)||v.find(isTW)||null}
 function voiceNote(){VOICE=twVoice();const n=$("voice");if(!HASTTS){n.className="voice warn";n.textContent="這個瀏覽器不支援朗讀，聽語詞按鈕會沒有聲音。";return}
-  if(VOICE){n.className="voice";n.innerHTML="🔈 朗讀語音：<b>"+esc(VOICE.name)+"</b>（台灣中文）";return}
-  const ua=navigator.userAgent;const how=/iphone|ipad|ipod|macintosh/i.test(ua)?"iPhone／iPad／Mac：設定 → 輔助使用 → 朗讀內容 → 聲音 → 中文 → 下載「中文（台灣）」，再重新開啟這個網頁。":/android/i.test(ua)?"Android：設定 → 系統 → 語言 → 文字轉語音 → Google 語音服務 → 安裝語音資料 →「中文（台灣）」。":/windows/i.test(ua)?"Windows：設定 → 時間與語言 → 語音 → 新增語音 →「中文（台灣）」，或改用 Edge 瀏覽器（內建台灣語音）。":"請在裝置設定裡安裝「中文（台灣）」語音。";
-  n.className="voice warn";n.innerHTML="<details><summary>⚠️ 沒有台灣中文語音，朗讀可能是中國腔或念錯（點我看設定方法）</summary>"+esc(how)+"</details>"}
+  const vs=zhVoices(),opt=vs.map(x=>`<option value="${esc(x.name)}"${VOICE&&x.name===VOICE.name?" selected":""}>${isTW(x)?"🇹🇼 ":""}${esc(x.name)}</option>`).join("");
+  const picker=vs.length>1?` <select id="vsel" aria-label="朗讀聲音">${opt}</select> <button class="say" id="vtest" type="button" style="color:inherit;border-color:currentColor">試聽</button>`:"";
+  if(VOICE&&isTW(VOICE)){n.className="voice";n.innerHTML="🔈 朗讀聲音："+(picker||"<b>"+esc(VOICE.name)+"</b>")+"（台灣）";}
+  else{const ua=navigator.userAgent;const how=/iphone|ipad|ipod|macintosh/i.test(ua)?"iPhone／iPad／Mac：設定 → 輔助使用 → 朗讀內容 → 聲音 → 中文 → 下載「中文（台灣）」，再重新開啟這個網頁。":/android/i.test(ua)?"Android：用 Chrome 開啟；或到 設定 → 系統 → 語言 → 文字轉語音 → Google 語音服務 → 安裝語音資料 →「中文（台灣）」。":/windows/i.test(ua)?"Windows：最簡單是用 Microsoft Edge 或 Google Chrome 瀏覽器開啟這個網頁（內建台灣口音的語音）；或到 設定 → 時間與語言 → 語音 → 新增語音 →「中文（台灣）」。":"請改用 Chrome 或 Edge 開啟，或在裝置設定裡安裝「中文（台灣）」語音。";
+    n.className="voice warn";n.innerHTML="<details open><summary>⚠️ 這裡找不到台灣口音的語音，念出來會是中國腔或念錯</summary>"+esc(how)+(picker?"<br>目前可用的聲音："+picker:"")+"</details>"}
+  const sl=$("vsel");if(sl)sl.onchange=()=>{store.set("sz_voice",sl.value);voiceNote();say("你好，我們來練習生字。")};
+  const vt=$("vtest");if(vt)vt.onclick=()=>say("沙灘的灘，年邁的邁")}
 try{speechSynthesis.onvoiceschanged=voiceNote}catch(e){}
-function speak(t,done){if(!HASTTS){if(done)setTimeout(done,600);return}try{const u=new SpeechSynthesisUtterance(t);VOICE=VOICE||twVoice();if(VOICE){u.voice=VOICE;u.lang=VOICE.lang}else u.lang="zh-TW";u.rate=.8;
+function speak(t,done){if(!HASTTS){if(done)setTimeout(done,600);return}try{const u=new SpeechSynthesisUtterance(t);VOICE=VOICE||twVoice();if(VOICE){u.voice=VOICE;u.lang=VOICE.lang}else u.lang="zh-TW";u.rate=.85;
   if(done){let fired=false;const fin=()=>{if(fired)return;fired=true;clearTimeout(tm);done()};u.onend=fin;u.onerror=fin;const tm=setTimeout(fin,1500+[...t].length*450)}
   speechSynthesis.speak(u)}catch(e){if(done)setTimeout(done,600)}}
 function say(t){stopPlay();try{speechSynthesis.cancel()}catch(e){}speak(t)}
