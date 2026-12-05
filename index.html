@@ -208,6 +208,8 @@ ol.sum li.reading,.twr.reading{background:light-dark(#fff5cc,#3a3517);border-rad
 .gcol{border-top:5px solid var(--c);background:var(--paper);border-radius:10px;padding:8px;box-shadow:0 0 0 1px var(--line) inset}
 .gct{font-weight:800;color:var(--c);margin-bottom:4px}
 .gcx{font-size:14px;padding:3px 0;border-top:1px dashed var(--line)}.gcx:first-of-type{border-top:0}
+.les{font-size:14px;color:var(--mute);margin:0 0 6px}.les b{color:var(--red)}
+.mex{display:grid;gap:8px}.mx{border:1px dashed var(--line);border-radius:10px;padding:8px 12px;font-size:16px}.mx details{margin:6px 0 0;padding:0;border:0;background:none}.mx summary{color:var(--red);font-size:14px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -235,7 +237,9 @@ ol.sum li.reading,.twr.reading{background:light-dark(#fff5cc,#3a3517);border-rad
       <li><b>字義</b>：教育部<a href="https://dict.mini.moe.edu.tw/" target="_blank" rel="noopener">《國語小字典》</a>，依<a href="https://creativecommons.org/licenses/by-nd/3.0/tw/" target="_blank" rel="noopener">創用CC 姓名標示－禁止改作 3.0 臺灣</a>授權使用，原文照錄未改寫。</li>
       <li><b>其餘約 800 字的解釋與例句</b>：本站自行編寫，若有錯誤歡迎回報。</li>
       <li><b>閩南語</b>：臺羅拼音、解釋、例句與真人錄音（詞條音檔、例句音檔）都取自教育部<a href="https://sutian.moe.edu.tw/" target="_blank" rel="noopener">《臺灣台語常用詞辭典》</a>開放資料（創用CC 姓名標示－禁止改作 3.0 臺灣），原文照錄、錄音未經修改。主題分類與華語對照由本站編寫。</li>
-      <li><b>自然、社會、健康</b>：各單元的重點整理、圖解（流程圖、循環圖、長條圖、分類表）、是非題、情境題、排序與分類題，以及重點名詞與解釋，都由本站依十二年國教課綱的學習主題編寫，不是課本內容；單元名稱與順序可能和各版本課本不同，請以課本為準。</li>
+      <li><b>自然、社會、健康、數學</b>：各單元的重點整理、圖解（流程圖、循環圖、長條圖、分類表）、是非題、情境題、排序與分類題，以及重點名詞與解釋，都由本站依十二年國教課綱的學習主題編寫，不是課本內容；單元名稱與順序可能和各版本課本不同，請以課本為準。</li>
+      <li><b>版本與單元名稱</b>：自然、社會、健康、數學（二、五年級）的南一、康軒、翰林單元名稱，以及閩南語康軒、真平二、五年級的課名，參考各縣市國小公開的 114 學年度課程計畫。閩南語各課詞語是本站依課名主題從教育部辭典挑選，可能和課本不同；康軒二上第 3、4 課的詞語依課本「我會曉講」整理（只收詞語，不含課文）。目前查不到南一、翰林的閩南語版本。</li>
+      <li><b>數學</b>：重點整理、例題與自動出題（計算練習、應用題、觀念判斷）由本站依課綱編寫，數字每次隨機產生。</li>
       <li><b>圖示</b>：各裝置內建的表情符號（emoji）。</li>
       <li><b>朗讀</b>：國語、自然、社會、健康用裝置內建的語音合成，不是真人錄音；閩南語用上面的辭典真人錄音。</li>
     </ul>
@@ -244,7 +248,7 @@ ol.sum li.reading,.twr.reading{background:light-dark(#fff5cc,#3a3517);border-rad
 </main>
 <script>
 {
-const VN={n:"南一",k:"康軒",h:"翰林"},GN=["一","二","三","四","五","六"];
+const VN={n:"南一",k:"康軒",h:"翰林"},TVN={k:"康軒",j:"真平",t:"生活主題"},GN=["一","二","三","四","五","六"];
 const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=id=>document.getElementById(id);
@@ -256,21 +260,26 @@ const wkey=()=>cfg.sub==="zh"?"sz_wrong":"sz_wrong_"+cfg.sub;
 const loadWrong=()=>{const w=store.get(wkey(),[]);return cfg.sub==="zh"?w:w.filter(x=>x&&x.k)};
 let wrongBook=loadWrong();
 const MODES=[["zy2c","注音找國字"],["c2zy","國字選注音"],["fill","語詞補字"],["mem","翻牌配對"],["write","田字格寫字"],["wrong","錯字本"],["list","生字表"]];
-const SUBS={zh:"國語",tw:"閩南語",zr:"自然",sh:"社會",jk:"健康"};
+const SUBS={zh:"國語",tw:"閩南語",zr:"自然",sh:"社會",jk:"健康",ma:"數學"};
 /* 每一科的玩法：依照該科需要設計 */
 const VMODES={
-  tw:[["sum","主題重點"],["lis","聽音選詞"],["pic","看圖說台語"],["h2t","華語→台語"],["rom","臺羅拼讀"],["cloze","例句填空"],["mem","翻牌配對"],["wrong","錯題本"],["list","詞表"]],
+  tw:[["sum","主題重點"],["sce","生活情境"],["lis","聽音選詞"],["pic","看圖說台語"],["h2t","華語→台語"],["rom","臺羅拼讀"],["cloze","例句填空"],["mem","翻牌配對"],["wrong","錯題本"],["list","詞表"]],
   zr:[["sum","重點整理"],["tf","是非判斷"],["sce","實驗情境"],["cls","分類與排序"],["m2t","名詞配對"],["mem","翻牌"],["wrong","錯題本"],["list","名詞表"]],
   sh:[["sum","重點整理"],["tf","是非判斷"],["sce","生活情境"],["ord","時間與順序"],["cls","分類挑戰"],["m2t","名詞配對"],["wrong","錯題本"],["list","名詞表"]],
-  jk:[["sum","重點整理"],["sce","情境挑戰"],["tf","對的做法"],["ord","步驟排序"],["m2t","名詞配對"],["wrong","錯題本"],["list","名詞表"]]};
+  jk:[["sum","重點整理"],["sce","情境挑戰"],["tf","對的做法"],["ord","步驟排序"],["m2t","名詞配對"],["wrong","錯題本"],["list","名詞表"]],
+  ma:[["sum","重點整理"],["calc","計算練習"],["word","應用題"],["tf","觀念判斷"],["m2t","名詞配對"],["wrong","錯題本"],["list","名詞表"]]};
 const modesFor=()=>cfg.sub==="zh"?MODES:VMODES[cfg.sub];
 const mkey=()=>cfg.sub==="zh"?"w5_mode":"sz_mode_"+cfg.sub;
 let mode=store.get(mkey(),"zy2c");if(!modesFor().some(m=>m[0]===mode))mode=modesFor()[0][0];
 let VOC=null;
 let AUTO=store.get("sz_auto",true);
 function autoUI(){const b=$("autoBtn");if(!b)return;b.setAttribute("aria-pressed",AUTO);b.textContent="🔊 自動發音："+(AUTO?"開":"關")}
-function key(){return cfg.sub==="zh"?cfg.v+cfg.g+cfg.s:cfg.sub+cfg.g+(cfg.sub==="tw"?"":cfg.s)}
-function lessons(){if(cfg.sub!=="zh"){if(!VOC)return[];if(cfg.sub==="tw")return VOC.tw.filter(x=>x[0]===cfg.g).map((x,i)=>({i,t:x[1],c:x[2]}));return (((VOC[cfg.sub]||{})[cfg.g]||{})[cfg.s]||[]).map((x,i)=>({i,t:x[0],c:x[1]}))}
+function key(){if(cfg.sub==="tw"&&twPub())return "tw"+twV()+cfg.g+(twV()==="t"?"":cfg.s);return cfg.sub==="zh"?cfg.v+cfg.g+cfg.s:cfg.sub+(typeof pubOf==="function"&&pubOf()?cfg.v:"")+cfg.g+(cfg.sub==="tw"?"":cfg.s)}
+function twPub(){try{return VOC&&VOC.twpub&&VOC.twpub[cfg.g]||null}catch(e){return null}}function twV(){return TVN[cfg.tv]?cfg.tv:"k"}
+function pubOf(){try{return VOC&&VOC.pub&&VOC.pub[cfg.sub]&&VOC.pub[cfg.sub][cfg.g]||null}catch(e){return null}}
+function lessons(){if(cfg.sub!=="zh"){if(!VOC)return[];if(cfg.sub==="tw"&&twPub()&&twV()!=="t")return (((twPub()[twV()]||{})[cfg.s])||[]).map((x,i)=>({i,t:x[0],c:x[1],meta:x[2]||null}));if(cfg.sub==="tw")return VOC.tw.filter(x=>x[0]===cfg.g).map((x,i)=>({i,t:x[1],c:x[2],meta:x[3]||null}));
+  const P=pubOf();if(P){const M=VOC.mod[cfg.sub];return ((P[cfg.v]||{})[cfg.s]||[]).map((u,i)=>{const c=[];u[2].forEach(k=>(M[k].W||[]).forEach(w=>{if(!c.some(x=>x[0]===w[0]))c.push([w[0],w[1],w[2]])}));return {i,t:u[0],les:u[1],mods:u[2],c}})}
+  if(cfg.sub==="ma")return[];return (((VOC[cfg.sub]||{})[cfg.g]||{})[cfg.s]||[]).map((x,i)=>({i,t:x[0],c:x[1]}))}
   if(!DATA)return[];return ((DATA.v[cfg.v]||{})[cfg.s]||[]).map((l,i)=>({i,g:l[0],n:l[1],t:l[2],c:l[3]})).filter(l=>l.g===cfg.g)}
 function short(t){const m=t.match(/^(第.+?課)[:：](.*)$/);return m?[m[1],m[2]]:["",t]}
 function pool(){const out=[];lessons().forEach((l,k)=>{if(sel.has(k))l.c.forEach(x=>out.push({c:x[0],z:x[1],w:x[2],wz:x[3],e:x[4]||"",l:short(l.t)[0]||l.t}))});return out}
@@ -308,9 +317,9 @@ function playLesson(btn){const was=PLAY&&PLAY.btn===btn;stopPlay();if(was)return
 /* ---------- 選單 ---------- */
 function segs(){
   $("segSub").innerHTML=Object.entries(SUBS).map(([k,n])=>`<button data-sub="${k}" aria-pressed="${cfg.sub===k}">${n}</button>`).join("");
-  const zh=cfg.sub==="zh";$("h1s").textContent=zh?"國語生字":SUBS[cfg.sub];$("segV").hidden=!zh;$("segS").hidden=cfg.sub==="tw";
-  if(!zh){$("sub").textContent=cfg.sub==="tw"?`閩南語 ${GN[cfg.g-1]}年級・生活主題常用詞・教育部辭典真人錄音　點主題可以複選`:`${SUBS[cfg.sub]} ${GN[cfg.g-1]}年級${cfg.s}學期・先看重點整理，再用適合這一科的題型練習　點單元可以複選`;document.title=`${SUBS[cfg.sub]}闖關`}
-  $("segV").innerHTML=Object.entries(VN).map(([k,n])=>`<button data-v="${k}" aria-pressed="${cfg.v===k}">${n}</button>`).join("");
+  const zh=cfg.sub==="zh";$("h1s").textContent=zh?"國語生字":SUBS[cfg.sub];const tp=cfg.sub==="tw"&&twPub();$("segV").hidden=!(zh||pubOf()||tp);$("segS").hidden=cfg.sub==="tw"&&!(tp&&twV()!=="t");
+  if(!zh){$("sub").textContent=tp&&twV()!=="t"?`${TVN[twV()]}版 閩南語 ${GN[cfg.g-1]}年級${cfg.s}學期・依課名主題整理常用詞（詞語可能和課本不同）・教育部辭典真人錄音　點課次可以複選`:cfg.sub==="tw"?`閩南語 ${GN[cfg.g-1]}年級・生活主題常用詞・教育部辭典真人錄音　點主題可以複選`:(pubOf()?VN[cfg.v]+"版 ":"")+`${SUBS[cfg.sub]} ${GN[cfg.g-1]}年級${cfg.s}學期・先看重點整理，再用適合這一科的題型練習　點單元可以複選`;document.title=`${SUBS[cfg.sub]}闖關`}
+  $("segV").innerHTML=tp?Object.entries(TVN).map(([k,n])=>`<button data-tv="${k}" aria-pressed="${twV()===k}">${n}</button>`).join(""):Object.entries(VN).map(([k,n])=>`<button data-v="${k}" aria-pressed="${cfg.v===k}">${n}</button>`).join("");
   $("segG").innerHTML=GN.map((n,i)=>`<button data-g="${i+1}" aria-pressed="${cfg.g===i+1}">${n}</button>`).join("");
   $("segS").innerHTML=["上","下"].map(s=>`<button data-s="${s}" aria-pressed="${cfg.s===s}">${s}</button>`).join("");
   if(zh)$("sub").textContent=`${VN[cfg.v]}版 ${GN[cfg.g-1]}年級${cfg.s}學期（${DATA?DATA.sem[cfg.s]:""}）　點課次可以複選`;
@@ -318,7 +327,7 @@ function segs(){
 }
 function onPick(e){const b=e.target.closest("button");if(!b)return;
   if(b.dataset.sub){cfg.sub=b.dataset.sub;mode=store.get(mkey(),modesFor()[0][0]);if(!modesFor().some(m=>m[0]===mode))mode=modesFor()[0][0];wrongBook=loadWrong();tabs();if(cfg.sub!=="zh")loadVoc()}
-  if(b.dataset.v)cfg.v=b.dataset.v;if(b.dataset.g)cfg.g=+b.dataset.g;if(b.dataset.s)cfg.s=b.dataset.s;
+  if(b.dataset.v)cfg.v=b.dataset.v;if(b.dataset.tv)cfg.tv=b.dataset.tv;if(b.dataset.g)cfg.g=+b.dataset.g;if(b.dataset.s)cfg.s=b.dataset.s;
   store.set("sz_cfg",cfg);sel=new Set(store.get("sz_sel_"+key(),[0]));segs();chips();start()}
 ["segSub","segV","segG","segS"].forEach(id=>$(id).onclick=onPick);
 function chips(){const L=lessons();
@@ -446,7 +455,7 @@ segs();tabs();voiceNote();autoUI();$("autoBtn").onclick=()=>{AUTO=!AUTO;store.se
 $("stage").addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches("[data-card],[data-vcard]")){e.preventDefault();e.target.click()}});
 
 /* ---------- 閩南語／自然／社會／健康：各科有自己的玩法 ---------- */
-function loadVoc(){if(VOC)return Promise.resolve(VOC);return fetch("vocab.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{VOC=d;sel=new Set(store.get("sz_sel_"+key(),[0]));chips();start();return d}).catch(()=>empty("資料載入失敗，請重新整理頁面。"))}
+function loadVoc(){if(VOC)return Promise.resolve(VOC);return fetch("vocab.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{VOC=d;segs();sel=new Set(store.get("sz_sel_"+key(),[0]));chips();start();return d}).catch(()=>empty("資料載入失敗，請重新整理頁面。"))}
 const twSub=()=>cfg.sub==="tw";
 const unitWord=()=>twSub()?"主題":"單元";
 function vItems(x,l){return twSub()?{t:x[0],r:x[1],m:x[2],d:x[3],x:x[4],e:x[5]||"",id:x[6]?"w/"+x[6]:"",sid:x[7]?"s/"+x[7]:"",l}:{t:x[0],r:"",m:x[1],d:"",x:"",e:x[2]||"",l}}
@@ -454,7 +463,116 @@ function vPool(){const out=[];lessons().forEach((l,k)=>{if(sel.has(k))l.c.forEac
 function vAll(){const out=[];lessons().forEach(l=>l.c.forEach(x=>out.push(vItems(x,l.t))));return out}
 function exParts(x){const m=String(x||"").match(/￹(.*?)￺(.*?)￻(.*)/);return m?{h:m[1],r:m[2].trim(),c:m[3]}:null}
 const twFace=w=>`<span class="kai" style="font-size:1.15em">${esc(w.t)}</span><span class="rom">${esc(w.r)}</span>`;
-const exOf=l=>((VOC.ex||{})[cfg.sub]||{})[`${cfg.g}|${cfg.s}|${l.t}`]||null;
+/* ---------- 數學自動出題 ---------- */
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pickOne=a=>a[Math.floor(Math.random()*a.length)];
+const gcd=(a,b)=>b?gcd(b,a%b):a, lcm=(a,b)=>a/gcd(a,b)*b;
+const fstr=(n,d)=>{if(d<0){n=-n;d=-d}const g=gcd(Math.abs(n),d);n/=g;d/=g;return d===1?String(n):n>d?`${Math.floor(n/d)} 又 ${n%d}/${d}`:`${n}/${d}`};
+const fx=(n,d)=>fstr(n,d);
+const dec=(x,p=3)=>String(+x.toFixed(p));
+/* 產生四選一題：wr 是可能的錯誤答案，不足的自動補 */
+function MQ(s,a,wr,why,near){a=String(a);const set=new Set([a]),o=[];
+  for(const w of wr){const t=String(w);if(t&&!set.has(t)&&!/NaN|undefined|Infinity|^0\//.test(t)){set.add(t);o.push(t)}if(o.length===3)break}
+  let k=0;const num=/^-?\d+(\.\d+)?$/.test(a);while(o.length<3&&k<80){k++;let tt;if(num){const t=+a+R(-5,5)*(Number.isInteger(+a)?1:0.1);tt=String(+t.toFixed(3))}else{let j=0;tt=a.replace(/\d+/g,m=>j++===0||Math.random()<.3?String(Math.max(1,+m+pickOne([-2,-1,1,2]))):m)}if(!set.has(tt)&&!(+tt<0)&&!/^0\//.test(tt)){set.add(tt);o.push(tt)}}
+  return{k:"sce",s,a,o,why,math:1}}
+const GEN={
+DECAS:t=>{const a=R(100,9999)/1000,b=R(10,999)/100;if(t==="word"){const x=R(120,980)/100,y=R(50,x*100-10)/100;return MQ(`水壺裡有 ${x} 公升的水，喝掉 ${y} 公升，還剩幾公升？`,dec(x-y),[dec(x+y),dec(x-y+0.1),dec(x-y-0.01)],`${x} − ${y} = ${dec(x-y)}（小數點對齊再減）`)}
+  const m=pickOne([0,1,2]);if(m===0)return MQ(`${a} + ${b} = ？`,dec(a+b),[dec(a+b+0.1),dec(a+b-0.01),dec(a*1+b*10)],`小數點對齊：${a} + ${b} = ${dec(a+b)}`);
+  if(m===1){const big=Math.max(a,b),sm=Math.min(a,b);return MQ(`${big} − ${sm} = ？`,dec(big-sm),[dec(big-sm+0.1),dec(big-sm-0.01),dec(big+sm)],`小數點對齊再減：${dec(big-sm)}`)}
+  const x=R(1000,9999)/1000;return MQ(`${x} 用四捨五入取到十分位約是多少？`,dec(Math.round(x*10)/10,1),[dec(Math.floor(x*10)/10,1)===dec(Math.round(x*10)/10,1)?dec(Math.floor(x*10)/10+0.1,1):dec(Math.floor(x*10)/10,1),dec(Math.round(x*100)/100,2),dec(Math.round(x),0)],`看百分位：${x} ≈ ${dec(Math.round(x*10)/10,1)}`)},
+FACTOR:t=>{if(t==="word"){const a=pickOne([12,18,24,30,36]),b=pickOne([8,12,16,20,24,27,45]);const g=gcd(a,b);return MQ(`有 ${a} 顆蘋果和 ${b} 顆橘子，要平分給小朋友，兩種都剛好分完，最多可以分給幾人？`,g,[a*b/g,g*2,Math.min(a,b)],`求 ${a} 和 ${b} 的最大公因數：${g}`)}
+  const m=R(0,2),n=pickOne([12,16,18,20,24,28,30,36,40,42,48]);const fs=[];for(let i=1;i<=n;i++)if(n%i===0)fs.push(i);
+  if(m===0){const ok=pickOne(fs.filter(x=>x>1&&x<n));const no=[];for(let i=2;i<n;i++)if(n%i)no.push(i);const w=no.sort(()=>Math.random()-.5).slice(0,3);return MQ(`下面哪一個是 ${n} 的因數？`,ok,w,`${n} ÷ ${ok} = ${n/ok}，可以整除`)}
+  if(m===1)return MQ(`${n} 有幾個因數？`,fs.length,[fs.length+1,fs.length-1,fs.length+2],`${n} 的因數：${fs.join("、")}`);
+  const a=pickOne([12,18,24,30,36,42]),b=pickOne([8,15,16,20,27,28,45]);const g=gcd(a,b);return MQ(`${a} 和 ${b} 的最大公因數是？`,g,[a*b/g,g*2,g===1?3:1],`公因數中最大的是 ${g}`)},
+MULTIPLE:t=>{if(t==="word"){const a=pickOne([3,4,6,8,10,12]),b=pickOne([4,5,6,9,15]);const l=lcm(a,b);return MQ(`公車 A 每 ${a} 分鐘一班，公車 B 每 ${b} 分鐘一班，兩車同時發車後，至少幾分鐘後會再同時發車？`,l,[a*b===l?l*2:a*b,a+b,Math.max(a,b)],`求 ${a} 和 ${b} 的最小公倍數：${l}`)}
+  const m=R(0,2);if(m===0){const k=pickOne([2,5,10]);const ans=k*R(11,99);const w=[];while(w.length<3){const x=R(101,999);if(x%k)w.push(x)}return MQ(`下面哪一個是 ${k} 的倍數？`,ans,w,k===2?"個位是 0、2、4、6、8":k===5?"個位是 0 或 5":"個位是 0")}
+  if(m===1){const n=R(3,12),i=R(3,9);return MQ(`${n} 的第 ${i} 個倍數是多少？`,n*i,[n*(i+1),n+i,n*(i-1)],`${n} × ${i} = ${n*i}`)}
+  const a=pickOne([4,6,8,9,10,12]),b=pickOne([3,5,6,8,15]);const l=lcm(a,b);return MQ(`${a} 和 ${b} 的最小公倍數是？`,l,[a*b===l?l*2:a*b,gcd(a,b),l+a],`公倍數中最小的是 ${l}`)},
+FRACEQ:t=>{const m=R(0,2),d=pickOne([3,4,5,6,8,9,10,12]),n=R(1,d-1),k=R(2,5);
+  if(m===0)return MQ(`${n*k}/${d*k} 約成最簡分數是？`,fx(n,d),[`${n*k/ (gcd(n*k,d*k)>2?2:1)}/${d*k/(gcd(n*k,d*k)>2?2:1)}`,`${n+1}/${d}`,`${n}/${d+1}`].filter(x=>x!==fx(n,d)),`分子分母同除以 ${gcd(n*k,d*k)}`);
+  if(m===1)return MQ(`${n}/${d} = □/${d*k}，□ 是多少？`,n*k,[n+k,n*k+1,d*k-n],`分母乘 ${k}，分子也乘 ${k}`);
+  const d2=pickOne([3,4,5,6,8]),n2=R(1,d2-1);const v1=n/d,v2=n2/d2;const ans=v1>v2?`${n}/${d}`:`${n2}/${d2}`;if(v1===v2)return MQ(`${n}/${d} 和 ${n*2}/${d*2} 哪一個比較大？`,"一樣大",[`${n}/${d}`,`${n*2}/${d*2}`,"無法比較"],"擴分前後大小不變");
+  return MQ(`${n}/${d} 和 ${n2}/${d2}，哪一個比較大？`,ans,[ans===`${n}/${d}`?`${n2}/${d2}`:`${n}/${d}`,"一樣大","無法比較"],`通分成分母 ${lcm(d,d2)} 再比分子`)},
+FRACAS:t=>{const d1=pickOne([2,3,4,5,6]),d2=pickOne([3,4,6,8,10].filter(x=>x!==d1)),n1=R(1,d1-1),n2=R(1,d2-1),L=lcm(d1,d2);
+  if(t==="word")return MQ(`媽媽買了 ${n1}/${d1} 公斤的糖，又買了 ${n2}/${d2} 公斤，一共買了幾公斤？`,fx(n1*L/d1+n2*L/d2,L),[`${n1+n2}/${d1+d2}`,fx(Math.abs(n1*L/d1-n2*L/d2),L)||"0",fx(n1*L/d1+n2*L/d2+1,L)],`通分成分母 ${L}：${n1*L/d1}/${L} + ${n2*L/d2}/${L}`);
+  if(Math.random()<.5)return MQ(`${n1}/${d1} + ${n2}/${d2} = ？`,fx(n1*L/d1+n2*L/d2,L),[`${n1+n2}/${d1+d2}`,fx(n1*L/d1+n2*L/d2+1,L),fx(n1*L/d1+n2*L/d2,L*2)],`通分成分母 ${L} 再相加，最後約分`);
+  const a=n1/d1,b=n2/d2;const[x,y]=a>=b?[[n1,d1],[n2,d2]]:[[n2,d2],[n1,d1]];const v=x[0]*L/x[1]-y[0]*L/y[1];return MQ(`${x[0]}/${x[1]} − ${y[0]}/${y[1]} = ？`,v?fx(v,L):"0",[`${Math.abs(x[0]-y[0])}/${Math.abs(x[1]-y[1])||1}`,fx(v+1,L),fx(v+2,L)],`通分成分母 ${L} 再相減`)},
+POLYGON:t=>{const m=R(0,2);if(m===0){const a=R(30,90),b=R(20,150-a);return MQ(`三角形兩個角是 ${a} 度和 ${b} 度，第三個角是幾度？`,180-a-b,[360-a-b,180-a,a+b],`三角形內角和 180 度：180 − ${a} − ${b}`)}
+  if(m===1){const n=R(5,8);return MQ(`${n} 邊形的內角和是幾度？`,(n-2)*180,[n*180,(n-1)*180,(n-3)*180],`(${n} − 2) × 180 = ${(n-2)*180}`)}
+  const a=R(2,6),b=R(3,8);const ok=R(Math.abs(a-b)+1,a+b-1);return MQ(`兩邊長 ${a} 公分和 ${b} 公分，第三邊可以是幾公分？`,ok,[a+b,a+b+2,Math.abs(a-b)].filter(x=>x>0),`第三邊要小於 ${a+b}、大於 ${Math.abs(a-b)}`)},
+SECTOR:t=>{const f=pickOne([[1,2],[1,3],[1,4],[1,6],[3,4],[2,3],[1,8],[5,6]]);const ang=360*f[0]/f[1];if(Math.random()<.5)return MQ(`${f[0]}/${f[1]} 圓的圓心角是幾度？`,ang,[180*f[0]/f[1],ang+30,360-ang],`360 × ${f[0]}/${f[1]} = ${ang}`);
+  return MQ(`圓心角 ${ang} 度的扇形是幾分之幾圓？`,`${f[0]}/${f[1]}`,[`${f[1]}/${f[0]}`,fx(ang,180),`1/${f[1]+1}`],`${ang} ÷ 360 = ${f[0]}/${f[1]}`)},
+SYMM:t=>{const s=pickOne([["正方形",4],["長方形",2],["正三角形",3],["正六邊形",6],["等腰三角形",1],["菱形",2],["正五邊形",5]]);if(Math.random()<.6)return MQ(`${s[0]}有幾條對稱軸？`,s[1],[s[1]+1,s[1]*2,s[1]===1?0:s[1]-1],`${s[0]}有 ${s[1]} 條對稱軸`);
+  return MQ("下面哪一個「不是」線對稱圖形？","一般的平行四邊形",["正方形","圓","等腰三角形"],"一般的平行四邊形對摺不能完全疊合")},
+ARITH:t=>{const m=R(0,3);if(t==="word"){const p=R(15,60),n=R(3,9),c=R(5,20);return MQ(`一本筆記本 ${p} 元，買 ${n} 本，再買一枝 ${c} 元的筆，一共多少元？`,p*n+c,[(p+c)*n,p*n-c,p+n+c],`${p} × ${n} + ${c} = ${p*n+c}`)}
+  if(m===0){const a=R(20,90),b=R(2,9),c=R(2,9);return MQ(`${a} − ${b} × ${c} = ？`,a-b*c,[(a-b)*c,a-b+c,a-b*c+10],"先乘後減")}
+  if(m===1){const a=R(2,9),b=R(10,40),c=R(2,9);return MQ(`${a} × (${b} + ${c}) = ？`,a*(b+c),[a*b+c,a*b*c,a+b+c],"先算括號")}
+  if(m===2){const a=pickOne([25,50,125]),b=pickOne([4,8,12,16]);return MQ(`${a} × ${b} = ？（可用分配律）`,a*b,[a*b+a,a*b-10,a*(b+1)],`拆開計算：${a} × ${b} = ${a*b}`)}
+  const xs=[R(60,100),R(60,100),R(60,100)];const s=xs[0]+xs[1]+xs[2];const k=s%3;xs[2]-=k;return MQ(`三次考試 ${xs.join("、")} 分，平均幾分？`,(s-k)/3,[(s-k)/3+1,(s-k)/2,s-k],`(${xs.join(" + ")}) ÷ 3`)},
+AREA:t=>{const m=R(0,2),b=R(4,15),h=R(3,12);if(m===0)return MQ(`平行四邊形底 ${b} 公分、高 ${h} 公分，面積是多少平方公分？`,b*h,[b*h/2,(b+h)*2,b+h],`底 × 高 = ${b} × ${h}`);
+  if(m===1){const bb=b%2?b+1:b;return MQ(`三角形底 ${bb} 公分、高 ${h} 公分，面積是多少平方公分？`,bb*h/2,[bb*h,bb+h,bb*h/4],`底 × 高 ÷ 2 = ${bb} × ${h} ÷ 2`)}
+  const u=R(3,9),d=u+2*R(1,4),hh=R(2,8);return MQ(`梯形上底 ${u}、下底 ${d}、高 ${hh} 公分，面積是多少平方公分？`,(u+d)*hh/2,[(u+d)*hh,u*d*hh/2,(u+d+hh)],`(上底 + 下底) × 高 ÷ 2`)},
+SOLID:t=>{const n=R(3,8),nm=["","","","三","四","五","六","七","八"][n];if(Math.random()<.5){const q=pickOne(["面","頂點","邊"]);const a=q==="面"?n+2:q==="頂點"?2*n:3*n;return MQ(`${nm}角柱有幾個${q}？`,a,[n+1,2*n+2,3*n-1,n].filter(x=>x!==a),`${nm}角柱：面 ${n+2}、頂點 ${2*n}、邊 ${3*n}`)}
+  const q=pickOne(["面","頂點","邊"]);const a=q==="邊"?2*n:n+1;return MQ(`${nm}角錐有幾個${q}？`,a,[n,2*n+1,3*n,n+2].filter(x=>x!==a),`${nm}角錐：面 ${n+1}、頂點 ${n+1}、邊 ${2*n}`)},
+VOLUME:t=>{const a=R(2,12),b=R(2,10),c=R(2,10);if(Math.random()<.6)return MQ(`長 ${a}、寬 ${b}、高 ${c} 公分的長方體，體積是多少立方公分？`,a*b*c,[(a*b+b*c+a*c)*2,a+b+c,a*b*c+a*b],`長 × 寬 × 高`);
+  const s=R(2,9);return MQ(`邊長 ${s} 公分的正方體，體積是多少立方公分？`,s*s*s,[s*s*6,s*3,s*s],`${s} × ${s} × ${s}`)},
+FRACMUL:t=>{const m=R(0,2),d=pickOne([3,4,5,6,8]),n=R(1,d-1);if(m===0){const w=d*R(2,9);return MQ(`${w} × ${n}/${d} = ？`,w*n/d,[w*d/n,w*n,w/d],`${w} ÷ ${d} × ${n}`)}
+  if(m===1){const d2=pickOne([2,3,4,5]),n2=R(1,d2-1);return MQ(`${n}/${d} × ${n2}/${d2} = ？`,fx(n*n2,d*d2),[`${n+n2}/${d+d2}`,fx(n*d2,d*n2),fx(n*n2+1,d*d2)],"分子乘分子、分母乘分母，再約分")}
+  const k=R(2,5);return MQ(`${n}/${d} ÷ ${k} = ？`,fx(n,d*k),[fx(n*k,d),`${n}/${d+k}`,fx(n,d*k+1)],`分母乘 ${k}`)},
+CAPACITY:t=>{const m=R(0,2);if(m===0){const l=R(1,9),ml=R(1,9)*100;return MQ(`${l} 公升 ${ml} 毫公升 = 幾毫公升？`,l*1000+ml,[l*100+ml,l*1000+ml/10,l+ml],"1 公升 = 1000 毫公升")}
+  if(m===1){const a=R(5,20),b=R(5,15),c=R(5,10);return MQ(`水箱內部長 ${a}、寬 ${b}、高 ${c} 公分，容積是多少毫公升？`,a*b*c,[a*b*c*10,a*b*c/10,a+b+c],"1 立方公分 = 1 毫公升")}
+  const before=R(200,500),after=before+R(20,90);return MQ(`量杯水位 ${before} 毫公升，放入石頭後變成 ${after} 毫公升，石頭體積幾立方公分？`,after-before,[after,before,after+before],"上升的量就是石頭的體積")},
+DECMUL:t=>{const m=R(0,2);if(m===0){const a=R(11,99)/10,b=R(2,9);return MQ(`${a} × ${b} = ？`,dec(a*b),[dec(a*b*10),dec(a*b/10),dec(a+b)],"先當整數乘，再點上小數點")}
+  if(m===1){const a=R(2,9)/10,b=R(2,9)/10;return MQ(`${a} × ${b} = ？`,dec(a*b),[dec(a*b*10),dec(a*b*100),dec(a+b)],"一位小數 × 一位小數 = 兩位小數")}
+  const a=R(101,999)/100,k=pickOne([10,100]);return MQ(`${a} × ${k} = ？`,dec(a*k),[dec(a*k/10),dec(a*k*10),dec(a+k)],`乘 ${k}，小數點往右移 ${k===10?1:2} 位`)},
+BIGNUM:t=>{const m=R(0,1);if(m===0){const y=R(1,99),w=R(1,9999);return MQ(`${y} 億 ${w} 萬寫成數字是？`,String(y*100000000+w*10000),[String(y*10000000+w*1000),String(y*100000000+w),String(y*1000000000+w*10000)],"四位一節：億、萬、個")}
+  return MQ("1 億是幾個萬？","10000",["1000","100","100000"],"1 億 = 10000 萬")},
+LINEG:t=>{const ts=[R(18,24),R(22,28),R(26,32),R(24,30),R(20,26)];const ms=["一月","二月","三月","四月","五月"];const mx=Math.max(...ts);const i=ts.indexOf(mx);
+  if(Math.random()<.5)return MQ(`折線圖記錄氣溫：${ms.map((m,j)=>m+ts[j]+"度").join("、")}。哪個月最熱？`,ms[i],ms.filter((_,j)=>j!==i),`最高點是 ${ms[i]} ${mx} 度`);
+  return MQ("想表示一整天氣溫的變化，最適合用哪一種圖？","折線圖",["長條圖","圓形圖","平面圖"],"折線圖適合表示隨時間的變化")},
+DECDIV:t=>{const m=R(0,2);if(m===0){const b=pickOne([2,4,5,8]),a=R(1,20);return MQ(`${a} ÷ ${b} = ？（商用小數表示）`,dec(a/b),[dec(a/b*10),dec(b/a,2),dec(a/b+0.5)],"除不盡時補 0 繼續除")}
+  if(m===1){const f=pickOne([[1,2],[1,4],[3,4],[1,5],[2,5],[3,5],[1,8],[3,8]]);return MQ(`${f[0]}/${f[1]} 化成小數是？`,dec(f[0]/f[1]),[dec(f[1]/f[0]),dec(f[0]/f[1]*10),dec(f[0]/10)],`${f[0]} ÷ ${f[1]}`)}
+  const x=pickOne([[0.5,"1/2"],[0.25,"1/4"],[0.6,"3/5"],[0.75,"3/4"],[0.2,"1/5"],[0.8,"4/5"]]);return MQ(`${x[0]} 化成最簡分數是？`,x[1],[`${Math.round(x[0]*10)}/100`,`1/${Math.round(1/x[0])+1}`,`${Math.round(x[0]*100)}/10`],"先寫成分母 10 或 100 的分數，再約分")},
+SURFACE:t=>{if(Math.random()<.5){const s=R(2,9);return MQ(`邊長 ${s} 公分的正方體，表面積是多少平方公分？`,s*s*6,[s*s*s,s*s*4,s*6],"邊長 × 邊長 × 6")}
+  const a=R(2,9),b=R(2,8),c=R(2,7);return MQ(`長 ${a}、寬 ${b}、高 ${c} 公分的長方體，表面積是多少平方公分？`,(a*b+a*c+b*c)*2,[a*b*c,a*b+a*c+b*c,(a+b+c)*4],"(長×寬 + 長×高 + 寬×高) × 2")},
+PERCENT:t=>{const m=R(0,2);if(m===0){const p=R(1,19)*5;return MQ(`${p}% 寫成小數是？`,dec(p/100),[dec(p/10),String(p),dec(p/1000)],"除以 100")}
+  if(m===1){const price=R(2,20)*50,z=pickOne([7,8,9]);return MQ(`原價 ${price} 元打 ${z} 折，要付多少元？`,price*z/10,[price*(10-z)/10,price-z,price*z],`原價 × ${z*10}%`)}
+  const all=pickOne([20,25,40,50]),part=R(1,all-1);return MQ(`全班 ${all} 人，其中 ${part} 人戴眼鏡，戴眼鏡的人占百分之幾？`,`${part/all*100}%`,[`${part}%`,`${all-part}%`,`${(all-part)/all*100}%`],`${part} ÷ ${all} × 100%`)},
+TIMECALC:t=>{const h=R(1,3),mi=R(10,50),k=R(2,5);const tot=(h*60+mi)*k;if(Math.random()<.5)return MQ(`${h} 小時 ${mi} 分 × ${k} = ？`,`${Math.floor(tot/60)} 小時 ${tot%60} 分`,[`${h*k} 小時 ${mi*k} 分`,`${Math.floor(tot/60)+1} 小時 ${tot%60} 分`,`${Math.floor(tot/100)} 小時 ${tot%100} 分`],"分滿 60 進 1 小時");
+  const all=k*R(20,80);return MQ(`${Math.floor(all/60)} 小時 ${all%60} 分平分成 ${k} 段，每段幾分？`,`${all/k} 分`,[`${all/k+10} 分`,`${Math.floor(all/k/2)} 分`,`${all} 分`],"先換成分，再除")},
+BIGUNIT:t=>{const m=R(0,2);if(m===0){const k=R(1,9),mm=R(1,9)*100;return MQ(`${k} 公里 ${mm} 公尺 = 幾公尺？`,k*1000+mm,[k*100+mm,k*10000+mm,k+mm],"1 公里 = 1000 公尺")}
+  if(m===1){const t=R(2,9);return MQ(`${t} 公噸 = 幾公斤？`,t*1000,[t*100,t*10000,t*10],"1 公噸 = 1000 公斤")}
+  const h=R(2,9);return MQ(`${h} 公頃 = 幾平方公尺？`,h*10000,[h*1000,h*100,h*100000],"1 公頃 = 10000 平方公尺")},
+NUM:t=>{const m=R(0,2);if(m===0){const h=R(1,9),te=R(0,9),o=R(0,9);return MQ(`${h} 個百、${te} 個十、${o} 個一是多少？`,h*100+te*10+o,[h*10+te+o,h*100+o*10+te,h+te*10+o*100],"百位、十位、個位")}
+  if(m===1){const a=R(100,999),b=R(100,999);if(a===b)return GEN.NUM(t);return MQ(`${a} ○ ${b}，○ 裡要填？`,a>b?">":"<",[a>b?"<":">","=","+"],"先比百位，再比十位、個位")}
+  const n=R(1,9)*100+R(0,9)*10;return MQ(`${n} 元可以換成幾張 100 元和幾個 10 元？`,`${Math.floor(n/100)} 張 100 元、${n%100/10} 個 10 元`,[`${n%100/10} 張 100 元、${Math.floor(n/100)} 個 10 元`,`${n/10} 張 100 元`,`${Math.floor(n/100)+1} 張 100 元、0 個 10 元`],"1 張 100 元 = 10 個 10 元")},
+AS2:t=>{const a=R(15,89),b=R(11,99-a>10?99-a:15);if(t==="word"){const x=R(20,80),y=R(10,x-5);return MQ(`小明有 ${x} 張貼紙，送給妹妹 ${y} 張，還剩幾張？`,x-y,[x+y,x-y+10,x-y-1],`${x} − ${y} = ${x-y}`)}
+  if(Math.random()<.5)return MQ(`${a} + ${b} = ？`,a+b,[a+b-10,a+b+10,a+b+1],"個位相加滿 10 要進位");const big=Math.max(a,b),sm=Math.min(a,b);return MQ(`${big} − ${sm} = ？`,big-sm,[big-sm+10,big-sm-1,big+sm],"個位不夠減向十位借 1")},
+AS3:t=>{const a=R(120,700),b=R(100,999-a);if(t==="word")return MQ(`一盒彩色筆 ${a} 元，一本畫冊 ${b} 元，一共要付多少元？`,a+b,[a+b+100,a+b-10,Math.abs(a-b)],`${a} + ${b}`);
+  if(Math.random()<.5)return MQ(`${a} + ${b} = ？`,a+b,[a+b-100,a+b+10,a+b-10],"由個位算到百位，滿十進位");const big=a+b,sm=b;return MQ(`${big} − ${sm} = ？`,big-sm,[big-sm+100,big-sm+10,big-sm-10],"不夠減就向前一位借")},
+CM:t=>{const a=R(3,20),b=R(2,15);if(Math.random()<.5)return MQ(`一條緞帶 ${a} 公分，再接 ${b} 公分，一共幾公分？`,a+b,[a+b+1,Math.abs(a-b),a*b],`${a} + ${b} = ${a+b}`);
+  const s=R(2,8),e=s+R(3,10);return MQ(`鉛筆一端對著尺的 ${s}，另一端到 ${e}，鉛筆長幾公分？`,e-s,[e,e+s,e-s+1],`${e} − ${s} = ${e-s}`)},
+ASREL:t=>{const a=R(10,60),b=R(5,40);if(Math.random()<.5)return MQ(`□ + ${b} = ${a+b}，□ 是多少？`,a,[a+b+b,a+1,b],`□ = ${a+b} − ${b}`);return MQ(`□ − ${b} = ${a}，□ 是多少？`,a+b,[a-b>0?a-b:a+1,a,b],`□ = ${a} + ${b}`)},
+TWOSTEP:t=>{const a=R(15,40),b=R(5,20),c=R(3,15);return MQ(`車上有 ${a} 人，上車 ${b} 人，又下車 ${c} 人，現在車上有幾人？`,a+b-c,[a+b+c,a-b+c,a-b-c>0?a-b-c:1],`${a} + ${b} − ${c} = ${a+b-c}`)},
+MULA:t=>{const k=pickOne([2,5,4,8]),n=R(2,9);if(t==="word")return MQ(`一盒有 ${k} 個餅乾，${n} 盒共有幾個？`,k*n,[k+n,k*(n+1),k*n-1],`${k} × ${n} = ${k*n}`);return MQ(`${k} × ${n} = ？`,k*n,[k*(n+1),k*(n-1),k+n],`${k} 的乘法`)},
+MULB:t=>{const k=pickOne([3,6,7,9]),n=R(2,9);if(t==="word")return MQ(`一包有 ${k} 顆糖，買 ${n} 包，共有幾顆？`,k*n,[k+n,k*(n+1),k*(n-1)],`${k} × ${n} = ${k*n}`);return MQ(`${k} × ${n} = ？`,k*n,[k*(n+1),k*(n-1),k+n],`${k} 的乘法`)},
+MULC:t=>{const m=R(0,2),n=R(2,9);if(m===0)return MQ(`${n} × 0 = ？`,0,[n,1,10],"任何數乘以 0 都是 0");if(m===1)return MQ(`${n} × 10 = ？`,n*10,[n+10,n,n*100],"乘以 10，後面加一個 0");const x=R(11,19),k=pickOne([2,3]);return MQ(`${x} × ${k} = ？`,x*k,[x+k,x*k+10,x*k-1],`${x} 連加 ${k} 次`)},
+MULSTEP:t=>{const m=R(0,1),k=R(3,9),n=R(2,6),c=R(2,9);if(m===0)return MQ(`一盒 ${k} 個，買 ${n} 盒又多 ${c} 個，一共幾個？`,k*n+c,[k*(n+c),k+n+c,k*n-c],`${k} × ${n} + ${c}`);return MQ(`一盒 ${k} 個，買 ${n} 盒後吃掉 ${c} 個，還剩幾個？`,k*n-c,[k*n+c,k*(n-c)>0?k*(n-c):1,k*n],`${k} × ${n} − ${c}`)},
+CLOCK:t=>{const h=R(1,11),m=R(1,11)*5;if(Math.random()<.5)return MQ(`時針在 ${h} 和 ${h+1} 之間，分針指著 ${m/5}，是幾時幾分？`,`${h} 時 ${m} 分`,[`${h+1} 時 ${m} 分`,`${h} 時 ${m/5} 分`,`${m/5} 時 ${h*5} 分`],"分針每一大格是 5 分");const d=R(1,3);return MQ(`從 ${h} 時 ${m} 分到 ${h+d} 時 ${m} 分，經過幾小時？`,`${d} 小時`,[`${d+1} 小時`,`${d*60} 小時`,`${m} 分`],"時針走了幾大格就是幾小時")},
+CAPW:t=>{if(Math.random()<.5){const a=R(3,9),b=R(3,9);if(a===b)return GEN.CAPW(t);return MQ(`用一樣大的杯子倒，甲瓶倒了 ${a} 杯、乙瓶倒了 ${b} 杯，哪一瓶裝得多？`,a>b?"甲瓶":"乙瓶",[a>b?"乙瓶":"甲瓶","一樣多","不知道"],"杯數多的容量比較大")}
+  return MQ("蘋果比橘子重，橘子比草莓重，哪一個最重？","蘋果",["橘子","草莓","一樣重"],"遞移律：蘋果 > 橘子 > 草莓")},
+SHAPE:t=>{if(Math.random()<.5){const s=R(2,9);return MQ(`邊長 ${s} 公分的正方形，周長是幾公分？`,s*4,[s*s,s*2,s+4],`${s} × 4`)}const a=R(3,9),b=R(2,8);return MQ(`長 ${a} 公分、寬 ${b} 公分的長方形，周長是幾公分？`,(a+b)*2,[a*b,a+b,a*b*2],`(${a} + ${b}) × 2`)},
+METER:t=>{const m=R(1,9),c=R(1,99);if(Math.random()<.5)return MQ(`${m} 公尺 ${c} 公分 = 幾公分？`,m*100+c,[m*10+c,m+c,m*1000+c],"1 公尺 = 100 公分");const a=R(1,4)*100+R(10,90),b=R(10,90);return MQ(`${Math.floor(a/100)} 公尺 ${a%100} 公分 + ${b} 公分 = 幾公分？`,a+b,[a+b+100,a+b-10,a-b],"先換成公分再相加")},
+CAL:t=>{const m=pickOne([1,2,3,4,5,6,7,8,9,10,11,12]);const days=[31,28,31,30,31,30,31,31,30,31,30,31][m-1];if(Math.random()<.6)return MQ(`${m} 月有幾天？（平年）`,days,[31,30,28,29].filter(x=>x!==days),"大月 31 天，小月 30 天，2 月平年 28 天");const w=R(2,5);return MQ(`${w} 個星期是幾天？`,w*7,[w*5,w*10,w+7],`1 星期 7 天，${w} × 7`)},
+SHARE:t=>{const k=R(2,6),n=R(2,6);if(Math.random()<.5)return MQ(`${k*n} 顆糖，每袋裝 ${k} 顆，可以裝幾袋？`,n,[k,k*n,n+1],`${k*n} 裡有幾個 ${k}：${n}`);return MQ(`${k*n} 顆糖平分給 ${k} 人，每人幾顆？`,n,[k,k*n,n+1],`平分成 ${k} 份，每份 ${n}`)},
+FRAC2:t=>{const a=R(2,8),b=R(2,8);if(a===b)return GEN.FRAC2(t);if(Math.random()<.5)return MQ(`1/${a} 和 1/${b}，哪一個比較大？`,a<b?`1/${a}`:`1/${b}`,[a<b?`1/${b}`:`1/${a}`,"一樣大","不能比"],"分的份數越少，每一份越大");return MQ(`一個蛋糕平分成 ${a} 份，其中 1 份是幾分之一？`,`1/${a}`,[`${a}/1`,`1/${a+1}`,`1/${a-1||2}`],`分成 ${a} 份，一份是 1/${a}`)},
+SOLID2:t=>{const q=pickOne([["正方體有幾個面？","6",["4","8","12"]],["長方體有幾條邊？","12",["6","8","10"]],["正方體有幾個頂點？","8",["6","4","12"]],["正方體每個面都是什麼形狀？","正方形",["三角形","圓形","長方形"]]]);return MQ(q[0],q[1],q[2],"正方體和長方體：6 個面、12 條邊、8 個頂點")}
+};
+
+function exOf(l){if(l.mods){const M=VOC.mod[cfg.sub],ms=l.mods.map(k=>M[k]),n=ms.length,per=n===1?12:Math.ceil(12/n);
+  const X={S:[],T:[],Q:[],O:[],C:[],G:[]};ms.forEach(m=>{X.S.push(...m.S.slice(0,per));["T","Q","O","C","G"].forEach(k=>X[k].push(...(m[k]||[])))});X.les=l.les;X.mods=l.mods;return X}
+  return ((VOC.ex||{})[cfg.sub]||{})[`${cfg.g}|${cfg.s}|${l.t}`]||null}
 let V=null,SEQ=0;
 /* 台語真人錄音：教育部《臺灣台語常用詞辭典》詞條與例句錄音（原檔，放在 tw/w 詞、tw/s 例句） */
 const TWA=p=>`tw/${p}.mp3`;
@@ -488,7 +606,10 @@ function vQuestions(m){
     if(m==="h2t")P.forEach(w=>out.push({k:"h2t",w}));
     if(m==="rom")P.forEach(w=>out.push({k:"rom",w}));
     if(m==="cloze")P.forEach(w=>{const p=exParts(w.x);if(p&&p.h.includes(w.t))out.push({k:"cloze",w})});
+    if(m==="sce")L.forEach(l=>{if(!l.meta||!l.meta.sc)return;const ws=l.c.map(x=>vItems(x,l.t));l.meta.sc.forEach(q=>{const w=ws.find(x=>x.t===q[1]);if(w)out.push({k:"twsce",s:q[0],w,l:l.t,pool:ws.map(x=>x.t)})})});
     return out}
+  if((m==="calc"||m==="word")&&cfg.sub==="ma"){const keys=[];L.forEach(l=>(l.mods||[]).forEach(k=>keys.push([k,l.t])));if(!keys.length)return out;
+    for(let i=0;i<N;i++){const [k,t]=keys[i%keys.length];try{const q=GEN[k](m);q.l=t;out.push(q)}catch(e){}}return out}
   L.forEach(l=>{const X=exOf(l);
     if(m==="m2t")l.c.forEach(x=>out.push({k:Math.random()<.5?"m2t":"t2m",w:vItems(x,l.t),l:l.t}));
     if(!X)return;
@@ -502,7 +623,8 @@ const qid=q=>q.k+":"+(q.w?q.w.t:q.s||q.cats.map(c=>c[0]).join("/"));
 function vStart(){
   seqStop();
   if(!VOC){loadVoc();return empty("載入中…")}
-  if(cfg.sub!=="tw"&&cfg.g<3&&cfg.sub!=="jk")return empty("一、二年級的自然和社會內容在「生活」課，這裡從三年級開始，請選三～六年級。");
+  if(cfg.sub==="ma"&&!pubOf())return empty("數學目前有二年級和五年級（南一、康軒、翰林），請選二或五年級。");
+  if(cfg.sub!=="tw"&&cfg.g<3&&cfg.sub!=="jk"&&cfg.sub!=="ma")return empty("一、二年級的自然和社會內容在「生活」課，這裡從三年級開始，請選三～六年級。");
   if(!lessons().length)return empty("這個年級學期目前沒有資料。");
   if(mode==="sum")return vSum();
   if(mode==="list")return vList();
@@ -527,9 +649,13 @@ function vAsk(){
   if(q.k==="tf"){
     html=`<div class="prompt">這句話對嗎？</div><div class="vq vq-s">${esc(q.s)}</div>${ttsBtn(q.s)}<div class="opts tfo"><button class="opt vopt tfb" data-k="0">⭕ 對</button><button class="opt vopt tfb" data-k="1">❌ 不對</button></div>`;
     V.opts=[{ok:q.a},{ok:!q.a}];
+  }else if(q.k==="twsce"){
+    const ws=vPool().concat(vAll());const others=shuffle([...new Set(q.pool.filter(t=>t!==w.t))]).slice(0,3).map(t=>ws.find(x=>x.t===t)).filter(Boolean);
+    V.opts=shuffle([w,...others]).map(x=>({x,ok:x===w}));
+    html=`<div class="prompt">生活情境：用台語怎麼說？</div><div class="vq vq-s">${esc(q.s)}</div><div class="opts opts-t">${V.opts.map((o,k)=>`<button class="opt vopt txt" data-k="${k}">${twFace(o.x)}</button>`).join("")}</div>`;
   }else if(q.k==="sce"){
     V.opts=shuffle([{v:q.a,ok:true},...q.o.map(v=>({v,ok:false}))]);
-    html=`<div class="prompt">想一想，選出最好的答案</div><div class="vq vq-s">${esc(q.s)}</div>${ttsBtn(q.s)}<div class="opts opts-t">${V.opts.map((o,k)=>`<button class="opt vopt txt" data-k="${k}">${esc(o.v)}</button>`).join("")}</div>`;
+    html=`<div class="prompt">${q.math?"算算看，選出正確答案":"想一想，選出最好的答案"}</div><div class="vq vq-s">${esc(q.s)}</div>${ttsBtn(q.s)}<div class="opts opts-t">${V.opts.map((o,k)=>`<button class="opt vopt txt" data-k="${k}">${esc(o.v)}</button>`).join("")}</div>`;
   }else if(q.k==="ord"){
     V.ord={left:shuffle(q.steps.map((s,i)=>({s,i}))),got:[]};
     if(V.ord.left.every((x,i)=>x.i===i)&&q.steps.length>1)V.ord.left.reverse();
@@ -564,7 +690,7 @@ function drawOrd(){const O=V.ord,q=V.q,done=O.got.length===q.steps.length;
 function drawCls(){const C=V.cls,q=V.q,all=C.pick.every(p=>p>=0);
   $("clsbox").innerHTML=`<div class="clsl">${C.items.map((it,i)=>`<div class="clsr ${C.res?C.pick[i]===it.ci?"okc":"noc":""}"><span class="clst">${esc(it.t)}</span><span class="clsb">${q.cats.map((c,ci)=>`<button class="cb" data-ci="${i}.${ci}" aria-pressed="${C.pick[i]===ci}"${C.res?" disabled":""}>${esc(c[0])}</button>`).join("")}</span>${C.res&&C.pick[i]!==it.ci?`<small class="fix">→ ${esc(q.cats[it.ci][0])}</small>`:""}</div>`).join("")}</div>
   ${C.res?"":`<div class="row"><button class="btn red" data-chk="1"${all?"":" disabled"}>檢查答案</button></div>`}`}
-function vAutoRead(q){const t=q.k==="tf"?"這句話對嗎？"+q.s:q.k==="sce"?q.s:q.k==="ord"?"排排看，"+q.s:q.k==="cls"?"分分看，每一個屬於哪一類？":q.k==="m2t"?q.w.m:q.k==="t2m"?q.w.t:"";if(t)setTimeout(()=>say(t),250)}
+function vAutoRead(q){const t=q.k==="tf"?"這句話對嗎？"+q.s:(q.k==="sce"||q.k==="twsce")?q.s:q.k==="ord"?"排排看，"+q.s:q.k==="cls"?"分分看，每一個屬於哪一類？":q.k==="m2t"?q.w.m:q.k==="t2m"?q.w.t:"";if(t)setTimeout(()=>say(t),250)}
 function vFeedback(ok,body,sp){if(AUTO&&sp)setTimeout(()=>say((ok?"答對了。":"再想一想。")+sp),150);
   const q=V.q;if(ok){V.score+=10;if(mode==="wrong")removeVWrong(q)}else{V.miss.push(q);addVWrong(q)}
   $("fb").innerHTML=`<div style="color:${ok?"var(--ok)":"var(--red)"};font-size:18px">${ok?"答對了！":"再想一想："}</div>${body}<div class="row"><button class="btn red" data-vact="next">${V.i+1<V.qs.length?"下一題 →":"看成績"}</button></div>`;
@@ -594,7 +720,7 @@ function vClick(e){
   const k=+o.dataset.k,ok=V.opts[k].ok;
   document.querySelectorAll(".vopt").forEach((b,j)=>{b.disabled=true;if(V.opts[j].ok)b.classList.add("good")});if(!ok)o.classList.add("bad");
   if(q.k==="tf")return vFeedback(ok,`<div class="mean">這句話是<b>${q.a?"對的":"錯的"}</b>。${esc(q.why)}</div>`,`這句話是${q.a?"對的":"錯的"}。${q.why}`);
-  if(q.k==="sce")return vFeedback(ok,`<div class="mean"><b>答案</b>　${esc(q.a)}</div>`,"答案是："+q.a);
+  if(q.k==="sce")return vFeedback(ok,`<div class="mean"><b>答案</b>　${esc(q.a)}${q.why?`<br><b>說明</b>　${esc(q.why)}`:""}</div>`,"答案是："+q.a+(q.why?"。"+q.why:""));
   vFeedback(ok,vInfo(q.w));
   if(AUTO){if(twSub())twPlay(both(q.w));else speak(q.w.t)}
 }
@@ -622,6 +748,8 @@ function unitCharts(X){const out=[];(X.G||[]).forEach(g=>out.push(gChart(g)));
   X.O.forEach(o=>{if(!hasFlow)out.push(gChart({t:"flow",h:o[0],d:o[1]}))});
   X.C.forEach(c=>out.push(gChart({t:"cols",h:"分類："+c.map(x=>x[0]).join("／"),d:c})));
   return out.length?`<h3 class="kt">📊 圖解</h3><div class="gwrap">${out.join("")}</div>`:""}
+function mathEx(X){if(cfg.sub!=="ma"||!X.mods)return"";const ex=[];X.mods.forEach(k=>{for(let i=0;i<2;i++){try{ex.push(GEN[k](i?"word":"calc"))}catch(e){}}});
+  return `<h3 class="kt">✏️ 例題（每次打開都不一樣）</h3><div class="mex">${ex.map(q=>`<div class="mx"><div>${esc(q.s)}</div><details><summary>看答案</summary><b>${esc(q.a)}</b>　${esc(q.why||"")}</details></div>`).join("")}</div>`}
 function vSum(){
   const L=lessons().map((l,i)=>({...l,i})).filter(l=>sel.has(l.i));if(!L.length)return empty(`先在上面點選${unitWord()}，就能看到重點。`);
   const M=modesFor().filter(m=>!["sum","list","wrong","mem"].includes(m[0]));
@@ -632,7 +760,7 @@ function vSum(){
       <div class="row gos">${M.map(m=>`<button class="btn alt" data-go="${m[0]}.${l.i}">${m[1]}</button>`).join("")}</div></div>`).join("")+vNote();
   }else{
     $("stage").innerHTML=L.map(l=>{const X=exOf(l);return `<div class="card sumc"><div class="lsh"><div class="ls">${esc(l.t)}</div>${X?`<button class="play" data-read="${l.i}">🔈 朗讀重點</button>`:""}</div>
-      ${X?`<ol class="sum" data-rbox="${l.i}">${X.S.map(s=>`<li>${esc(s)}</li>`).join("")}</ol>${unitCharts(X)}`:`<p class="note">這個單元的重點還在準備中。</p>`}
+      ${X&&X.les?`<p class="les"><b>本單元</b>　${X.les.map(esc).join("・")}</p>`:""}${X?`<ol class="sum" data-rbox="${l.i}">${X.S.map(s=>`<li>${esc(s)}</li>`).join("")}</ol>${mathEx(X)}${unitCharts(X)}`:`<p class="note">這個單元的重點還在準備中。</p>`}
       <h3 class="kt">重要名詞</h3><div class="tchips">${l.c.map((x,j)=>`<button class="chipb" data-vcard="${l.i}.${j}">${x[2]?x[2]+" ":""}${esc(x[0])}</button>`).join("")}</div>
       <div class="row gos"><span class="note">讀完了？來挑戰：</span>${M.map(m=>`<button class="btn alt" data-go="${m[0]}.${l.i}">${m[1]}</button>`).join("")}</div></div>`}).join("")
       +`<p class="note">重點、題目與名詞解釋由本站依十二年國教課綱主題編寫，單元名稱與順序可能和課本不同，請以課本與老師說明為準。</p>`;
