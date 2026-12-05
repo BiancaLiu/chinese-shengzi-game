@@ -123,6 +123,23 @@ button:focus-visible{outline:3px solid var(--chalk);outline-offset:2px}
 .li.playing{border-color:var(--red);box-shadow:0 0 0 3px var(--red) inset;transform:scale(1.04)}
 .li{transition:transform .15s}
 @media(prefers-reduced-motion:reduce){.li{transition:none}.li.playing{transform:none}}
+
+.pic{font-size:clamp(34px,7vw,48px);line-height:1;display:inline-block;margin-left:6px;vertical-align:middle;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+.li{position:relative}.li .e{position:absolute;top:6px;right:8px;font-size:22px;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+.mean{margin-top:10px;font-size:15px;color:var(--ink);background:light-dark(#f3f7f5,#22302e);border-radius:10px;padding:8px 12px;text-align:left}
+.mean b{color:var(--red)}
+.sheet{position:fixed;inset:0;background:#0008;display:grid;place-items:end center;z-index:20;padding:0}
+.sheet>div{background:var(--paper);color:var(--ink);width:min(560px,100%);max-height:88vh;overflow:auto;border-radius:20px 20px 0 0;padding:20px 20px calc(20px + env(safe-area-inset-bottom));box-shadow:0 -10px 40px #0005}
+@media(min-width:700px){.sheet{place-items:center}.sheet>div{border-radius:20px}}
+.sh-top{display:flex;gap:16px;align-items:center}
+.sh-top .tian{--s:110px;flex:none}
+.sh-top .big-e{font-size:64px;line-height:1;margin-left:auto;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+.sh-z{font:700 24px "Noto Sans TC";color:var(--red)}
+.sh-w{font-size:28px;margin-top:2px}
+.sh h3{margin:16px 0 6px;font-size:16px}
+.sh ol{margin:0;padding-left:1.4em}.sh li{margin:4px 0}
+.sh .ex{background:light-dark(#fff6d6,#3a3214);border-radius:10px;padding:8px 12px}
+.sh .x{float:right;border:0;background:var(--line);color:var(--ink);border-radius:999px;width:40px;height:40px;font-size:20px;cursor:pointer}
 .src{font-size:13px;color:var(--mute);margin-top:22px}
 .src a{color:inherit}
 .loading{padding:40px;text-align:center;color:var(--mute)}
@@ -144,7 +161,7 @@ button:focus-visible{outline:3px solid var(--chalk);outline-offset:2px}
 <nav class="modes" role="tablist" id="modes"></nav>
 <main>
   <div id="stage"><div class="loading">載入生字資料中…</div></div>
-  <p class="src">生字、注音與語詞資料：<a href="https://leyleyaiink.github.io/kids-chinese/" target="_blank" rel="noopener">國語生字學習站</a>（整理自教育部教育百科生字詞彙表、《國語辭典簡編本》）。上學期為 115 學年版本，下學期為 114 學年版本，若與手上課本不同，請以課本為準。</p>
+  <p class="src">生字、注音與語詞資料：<a href="https://leyleyaiink.github.io/kids-chinese/" target="_blank" rel="noopener">國語生字學習站</a>（整理自教育部教育百科生字詞彙表、《國語辭典簡編本》）；字義取自教育部《國語小字典》（創用CC 姓名標示－禁止改作 3.0），其餘約八百字的解釋與例句由本站編寫；圖示為各裝置內建的表情符號。上學期為 115 學年版本，下學期為 114 學年版本，若與手上課本不同，請以課本為準。</p>
 </main>
 <script>
 {
@@ -162,7 +179,7 @@ let mode=store.get("w5_mode","zy2c");
 function key(){return cfg.v+cfg.g+cfg.s}
 function lessons(){if(!DATA)return[];return ((DATA.v[cfg.v]||{})[cfg.s]||[]).map((l,i)=>({i,g:l[0],n:l[1],t:l[2],c:l[3]})).filter(l=>l.g===cfg.g)}
 function short(t){const m=t.match(/^(第.+?課)[:：](.*)$/);return m?[m[1],m[2]]:["",t]}
-function pool(){const out=[];lessons().forEach((l,k)=>{if(sel.has(k))l.c.forEach(x=>out.push({c:x[0],z:x[1],w:x[2],wz:x[3],l:short(l.t)[0]||l.t}))});return out}
+function pool(){const out=[];lessons().forEach((l,k)=>{if(sel.has(k))l.c.forEach(x=>out.push({c:x[0],z:x[1],w:x[2],wz:x[3],e:x[4]||"",l:short(l.t)[0]||l.t}))});return out}
 /* ---------- 朗讀：一定要挑台灣中文語音，否則多音字、腔調都會怪 ---------- */
 const TWRE=/zh[-_]TW|zh[-_]Hant|Mei-?Jia|美佳|臺灣|台灣|Taiwan|HsiaoChen|HsiaoYu|Yating|Hanhan|Zhiwei|YunJhe/i;
 let VOICE=null,HASTTS="speechSynthesis" in window;
@@ -213,8 +230,21 @@ $("chips").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;const v=b.
   if(v==="all")sel=sel.size===L.length?new Set():new Set(L.map((_,k)=>k));else{const n=+v;sel.has(n)?sel.delete(n):sel.add(n)}
   store.set("sz_sel_"+key(),[...sel]);chips();start()};
 $("modes").onclick=e=>{const b=e.target.closest(".mode");if(!b)return;mode=b.dataset.m;store.set("w5_mode",mode);tabs();start()};
-function addWrong(w){if(!wrongBook.some(x=>x.c===w.c)){wrongBook.push({c:w.c,z:w.z,w:w.w,wz:w.wz,l:w.l});store.set("sz_wrong",wrongBook);tabs()}}
+function addWrong(w){if(!wrongBook.some(x=>x.c===w.c)){wrongBook.push({c:w.c,z:w.z,w:w.w,wz:w.wz,e:w.e||"",l:w.l});store.set("sz_wrong",wrongBook);tabs()}}
 function removeWrong(w){const n=wrongBook.length;wrongBook=wrongBook.filter(x=>x.c!==w.c);if(n!==wrongBook.length){store.set("sz_wrong",wrongBook);tabs()}}
+let DEFS=null,DEFP=null;
+function loadDefs(){return DEFP=DEFP||fetch("defs.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>DEFS=d).catch(()=>{DEFP=null;return null})}
+const defOf=w=>DEFS&&DEFS[w.c+"|"+w.z];
+const pic=w=>w.e?`<span class="pic" aria-hidden="true">${w.e}</span>`:"";
+function shortMean(w){const d=defOf(w);if(!d)return"";let m=d.d[0]||"";if(!d.m)m=m.replace(/如：.*$/,"").trim();return `<div class="mean"><b>字義</b>　${esc(m)}${d.e?`<br><b>例句</b>　${esc(d.e)}`:""}</div>`}
+function openCard(w){speak(w.w);loadDefs().then(()=>{const d=defOf(w);
+  const box=document.createElement("div");box.className="sheet";box.innerHTML=`<div class="sh" role="dialog" aria-modal="true" aria-label="${esc(w.c)} 字卡"><button class="x" aria-label="關閉">✕</button>
+  <div class="sh-top"><div class="tian kai">${esc(w.c)}</div><div><div class="sh-z">${esc(w.z)}</div><div class="sh-w kai">${esc(w.w)}</div>${w.wz?`<span class="wz">${esc(w.wz)}</span>`:""}</div>${w.e?`<div class="big-e" aria-hidden="true">${w.e}</div>`:""}</div>
+  <div class="row" style="justify-content:flex-start"><button class="say" data-sayc="1">🔈 聽「${esc(w.w)}」</button></div>
+  <h3>字義</h3>${d?`<ol>${d.d.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>${d.e?`<h3>例句</h3><p class="ex">${esc(d.e)}</p>`:""}<p class="note">${d.m?"解釋與例句由本站編寫。":"字義：教育部《國語小字典》（創用CC 姓名標示－禁止改作 3.0）。"}</p>`:`<p class="note">這個字的解釋還在準備中。</p>`}</div>`;
+  const close=()=>{box.remove();document.removeEventListener("keydown",k)};const k=e=>{if(e.key==="Escape")close()};
+  box.onclick=e=>{if(e.target===box||e.target.closest(".x"))close();else if(e.target.closest("[data-sayc]"))say(w.w)};document.addEventListener("keydown",k);
+  document.body.appendChild(box);box.querySelector(".x").focus()})}
 const TONES=["","ˊ","ˇ","ˋ"];
 function toneVariants(z){const base=z.replace(/[ˊˇˋ˙]/g,"");return TONES.map(t=>base+t).filter(v=>v!==z)}
 const blankW=w=>w.w.split(w.c).map(esc).join('<span class="blank">　</span>');
@@ -243,34 +273,35 @@ function ask(){
     const tv=shuffle(toneVariants(w.z)).slice(0,1);
     const others=shuffle([...new Set(P.map(x=>x.z))].filter(z=>z!==w.z&&!tv.includes(z))).slice(0,3-tv.length);
     opts=shuffle([w.z,...tv,...others]).map(z=>({v:z,ok:z===w.z}));
-    html=`<div class="q"><div class="tian kai pop">${esc(w.c)}</div><div><div class="prompt">這個字怎麼念？選出正確的注音</div><div class="word kai">${esc(w.w)}</div><button class="say" data-say="${esc(w.w)}">🔈 聽語詞</button></div></div>`;
+    html=`<div class="q"><div class="tian kai pop">${esc(w.c)}</div><div><div class="prompt">這個字怎麼念？選出正確的注音</div><div class="word kai">${esc(w.w)}${pic(w)}</div><button class="say" data-say="${esc(w.w)}">🔈 聽語詞</button></div></div>`;
   }else{
     const ds=[...new Set(shuffle(P.filter(x=>x.c!==w.c)).map(x=>x.c))].slice(0,3);
     opts=shuffle([w.c,...ds]).map(c=>({v:c,ok:c===w.c}));
-    html=`<div class="q"><div class="tian zy pop">${esc(w.z)}</div><div><div class="prompt">${t==="fill"?"補上缺少的字（"+esc(w.l)+"）":"看注音，找出正確的國字"}</div><div class="word kai">${t==="fill"?"":"提示："}${blankW(w)}</div><button class="say" data-say="${esc(w.w)}">🔈 聽語詞</button></div></div>`;
+    html=`<div class="q"><div class="tian zy pop">${esc(w.z)}</div><div><div class="prompt">${t==="fill"?"補上缺少的字（"+esc(w.l)+"）":"看注音，找出正確的國字"}</div><div class="word kai">${t==="fill"?"":"提示："}${blankW(w)}${pic(w)}</div><button class="say" data-say="${esc(w.w)}">🔈 聽語詞</button></div></div>`;
   }
   $("stage").innerHTML=hud()+`<div class="card">${html}<div class="opts">${opts.map((o,k)=>`<button class="opt ${t==="c2zy"?"zy":"kai"}" data-k="${k}">${esc(o.v)}</button>`).join("")}</div><div class="fb" id="fb"></div></div>`;
   G.opts=opts;G.locked=false;
 }
 $("stage").addEventListener("click",e=>{
   const pb=e.target.closest("[data-play]");if(pb)return playLesson(pb);
+  const cd=e.target.closest("[data-card]");if(cd){const [li,j]=cd.dataset.card.split(".").map(Number);const L=DATA.v[cfg.v][cfg.s][li],x=L[3][j];stopPlay();return openCard({c:x[0],z:x[1],w:x[2],wz:x[3],e:x[4]||""})}
   const s=e.target.closest("[data-say]");if(s)return say(s.dataset.say);
   const o=e.target.closest(".opt");if(o&&G&&!G.locked){G.locked=true;const k=+o.dataset.k,w=G.qs[G.i],ok=G.opts[k].ok;
     document.querySelectorAll(".opt").forEach((b,j)=>{if(G.opts[j].ok)b.classList.add("good")});
-    if(ok){G.score+=10;$("fb").innerHTML=`<span style="color:var(--ok)">答對了！「${esc(w.w)}」</span>${wzLine(w)}`;if(mode==="wrong")removeWrong(w)}
-    else{o.classList.add("bad");G.miss.push(w);addWrong(w);$("fb").innerHTML=`<span style="color:var(--red)">再記一次：${esc(w.c)} 念 ${esc(w.z)}，「${esc(w.w)}」</span>${wzLine(w)}`}
-    speak(w.w);setTimeout(next,ok?1100:2400);return}
+    if(ok){G.score+=10;$("fb").innerHTML=`<span style="color:var(--ok)">答對了！「${esc(w.w)}」</span>${wzLine(w)}${shortMean(w)}`;if(mode==="wrong")removeWrong(w)}
+    else{o.classList.add("bad");G.miss.push(w);addWrong(w);$("fb").innerHTML=`<span style="color:var(--red)">再記一次：${esc(w.c)} 念 ${esc(w.z)}，「${esc(w.w)}」</span>${wzLine(w)}${shortMean(w)}`}
+    speak(w.w);try{$("fb").scrollIntoView({block:"nearest",behavior:"smooth"})}catch(e){}$("fb").insertAdjacentHTML("beforeend",`<div class="row"><button class="btn red" data-act="next">下一題 →</button></div>`);G.timer=setTimeout(next,ok?3500:6000);return}
   const a=e.target.closest("[data-act]");if(a)act(a.dataset.act);
 });
-function next(){G.i++;if(G.i>=G.qs.length)return finish();G.type==="write"?writeQ():ask()}
+function next(){clearTimeout(G.timer);if(G.done===G.i)return;G.done=G.i;G.i++;if(G.i>=G.qs.length)return finish();G.type==="write"?writeQ():ask()}
 function finish(){
   const pct=G.score/(G.qs.length*10),st=pct>=.9?3:pct>=.6?2:pct>0?1:0;
   $("stage").innerHTML=`<div class="card end"><div class="stars">${"★".repeat(st)}${"☆".repeat(3-st)}</div><div class="big">${G.score} 分</div><p>${st===3?"太厲害了，生字小達人！":st===2?"很不錯，再練一次就滿分！":"加油！多練幾次就會記住。"}</p>
   ${G.miss.length?`<p class="note">這些字已收進錯字本：</p><div class="wrongs kai">${G.miss.map(w=>`<span>${esc(w.c)}</span>`).join("")}</div>`:""}
   <div class="row"><button class="btn red" data-act="again">再玩一回</button>${wrongBook.length?`<button class="btn alt" data-act="wrong">練錯字本</button>`:""}</div></div>`;
 }
-function act(a){if(a==="again")start();if(a==="wrong"){mode="wrong";store.set("w5_mode",mode);tabs();start()}
-  if(a==="show"){$("ans").classList.add("show");$("wfb").innerHTML=`正確答案：<b class="kai" style="font-size:26px">${esc(G.qs[G.i].c)}</b>　自己比一比，寫對了嗎？`;$("judge").hidden=false}
+function act(a){if(a==="next")return next();if(a==="again")start();if(a==="wrong"){mode="wrong";store.set("w5_mode",mode);tabs();start()}
+  if(a==="show"){$("ans").classList.add("show");$("wfb").innerHTML=`正確答案：<b class="kai" style="font-size:26px">${esc(G.qs[G.i].c)}</b>　自己比一比，寫對了嗎？${shortMean(G.qs[G.i])}`;$("judge").hidden=false}
   if(a==="clear")clearPad();
   if(a==="right"){G.score+=10;removeWrong(G.qs[G.i]);next()}
   if(a==="redo"){G.miss.push(G.qs[G.i]);addWrong(G.qs[G.i]);next()}}
@@ -278,7 +309,7 @@ let ctx,drawing=false;
 function writeQ(){
   const w=G.qs[G.i];
   $("stage").innerHTML=hud()+`<div class="card"><div class="write"><div class="pad"><div class="tian kai" id="ans">${esc(w.c)}</div><canvas id="cv"></canvas></div>
-  <div><div class="prompt">看注音和語詞，在田字格裡寫出這個字</div><div class="hint">${esc(w.z)}</div><div class="word kai">${blankW(w)}</div>
+  <div><div class="prompt">看注音和語詞，在田字格裡寫出這個字</div><div class="hint">${esc(w.z)}</div><div class="word kai">${blankW(w)}${pic(w)}</div>
   <button class="say" data-say="${esc(w.w)}">🔈 聽語詞</button>
   <div class="row"><button class="btn alt" data-act="clear">擦掉重寫</button><button class="btn" data-act="show">看答案</button></div>
   <p class="fb" id="wfb"></p><div class="row" id="judge" hidden><button class="btn red" data-act="right">我寫對了 ✓</button><button class="btn alt" data-act="redo">寫錯了，收進錯字本</button></div></div></div></div>`;
@@ -307,10 +338,11 @@ function memGame(){
 }
 function showList(){
   const L=lessons().filter((l,k)=>sel.has(k));if(!L.length)return empty("先在上面點選課次，就能看到生字表。");
-  $("stage").innerHTML=L.map(l=>`<div class="lsh"><div class="ls">${esc(l.t)}</div><button class="play" data-play="${l.i}" data-label="▶ 播放整課生字">▶ 播放整課生字</button></div><div class="list" data-lk="${l.i}">${l.c.map(x=>`<div class="li" data-say="${esc(x[2])}" data-c="${esc(x[0])}"><div class="c kai">${esc(x[0])}</div><div class="z">${esc(x[1])}</div><div class="w">${esc(x[2])}</div></div>`).join("")}</div>`).join("")+`<p class="note">點字卡聽單一語詞；按「播放整課生字」會依序念「語詞的字」，例如「沙灘的灘」，再按一次可停止。</p>`;
+  $("stage").innerHTML=L.map(l=>`<div class="lsh"><div class="ls">${esc(l.t)}</div><button class="play" data-play="${l.i}" data-label="▶ 播放整課生字">▶ 播放整課生字</button></div><div class="list" data-lk="${l.i}">${l.c.map((x,j)=>`<div class="li" role="button" tabindex="0" data-card="${l.i}.${j}" data-say="${esc(x[2])}" data-c="${esc(x[0])}">${x[4]?`<span class="e" aria-hidden="true">${x[4]}</span>`:""}<div class="c kai">${esc(x[0])}</div><div class="z">${esc(x[1])}</div><div class="w">${esc(x[2])}</div></div>`).join("")}</div>`).join("")+`<p class="note">點字卡可以看字義、例句並聽語詞；按「播放整課生字」會依序念「語詞的字」，例如「沙灘的灘」，再按一次可停止。</p>`;
 }
 segs();tabs();voiceNote();
-fetch("data.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{DATA=d;segs();chips();start()}).catch(()=>empty("生字資料載入失敗，請重新整理頁面。"));
+$("stage").addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches("[data-card]")){e.preventDefault();e.target.click()}});
+fetch("data.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{DATA=d;segs();chips();start();loadDefs()}).catch(()=>empty("生字資料載入失敗，請重新整理頁面。"));
 let deferred=null;
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e;$("installBtn").hidden=false});
 $("installBtn").onclick=async()=>{if(!deferred)return;deferred.prompt();try{await deferred.userChoice}catch(e){}deferred=null;$("installBtn").hidden=true};
