@@ -110,6 +110,7 @@ button:focus-visible{outline:3px solid var(--chalk);outline-offset:2px}
 .lbl{font-size:13px;opacity:.8;margin-right:2px}
 .voice{font-size:13px;margin:8px 0 0;opacity:.9}
 .voice b{color:var(--chalk)}
+.autob{margin-top:8px;border:1.5px solid #fff6;background:transparent;color:#fff;border-radius:999px;padding:4px 12px;min-height:34px;font:700 13px "Noto Sans TC";cursor:pointer}.autob[aria-pressed=true]{background:var(--chalk);color:#1b2422;border-color:var(--chalk)}
 .voice select{font:14px "Noto Sans TC";max-width:min(70vw,360px);min-height:34px;border-radius:8px;padding:2px 6px;margin:4px 0}
 .voice.warn{background:#ffd84a;color:#1b2422;border-radius:10px;padding:8px 12px;opacity:1}
 .voice.warn b{color:#1b2422}
@@ -188,6 +189,25 @@ ol.sum li.reading,.twr.reading{background:light-dark(#fff5cc,#3a3517);border-rad
 .twx{margin-top:6px;font-size:14px;display:grid;gap:2px;color:var(--mute)}.twx .kai{font-size:17px;color:var(--ink)}.twx .rom{display:block;font-size:13px}
 .mlist span{font-size:15px}
 .vq .blank{display:inline-block;min-width:2em;border-bottom:3px solid var(--red);color:var(--red)}
+.gwrap{display:grid;gap:12px}
+.gch{margin:0;border:1px solid var(--line);border-radius:14px;padding:12px;background:light-dark(#fbfcfb,#1f2e2c)}
+.gh{font-weight:800;margin-bottom:8px}
+.g-flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.gs{background:var(--paper);border:2px solid #2a78d6;border-radius:12px;padding:6px 10px;font-weight:600;max-width:100%}.gs b{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#2a78d6;color:#fff;font-size:12px;margin-right:6px}
+.ga{color:var(--mute);font-size:18px}
+.g-cyc{position:relative;width:min(100%,360px);aspect-ratio:1;margin:0 auto;border-radius:50%;background:radial-gradient(circle,transparent 36%,light-dark(#eef3f1,#26363a) 37%,light-dark(#eef3f1,#26363a) 39%,transparent 40%)}
+.gn{position:absolute;transform:translate(-50%,-50%);width:34%;background:var(--paper);border:2px solid var(--c);border-radius:12px;padding:5px 6px;font-size:13px;font-weight:600;text-align:center;line-height:1.3}.gn b{display:block;color:var(--c);font-size:12px}
+.gcc{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:32px}
+.g-bar{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;align-items:center}
+.gbl{font-size:14px;font-weight:600;text-align:right}
+.gbt{position:relative;height:26px;background:light-dark(#eef3f1,#26363a);border-radius:6px;overflow:hidden}.gbt i{display:block;height:100%;border-radius:6px}.gbt span{position:absolute;left:8px;top:50%;transform:translateY(-50%);font-size:13px;font-weight:800;color:var(--ink);text-shadow:0 0 3px var(--paper),0 0 3px var(--paper)}
+.g-hub{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:stretch}
+.gcen{background:var(--board);color:#fff;border-radius:50%;aspect-ratio:1;display:grid;place-items:center;text-align:center;font-weight:800;padding:8px;font-size:15px;max-width:150px;justify-self:center;width:100%}
+.gi{border:2px solid var(--c);border-radius:12px;padding:6px;font-size:13px;font-weight:600;display:grid;place-items:center;text-align:center;background:var(--paper)}
+.g-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.gcol{border-top:5px solid var(--c);background:var(--paper);border-radius:10px;padding:8px;box-shadow:0 0 0 1px var(--line) inset}
+.gct{font-weight:800;color:var(--c);margin-bottom:4px}
+.gcx{font-size:14px;padding:3px 0;border-top:1px dashed var(--line)}.gcx:first-of-type{border-top:0}
 </style>
 </head>
 <body>
@@ -203,6 +223,7 @@ ol.sum li.reading,.twr.reading{background:light-dark(#fff5cc,#3a3517);border-rad
   <p class="sub" id="sub"></p>
   <div class="chips" id="chips"></div>
   <p class="voice" id="voice"></p>
+  <button type="button" class="autob" id="autoBtn" aria-pressed="true">🔊 自動發音：開</button>
 </header>
 <nav class="modes" role="tablist" id="modes"></nav>
 <main>
@@ -213,8 +234,8 @@ ol.sum li.reading,.twr.reading{background:light-dark(#fff5cc,#3a3517);border-rad
       <li><b>各版本各課生字、注音、語詞</b>：<a href="https://leyleyaiink.github.io/kids-chinese/" target="_blank" rel="noopener">國語生字學習站</a>（作者 leyleyaiink），該站整理自<a href="https://pedia.cloud.edu.tw/" target="_blank" rel="noopener">教育部教育百科</a>的生字詞彙表。上學期為 115 學年版本，下學期為 114 學年版本，若與課本不同，請以課本為準。</li>
       <li><b>字義</b>：教育部<a href="https://dict.mini.moe.edu.tw/" target="_blank" rel="noopener">《國語小字典》</a>，依<a href="https://creativecommons.org/licenses/by-nd/3.0/tw/" target="_blank" rel="noopener">創用CC 姓名標示－禁止改作 3.0 臺灣</a>授權使用，原文照錄未改寫。</li>
       <li><b>其餘約 800 字的解釋與例句</b>：本站自行編寫，若有錯誤歡迎回報。</li>
-      <li><b>閩南語</b>：臺羅拼音、辭典解釋與例句取自教育部<a href="https://sutian.moe.edu.tw/" target="_blank" rel="noopener">《臺灣台語常用詞辭典》</a>（創用CC 姓名標示－禁止改作 3.0 臺灣，原文照錄；資料經 <a href="https://github.com/g0v/moedict-data-twblg" target="_blank" rel="noopener">g0v moedict-data-twblg</a> 轉換）。主題分類與華語對照由本站編寫。台語真人錄音同樣出自該辭典，音檔由 <a href="https://www.moedict.tw/" target="_blank" rel="noopener">萌典</a> 提供，需要連網播放。</li>
-      <li><b>自然、社會、健康</b>：各單元的重點整理、是非題、情境題、排序與分類題，以及重點名詞與解釋，都由本站依十二年國教課綱的學習主題編寫，不是課本內容；單元名稱與順序可能和各版本課本不同，請以課本為準。</li>
+      <li><b>閩南語</b>：臺羅拼音、解釋、例句與真人錄音（詞條音檔、例句音檔）都取自教育部<a href="https://sutian.moe.edu.tw/" target="_blank" rel="noopener">《臺灣台語常用詞辭典》</a>開放資料（創用CC 姓名標示－禁止改作 3.0 臺灣），原文照錄、錄音未經修改。主題分類與華語對照由本站編寫。</li>
+      <li><b>自然、社會、健康</b>：各單元的重點整理、圖解（流程圖、循環圖、長條圖、分類表）、是非題、情境題、排序與分類題，以及重點名詞與解釋，都由本站依十二年國教課綱的學習主題編寫，不是課本內容；單元名稱與順序可能和各版本課本不同，請以課本為準。</li>
       <li><b>圖示</b>：各裝置內建的表情符號（emoji）。</li>
       <li><b>朗讀</b>：國語、自然、社會、健康用裝置內建的語音合成，不是真人錄音；閩南語用上面的辭典真人錄音。</li>
     </ul>
@@ -246,6 +267,8 @@ const modesFor=()=>cfg.sub==="zh"?MODES:VMODES[cfg.sub];
 const mkey=()=>cfg.sub==="zh"?"w5_mode":"sz_mode_"+cfg.sub;
 let mode=store.get(mkey(),"zy2c");if(!modesFor().some(m=>m[0]===mode))mode=modesFor()[0][0];
 let VOC=null;
+let AUTO=store.get("sz_auto",true);
+function autoUI(){const b=$("autoBtn");if(!b)return;b.setAttribute("aria-pressed",AUTO);b.textContent="🔊 自動發音："+(AUTO?"開":"關")}
 function key(){return cfg.sub==="zh"?cfg.v+cfg.g+cfg.s:cfg.sub+cfg.g+(cfg.sub==="tw"?"":cfg.s)}
 function lessons(){if(cfg.sub!=="zh"){if(!VOC)return[];if(cfg.sub==="tw")return VOC.tw.filter(x=>x[0]===cfg.g).map((x,i)=>({i,t:x[1],c:x[2]}));return (((VOC[cfg.sub]||{})[cfg.g]||{})[cfg.s]||[]).map((x,i)=>({i,t:x[0],c:x[1]}))}
   if(!DATA)return[];return ((DATA.v[cfg.v]||{})[cfg.s]||[]).map((l,i)=>({i,g:l[0],n:l[1],t:l[2],c:l[3]})).filter(l=>l.g===cfg.g)}
@@ -357,6 +380,7 @@ function ask(){
   }
   $("stage").innerHTML=hud()+`<div class="card">${html}<div class="opts">${opts.map((o,k)=>`<button class="opt ${t==="c2zy"?"zy":"kai"}" data-k="${k}">${esc(o.v)}</button>`).join("")}</div><div class="fb" id="fb"></div></div>`;
   G.opts=opts;G.locked=false;
+  if(AUTO&&t!=="c2zy")setTimeout(()=>say(w.w),250);
 }
 $("stage").addEventListener("click",e=>{
   if(cfg.sub!=="zh")return;
@@ -367,7 +391,7 @@ $("stage").addEventListener("click",e=>{
     document.querySelectorAll(".opt").forEach((b,j)=>{if(G.opts[j].ok)b.classList.add("good")});
     if(ok){G.score+=10;$("fb").innerHTML=`<span style="color:var(--ok)">答對了！「${esc(w.w)}」</span>${wzLine(w)}${shortMean(w)}`;if(mode==="wrong")removeWrong(w)}
     else{o.classList.add("bad");G.miss.push(w);addWrong(w);$("fb").innerHTML=`<span style="color:var(--red)">再記一次：${esc(w.c)} 念 ${esc(w.z)}，「${esc(w.w)}」</span>${wzLine(w)}${shortMean(w)}`}
-    speak(w.w);try{$("fb").scrollIntoView({block:"nearest",behavior:"smooth"})}catch(e){}$("fb").insertAdjacentHTML("beforeend",`<div class="row"><button class="btn red" data-act="next">下一題 →</button></div>`);G.timer=setTimeout(next,ok?3500:6000);return}
+    if(AUTO)speak(w.w);try{$("fb").scrollIntoView({block:"nearest",behavior:"smooth"})}catch(e){}$("fb").insertAdjacentHTML("beforeend",`<div class="row"><button class="btn red" data-act="next">下一題 →</button></div>`);G.timer=setTimeout(next,ok?3500:6000);return}
   const a=e.target.closest("[data-act]");if(a)act(a.dataset.act);
 });
 function next(){clearTimeout(G.timer);if(G.done===G.i)return;G.done=G.i;G.i++;if(G.i>=G.qs.length)return finish();G.type==="write"?writeQ():ask()}
@@ -390,6 +414,7 @@ function writeQ(){
   <button class="say" data-say="${esc(w.w)}">🔈 聽語詞</button>
   <div class="row"><button class="btn alt" data-act="clear">擦掉重寫</button><button class="btn" data-act="show">看答案</button></div>
   <p class="fb" id="wfb"></p><div class="row" id="judge" hidden><button class="btn red" data-act="right">我寫對了 ✓</button><button class="btn alt" data-act="redo">寫錯了，收進錯字本</button></div></div></div></div>`;
+  if(AUTO)setTimeout(()=>say(w.w),250);
   const cv=$("cv"),r=cv.getBoundingClientRect(),d=window.devicePixelRatio||1;cv.width=r.width*d;cv.height=r.height*d;ctx=cv.getContext("2d");ctx.scale(d,d);
   ctx.lineWidth=Math.max(6,r.width/32);ctx.lineCap=ctx.lineJoin="round";ctx.strokeStyle=getComputedStyle(document.body).color;
   const pt=e=>{const b=cv.getBoundingClientRect();return [e.clientX-b.left,e.clientY-b.top]};
@@ -417,30 +442,34 @@ function showList(){
   const L=lessons().filter((l,k)=>sel.has(k));if(!L.length)return empty("先在上面點選課次，就能看到生字表。");
   $("stage").innerHTML=L.map(l=>`<div class="lsh"><div class="ls">${esc(l.t)}</div><button class="play" data-play="${l.i}" data-label="▶ 播放整課生字">▶ 播放整課生字</button></div><div class="list" data-lk="${l.i}">${l.c.map((x,j)=>`<div class="li" role="button" tabindex="0" data-card="${l.i}.${j}" data-say="${esc(x[2])}" data-c="${esc(x[0])}">${x[4]?`<span class="e" aria-hidden="true">${x[4]}</span>`:""}<div class="c kai">${esc(x[0])}</div><div class="z">${esc(x[1])}</div><div class="w">${esc(x[2])}</div></div>`).join("")}</div>`).join("")+`<p class="note">點字卡可以看字義、例句並聽語詞；按「播放整課生字」會依序念「語詞的字」，例如「沙灘的灘」，再按一次可停止。</p>`;
 }
-segs();tabs();voiceNote();
+segs();tabs();voiceNote();autoUI();$("autoBtn").onclick=()=>{AUTO=!AUTO;store.set("sz_auto",AUTO);autoUI();if(!AUTO){try{speechSynthesis.cancel()}catch(e){}if(typeof twStop==="function")twStop()}};
 $("stage").addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches("[data-card],[data-vcard]")){e.preventDefault();e.target.click()}});
 
 /* ---------- 閩南語／自然／社會／健康：各科有自己的玩法 ---------- */
 function loadVoc(){if(VOC)return Promise.resolve(VOC);return fetch("vocab.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{VOC=d;sel=new Set(store.get("sz_sel_"+key(),[0]));chips();start();return d}).catch(()=>empty("資料載入失敗，請重新整理頁面。"))}
 const twSub=()=>cfg.sub==="tw";
 const unitWord=()=>twSub()?"主題":"單元";
-function vItems(x,l){return twSub()?{t:x[0],r:x[1],m:x[2],d:x[3],x:x[4],e:x[5]||"",id:x[6]||"",l}:{t:x[0],r:"",m:x[1],d:"",x:"",e:x[2]||"",l}}
+function vItems(x,l){return twSub()?{t:x[0],r:x[1],m:x[2],d:x[3],x:x[4],e:x[5]||"",id:x[6]?"w/"+x[6]:"",sid:x[7]?"s/"+x[7]:"",l}:{t:x[0],r:"",m:x[1],d:"",x:"",e:x[2]||"",l}}
 function vPool(){const out=[];lessons().forEach((l,k)=>{if(sel.has(k))l.c.forEach(x=>out.push(vItems(x,l.t)))});return out}
 function vAll(){const out=[];lessons().forEach(l=>l.c.forEach(x=>out.push(vItems(x,l.t))));return out}
 function exParts(x){const m=String(x||"").match(/￹(.*?)￺(.*?)￻(.*)/);return m?{h:m[1],r:m[2].trim(),c:m[3]}:null}
 const twFace=w=>`<span class="kai" style="font-size:1.15em">${esc(w.t)}</span><span class="rom">${esc(w.r)}</span>`;
 const exOf=l=>((VOC.ex||{})[cfg.sub]||{})[`${cfg.g}|${cfg.s}|${l.t}`]||null;
 let V=null,SEQ=0;
-/* 台語真人錄音：教育部《臺灣台語常用詞辭典》的錄音，由萌典放在 r2-assets.moedict.tw */
-const TWA=id=>`https://r2-assets.moedict.tw/audio/t/${String(id).padStart(5,"0")}.mp3`;
-let AU=null,twWarned=false;
+/* 台語真人錄音：教育部《臺灣台語常用詞辭典》詞條與例句錄音（原檔，放在 tw/w 詞、tw/s 例句） */
+const TWA=p=>`tw/${p}.mp3`;
+let AU=null,twWarned=false,twSeq=0;
 function toast(msg){let t=$("toast");if(!t){t=document.createElement("div");t.id="toast";t.className="toast";t.setAttribute("role","status");document.body.appendChild(t)}t.innerHTML=msg;t.classList.add("on");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("on"),6000)}
-function twFail(){if(twWarned)return;twWarned=true;toast(`台語錄音播不出來。可能是網路沒連上，或在預覽畫面中被擋住；請到 <a href="https://biancaliu.github.io/chinese-shengzi-game/" target="_blank" rel="noopener">遊戲網站</a> 使用。`)}
-function twStop(){try{if(AU){AU.onended=AU.onerror=null;AU.pause()}}catch(e){}AU=null}
+function twFail(){if(twWarned)return;twWarned=true;toast(`台語錄音播不出來，請確認網路連線（第一次播放要先下載音檔），手機請把靜音關掉。`)}
+function twStop(){twSeq++;try{if(AU){AU.onended=AU.onerror=null;AU.pause()}}catch(e){}AU=null}
 function twPlay(id,done){twStop();try{speechSynthesis.cancel()}catch(e){}
-  if(!id){if(done)setTimeout(done,300);return}
-  let f=false;const fin=()=>{if(f)return;f=true;clearTimeout(tm);if(done)done()};const tm=setTimeout(fin,8000);
-  try{const a=new Audio(TWA(id));AU=a;a.onended=fin;a.onerror=()=>{twFail();fin()};const p=a.play();if(p&&p.catch)p.catch(()=>{twFail();fin()})}catch(e){twFail();fin()}}
+  const list=String(id||"").split("|").filter(Boolean);const my=++twSeq;
+  const next=()=>{if(my!==twSeq)return;if(!list.length){if(done)setTimeout(done,200);return}const p=list.shift();
+    let f=false;const fin=()=>{if(f)return;f=true;clearTimeout(tm);setTimeout(next,list.length?450:0)};const tm=setTimeout(fin,15000);
+    try{const a=new Audio(TWA(p));AU=a;a.onended=fin;a.onerror=()=>{twFail();fin()};const pr=a.play();if(pr&&pr.catch)pr.catch(()=>{twFail();fin()})}catch(e){twFail();fin()}};
+  next()}
+const exBtn=w=>w.sid?`<button class="say tws" data-tw="${esc(w.sid)}" aria-label="聽例句">🔊 聽例句</button>`:"";
+const both=w=>[w.id,w.sid].filter(Boolean).join("|");
 const twBtn=(w,label)=>w.id?`<button class="say tws" data-tw="${esc(w.id)}" aria-label="聽台語：${esc(w.t)}">🔊 ${label||"聽台語"}</button>`:"";
 /* 依序念一串（重點朗讀、整個主題播放）：換頁或再按一次就停 */
 function seqRun(items,player,btn){const my=++SEQ;if(btn){btn.classList.add("on");btn.dataset.label=btn.dataset.label||btn.textContent;btn.textContent="■ 停止"}
@@ -526,6 +555,8 @@ function vAsk(){
   $("stage").onclick=vClick;
   if(q.k==="ord")drawOrd();if(q.k==="cls")drawCls();
   if(q.k==="lis")twPlay(w.id);
+  else if(AUTO&&q.k==="rom")twPlay(w.id);
+  else if(AUTO&&!twSub())vAutoRead(q);
 }
 function drawOrd(){const O=V.ord,q=V.q,done=O.got.length===q.steps.length;
   $("ordbox").innerHTML=`<ol class="ordans">${q.steps.map((_,i)=>{const g=O.got[i];return `<li class="slot ${g?"":"empty"} ${O.res?O.res[i]?"okc":"noc":""}" ${g&&!done?`data-back="${i}"`:""}>${g?esc(g.s):"　"}</li>`}).join("")}</ol>
@@ -533,12 +564,13 @@ function drawOrd(){const O=V.ord,q=V.q,done=O.got.length===q.steps.length;
 function drawCls(){const C=V.cls,q=V.q,all=C.pick.every(p=>p>=0);
   $("clsbox").innerHTML=`<div class="clsl">${C.items.map((it,i)=>`<div class="clsr ${C.res?C.pick[i]===it.ci?"okc":"noc":""}"><span class="clst">${esc(it.t)}</span><span class="clsb">${q.cats.map((c,ci)=>`<button class="cb" data-ci="${i}.${ci}" aria-pressed="${C.pick[i]===ci}"${C.res?" disabled":""}>${esc(c[0])}</button>`).join("")}</span>${C.res&&C.pick[i]!==it.ci?`<small class="fix">→ ${esc(q.cats[it.ci][0])}</small>`:""}</div>`).join("")}</div>
   ${C.res?"":`<div class="row"><button class="btn red" data-chk="1"${all?"":" disabled"}>檢查答案</button></div>`}`}
-function vFeedback(ok,body){
+function vAutoRead(q){const t=q.k==="tf"?"這句話對嗎？"+q.s:q.k==="sce"?q.s:q.k==="ord"?"排排看，"+q.s:q.k==="cls"?"分分看，每一個屬於哪一類？":q.k==="m2t"?q.w.m:q.k==="t2m"?q.w.t:"";if(t)setTimeout(()=>say(t),250)}
+function vFeedback(ok,body,sp){if(AUTO&&sp)setTimeout(()=>say((ok?"答對了。":"再想一想。")+sp),150);
   const q=V.q;if(ok){V.score+=10;if(mode==="wrong")removeVWrong(q)}else{V.miss.push(q);addVWrong(q)}
   $("fb").innerHTML=`<div style="color:${ok?"var(--ok)":"var(--red)"};font-size:18px">${ok?"答對了！":"再想一想："}</div>${body}<div class="row"><button class="btn red" data-vact="next">${V.i+1<V.qs.length?"下一題 →":"看成績"}</button></div>`;
   try{$("fb").scrollIntoView({block:"nearest",behavior:"smooth"})}catch(_){}
 }
-function vInfo(w){return twSub()?`<div class="mean"><b class="kai" style="font-size:22px">${esc(w.t)}</b>　<span class="rom">${esc(w.r)}</span>　${esc(w.m)} ${twBtn(w)}<br><b>辭典</b>　${esc(w.d)}${(()=>{const p=exParts(w.x);return p?`<br><b>例句</b>　<span class="kai">${esc(p.h)}</span><br><span class="rom">${esc(p.r)}</span><br>${esc(p.c)}`:""})()}</div>`:`<div class="mean"><b>${esc(w.t)}</b>　${esc(w.m)}</div>`}
+function vInfo(w){return twSub()?`<div class="mean"><b class="kai" style="font-size:22px">${esc(w.t)}</b>　<span class="rom">${esc(w.r)}</span>　${esc(w.m)} ${twBtn(w)}<br><b>辭典</b>　${esc(w.d)}${(()=>{const p=exParts(w.x);return p?`<br><b>例句</b> ${exBtn(w)}　<span class="kai">${esc(p.h)}</span><br><span class="rom">${esc(p.r)}</span><br>${esc(p.c)}`:""})()}</div>`:`<div class="mean"><b>${esc(w.t)}</b>　${esc(w.m)}</div>`}
 function vClick(e){
   const tw=e.target.closest("[data-tw]");if(tw)return twPlay(tw.dataset.tw);
   const sv=e.target.closest("[data-vsay]");if(sv){seqStop();return say(sv.dataset.vsay)}
@@ -552,19 +584,19 @@ function vClick(e){
   if(!V||!V.q)return;const q=V.q;
   if(q.k==="ord"){const O=V.ord;if(O.res)return;
     const b=e.target.closest("[data-ord]");if(b){O.got.push(O.left.splice(+b.dataset.ord,1)[0]);
-      if(!O.left.length){O.res=O.got.map((g,i)=>g.i===i);const ok=O.res.every(Boolean);drawOrd();vFeedback(ok,ok?`<div class="mean">${esc(q.steps.join(" → "))}</div>`:`<div class="mean"><b>正確順序</b><br>${esc(q.steps.join(" → "))}</div>`)}else drawOrd();return}
+      if(!O.left.length){O.res=O.got.map((g,i)=>g.i===i);const ok=O.res.every(Boolean);drawOrd();vFeedback(ok,ok?`<div class="mean">${esc(q.steps.join(" → "))}</div>`:`<div class="mean"><b>正確順序</b><br>${esc(q.steps.join(" → "))}</div>`,"正確順序是："+q.steps.join("，"))}else drawOrd();return}
     const bk=e.target.closest("[data-back]");if(bk){const i=+bk.dataset.back;O.left.push(...O.got.splice(i));drawOrd()}return}
   if(q.k==="cls"){const C=V.cls;if(C.res)return;
     const cb=e.target.closest("[data-ci]");if(cb){const [i,ci]=cb.dataset.ci.split(".").map(Number);C.pick[i]=ci;drawCls();return}
     if(e.target.closest("[data-chk]")){C.res=true;const ok=C.pick.every((p,i)=>p===C.items[i].ci);drawCls();
-      vFeedback(ok,`<div class="mean">${q.cats.map(c=>`<b>${esc(c[0])}</b>：${esc(c[1].join("、"))}`).join("<br>")}</div>`)}return}
+      vFeedback(ok,`<div class="mean">${q.cats.map(c=>`<b>${esc(c[0])}</b>：${esc(c[1].join("、"))}`).join("<br>")}</div>`,q.cats.map(c=>c[0]+"："+c[1].join("、")).join("。"))}return}
   const o=e.target.closest(".vopt");if(!o||V.locked)return;V.locked=true;
   const k=+o.dataset.k,ok=V.opts[k].ok;
   document.querySelectorAll(".vopt").forEach((b,j)=>{b.disabled=true;if(V.opts[j].ok)b.classList.add("good")});if(!ok)o.classList.add("bad");
-  if(q.k==="tf")return vFeedback(ok,`<div class="mean">這句話是<b>${q.a?"對的":"錯的"}</b>。${esc(q.why)}</div>`);
-  if(q.k==="sce")return vFeedback(ok,`<div class="mean"><b>答案</b>　${esc(q.a)}</div>`);
+  if(q.k==="tf")return vFeedback(ok,`<div class="mean">這句話是<b>${q.a?"對的":"錯的"}</b>。${esc(q.why)}</div>`,`這句話是${q.a?"對的":"錯的"}。${q.why}`);
+  if(q.k==="sce")return vFeedback(ok,`<div class="mean"><b>答案</b>　${esc(q.a)}</div>`,"答案是："+q.a);
   vFeedback(ok,vInfo(q.w));
-  if(twSub())twPlay(q.w.id);else speak(q.w.t);
+  if(AUTO){if(twSub())twPlay(both(q.w));else speak(q.w.t)}
 }
 function vNext(){if(V.done===V.i)return;V.done=V.i;V.i++;if(V.i<V.qs.length)return vAsk();
   V.q=null;const pct=V.score/(V.qs.length*10),st=pct>=.9?3:pct>=.6?2:pct>0?1:0;
@@ -575,24 +607,39 @@ function vNext(){if(V.done===V.i)return;V.done=V.i;V.i++;if(V.i<V.qs.length)retu
 function addVWrong(q){const id=qid(q);if(!wrongBook.some(x=>x&&x.k&&qid(x)===id)){wrongBook.push(q);store.set(wkey(),wrongBook);tabs()}}
 function removeVWrong(q){const id=qid(q),n=wrongBook.length;wrongBook=wrongBook.filter(x=>!(x&&x.k&&qid(x)===id));if(n!==wrongBook.length){store.set(wkey(),wrongBook);tabs()}}
 /* 重點整理（自然／社會／健康）與主題重點（閩南語） */
+
+/* 圖解：依資料畫流程圖、循環圖、長條圖、概念圖、分類表 */
+const GC=["#2a78d6","#1f9e6b","#e0861a","#c0398c","#7a5cd6","#d64545","#1497a8"];
+function gChart(G){const h=`<div class="gh">${esc(G.h)}</div>`;
+  if(G.t==="flow")return `<figure class="gch">${h}<div class="g-flow">${G.d.map((x,i)=>`${i?'<span class="ga" aria-hidden="true">➜</span>':""}<div class="gs"><b>${i+1}</b>${esc(x)}</div>`).join("")}</div></figure>`;
+  if(G.t==="cycle"){const n=G.d.length;return `<figure class="gch">${h}<div class="g-cyc" role="list">${G.d.map((x,i)=>{const a=-Math.PI/2+i*2*Math.PI/n,X=50+31*Math.cos(a),Y=50+33*Math.sin(a);return `<div class="gn" role="listitem" style="left:${X}%;top:${Y}%;--c:${GC[i%GC.length]}"><b>${i+1}</b>${esc(x)}</div>`}).join("")}<div class="gcc" aria-hidden="true">🔄</div></div><figcaption class="note">依 1→${n} 的順序轉一圈，再回到 1</figcaption></figure>`}
+  if(G.t==="bar"){const mx=Math.max(...G.d.map(x=>x[1]))||1;return `<figure class="gch">${h}<div class="g-bar">${G.d.map((x,i)=>`<div class="gbl">${esc(x[0])}</div><div class="gbt"><i style="width:${Math.max(2,x[1]/mx*100)}%;background:${GC[i%GC.length]}"></i><span>${x[1]} ${esc(G.u)}</span></div>`).join("")}</div>${/示意|約略/.test(G.h)?'<figcaption class="note">數字為約略或示意，用來比較大小。</figcaption>':""}</figure>`}
+  if(G.t==="hub"){const pos=[[1,1],[1,2],[1,3],[2,1],[2,3],[3,1],[3,2],[3,3]];return `<figure class="gch"><div class="g-hub"><div class="gcen" style="grid-area:2/2">${esc(G.h)}</div>${G.d.slice(0,8).map((x,i)=>`<div class="gi" style="grid-area:${pos[i][0]}/${pos[i][1]};--c:${GC[i%GC.length]}">${esc(x)}</div>`).join("")}</div></figure>`}
+  if(G.t==="cols")return `<figure class="gch">${h}<div class="g-cols">${G.d.map((c,i)=>`<div class="gcol" style="--c:${GC[i%GC.length]}"><div class="gct">${esc(c[0])}</div>${c[1].map(t=>`<div class="gcx">${esc(t)}</div>`).join("")}</div>`).join("")}</div></figure>`;
+  return ""}
+function unitCharts(X){const out=[];(X.G||[]).forEach(g=>out.push(gChart(g)));
+  const hasFlow=(X.G||[]).some(g=>g.t==="flow"||g.t==="cycle");
+  X.O.forEach(o=>{if(!hasFlow)out.push(gChart({t:"flow",h:o[0],d:o[1]}))});
+  X.C.forEach(c=>out.push(gChart({t:"cols",h:"分類："+c.map(x=>x[0]).join("／"),d:c})));
+  return out.length?`<h3 class="kt">📊 圖解</h3><div class="gwrap">${out.join("")}</div>`:""}
 function vSum(){
   const L=lessons().map((l,i)=>({...l,i})).filter(l=>sel.has(l.i));if(!L.length)return empty(`先在上面點選${unitWord()}，就能看到重點。`);
   const M=modesFor().filter(m=>!["sum","list","wrong","mem"].includes(m[0]));
   if(twSub()){
     $("stage").innerHTML=L.map(l=>`<div class="card sumc"><div class="lsh"><div class="ls">${esc(l.t)}</div><button class="play" data-read="${l.i}">▶ 播放整個主題</button></div>
-      <p class="note">這個主題要會說的台語詞。按 🔊 聽教育部辭典的真人錄音，跟著念念看。</p>
-      <div class="twl" data-rbox="${l.i}">${l.c.map((x,j)=>{const w=vItems(x,l.t),p=exParts(w.x);return `<div class="twr" ${w.id?`data-twid="${esc(w.id)}"`:""}><div class="twh">${w.e?`<span class="e">${w.e}</span>`:""}<span class="kai tt">${esc(w.t)}</span><span class="rom">${esc(w.r)}</span><span class="tm">${esc(w.m)}</span>${twBtn(w,"聽")}</div>${p?`<div class="twx"><span class="kai">${esc(p.h)}</span><span class="rom">${esc(p.r)}</span><span>${esc(p.c)}</span></div>`:""}</div>`}).join("")}</div>
+      <p class="note">這個主題要會說的台語詞和例句。按 🔊 聽教育部辭典的真人錄音，「播放整個主題」會一個詞、一句例句依序念，跟著念念看。</p>
+      <div class="twl" data-rbox="${l.i}">${l.c.map((x,j)=>{const w=vItems(x,l.t),p=exParts(w.x);return `<div class="twr" ${w.id?`data-twid="${esc(both(w))}"`:""}><div class="twh">${w.e?`<span class="e">${w.e}</span>`:""}<span class="kai tt">${esc(w.t)}</span><span class="rom">${esc(w.r)}</span><span class="tm">${esc(w.m)}</span>${twBtn(w,"聽")}</div>${p?`<div class="twx"><span class="kai">${esc(p.h)} ${exBtn(w)}</span><span class="rom">${esc(p.r)}</span><span>${esc(p.c)}</span></div>`:""}</div>`}).join("")}</div>
       <div class="row gos">${M.map(m=>`<button class="btn alt" data-go="${m[0]}.${l.i}">${m[1]}</button>`).join("")}</div></div>`).join("")+vNote();
   }else{
     $("stage").innerHTML=L.map(l=>{const X=exOf(l);return `<div class="card sumc"><div class="lsh"><div class="ls">${esc(l.t)}</div>${X?`<button class="play" data-read="${l.i}">🔈 朗讀重點</button>`:""}</div>
-      ${X?`<ol class="sum" data-rbox="${l.i}">${X.S.map(s=>`<li>${esc(s)}</li>`).join("")}</ol>`:`<p class="note">這個單元的重點還在準備中。</p>`}
+      ${X?`<ol class="sum" data-rbox="${l.i}">${X.S.map(s=>`<li>${esc(s)}</li>`).join("")}</ol>${unitCharts(X)}`:`<p class="note">這個單元的重點還在準備中。</p>`}
       <h3 class="kt">重要名詞</h3><div class="tchips">${l.c.map((x,j)=>`<button class="chipb" data-vcard="${l.i}.${j}">${x[2]?x[2]+" ":""}${esc(x[0])}</button>`).join("")}</div>
       <div class="row gos"><span class="note">讀完了？來挑戰：</span>${M.map(m=>`<button class="btn alt" data-go="${m[0]}.${l.i}">${m[1]}</button>`).join("")}</div></div>`}).join("")
       +`<p class="note">重點、題目與名詞解釋由本站依十二年國教課綱主題編寫，單元名稱與順序可能和課本不同，請以課本與老師說明為準。</p>`;
   }
   $("stage").onclick=vClick;
 }
-function vNote(){return twSub()?`<p class="note">🔊 台語發音：教育部《臺灣台語常用詞辭典》真人錄音（音檔由萌典 moedict.tw 提供）。需要連上網路；手機請先把靜音關掉。</p>`:""}
+function vNote(){return twSub()?`<p class="note">🔊 台語發音與例句：教育部《臺灣台語常用詞辭典》真人錄音（原檔）。手機請先把靜音關掉。</p>`:""}
 function vMem(){
   const P=vPool();if(P.length<3)return empty("翻牌配對至少要 3 個詞，請多選幾個"+unitWord()+"。");
   const pick=shuffle(P).filter((w,i,a)=>a.findIndex(x=>x.t===w.t||x.m===w.m)===i).slice(0,6);
@@ -604,7 +651,7 @@ function vMem(){
   $("stage").onclick=e=>{const a=e.target.closest("[data-vact]");if(a)return start();const b=e.target.closest("[data-mk]");if(!b||lock)return;const c=cards[+b.dataset.mk];if(c.open||c.done)return;
     c.open=true;open.push(c);
     if(open.length===2){moves++;const [x,y]=open;
-      if(x.id===y.id&&x.a!==y.a){x.done=y.done=true;done++;open=[];if(twSub())twPlay(pick[x.id].id);else speak(pick[x.id].t);draw()}
+      if(x.id===y.id&&x.a!==y.a){x.done=y.done=true;done++;open=[];if(AUTO){if(twSub())twPlay(pick[x.id].id);else speak(pick[x.id].t)}draw()}
       else{lock=true;draw();setTimeout(()=>{x.open=y.open=false;open=[];lock=false;draw()},1100)}}
     else draw()};
 }
@@ -613,11 +660,11 @@ function vList(){
   $("stage").innerHTML=L.map(l=>`<div class="lsh"><div class="ls">${esc(l.t)}</div></div><div class="list vlist">${l.c.map((x,j)=>{const w=vItems(x,l.t);return `<div class="li" role="button" tabindex="0" data-vcard="${l.i}.${j}">${w.e?`<span class="e" aria-hidden="true">${w.e}</span>`:""}<div class="c ${twSub()?"kai":""}" style="font-size:${twSub()?"32px":"22px"}">${esc(w.t)}</div>${twSub()?`<div class="z rom">${esc(w.r)}</div>`:""}<div class="w">${esc(w.m)}</div></div>`}).join("")}</div>`).join("")+vNote()+(twSub()?`<p class="note">點詞卡可以聽台語、看例句。</p>`:`<p class="note">名詞與解釋由本站依十二年國教課綱主題整理，請以課本為準。點名詞卡可以聽發音。</p>`);
   $("stage").onclick=vClick;
 }
-function vCard(w){if(twSub())twPlay(w.id);else say(w.t);
+function vCard(w){if(AUTO){if(twSub())twPlay(both(w));else say(w.t)}
   const box=document.createElement("div");box.className="sheet";const p=exParts(w.x);
   box.innerHTML=`<div class="sh" role="dialog" aria-modal="true" aria-label="${esc(w.t)}"><button class="x" aria-label="關閉">✕</button>
   <div class="sh-top"><div><div class="sh-w ${twSub()?"kai":""}" style="font-size:34px">${esc(w.t)}</div>${twSub()?`<div class="sh-z rom">${esc(w.r)}</div>`:""}</div>${w.e?`<div class="big-e" aria-hidden="true">${w.e}</div>`:""}</div>
-  ${twSub()?`<div class="row" style="justify-content:flex-start">${twBtn(w,"再聽一次台語")}</div><h3>華語</h3><p>${esc(w.m)}</p><h3>辭典解釋</h3><p>${esc(w.d)}</p>${p?`<h3>例句</h3><p class="ex"><span class="kai">${esc(p.h)}</span><br><span class="rom">${esc(p.r)}</span><br>${esc(p.c)}</p>`:""}<p class="note">臺羅、解釋、例句與錄音：教育部《臺灣台語常用詞辭典》（創用CC 姓名標示－禁止改作 3.0 臺灣）。華語對照由本站編寫。</p>`
+  ${twSub()?`<div class="row" style="justify-content:flex-start">${twBtn(w,"聽台語")} ${exBtn(w)}</div><h3>華語</h3><p>${esc(w.m)}</p><h3>辭典解釋</h3><p>${esc(w.d)}</p>${p?`<h3>例句</h3><p class="ex"><span class="kai">${esc(p.h)}</span> ${exBtn(w)}<br><span class="rom">${esc(p.r)}</span><br>${esc(p.c)}</p>`:""}<p class="note">臺羅、解釋、例句與錄音：教育部《臺灣台語常用詞辭典》（創用CC 姓名標示－禁止改作 3.0 臺灣）。華語對照由本站編寫。</p>`
   :`<h3>解釋</h3><p>${esc(w.m)}</p><div class="row" style="justify-content:flex-start"><button class="say" data-c1="1">🔈 聽</button></div><p class="note">由本站依課綱主題編寫，請以課本為準。</p>`}</div>`;
   const close=()=>{box.remove();document.removeEventListener("keydown",k)};const k=e=>{if(e.key==="Escape")close()};
   box.onclick=e=>{const t=e.target.closest("[data-tw]");if(t)return twPlay(t.dataset.tw);if(e.target===box||e.target.closest(".x"))close();else if(e.target.closest("[data-c1]"))say(w.t)};document.addEventListener("keydown",k);
