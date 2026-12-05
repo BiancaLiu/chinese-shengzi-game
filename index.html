@@ -36,7 +36,7 @@ main{padding-bottom:calc(40px + env(safe-area-inset-bottom))!important}
 .inst{flex:none;background:var(--chalk);color:#1b2422;border:0;border-radius:999px;padding:8px 14px;min-height:40px;font:700 14px "Noto Sans TC";cursor:pointer}
 #iosTip{background:#ffffff1a;border-radius:10px;padding:8px 12px;font-size:14px;margin:0 0 10px}
 h1{margin:0;font:900 clamp(26px,5vw,40px)/1.1 "Noto Sans TC",sans-serif;text-wrap:balance}
-h1 span{color:var(--chalk)}
+h1 span{color:var(--chalk)}h1 #h1s{color:inherit}
 .sub{margin:4px 0 12px;font-size:14px;opacity:.85}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chip{border:1.5px solid #ffffff55;background:transparent;color:#fff;border-radius:999px;padding:6px 12px;min-height:38px;font:inherit;font-size:14px;cursor:pointer}
@@ -140,6 +140,21 @@ button:focus-visible{outline:3px solid var(--chalk);outline-offset:2px}
 .sh ol{margin:0;padding-left:1.4em}.sh li{margin:4px 0}
 .sh .ex{background:light-dark(#fff6d6,#3a3214);border-radius:10px;padding:8px 12px}
 .sh .x{float:right;border:0;background:var(--line);color:var(--ink);border-radius:999px;width:40px;height:40px;font-size:20px;cursor:pointer}
+.vq{font:700 clamp(26px,6vw,40px)/1.3 "Noto Sans TC";margin:10px 0;text-align:center}
+.vq-s{font-size:clamp(18px,4.2vw,24px);font-weight:700;text-align:left;background:light-dark(#f3f7f5,#22302e);border-radius:12px;padding:12px 14px}
+.vq .kai{font-size:1.3em}
+.rom{display:block;font:600 0.62em/1.3 "Noto Sans",system-ui,sans-serif;color:var(--red);letter-spacing:.02em}
+.opt .rom{font-size:16px}.opt.good .rom,.opt.bad .rom{color:#fff}.mean .rom{display:inline;font-size:14px}
+.vq .rom{font-size:20px}
+.opt.vopt{font-size:22px;padding:8px}
+.opt.vopt .kai{font-size:28px}
+.opts-t{grid-template-columns:repeat(2,minmax(0,1fr))}
+.opt.txt{font:500 16px/1.4 "Noto Sans TC";text-align:left;padding:10px 12px;min-height:64px}
+.vmc{color:var(--ink)!important;font:600 clamp(12px,2.6vw,15px)/1.3 "Noto Sans TC";padding:6px;overflow:hidden}
+.vmc .kai{font-size:clamp(18px,4vw,24px)}.vmc .rom{font-size:11px}
+.vmc:not(.open):not(.done){color:transparent!important}
+.vlist .li{min-height:120px}
+#segSub button{padding:6px 12px}
 .src{font-size:13px;color:var(--mute);margin-top:22px}
 .src a{color:inherit}
 .src h2{font-size:16px;margin:0 0 6px;color:var(--ink)}.src ul{margin:0 0 8px;padding-left:1.2em}.src li{margin:4px 0}
@@ -149,8 +164,9 @@ button:focus-visible{outline:3px solid var(--chalk);outline-offset:2px}
 </head>
 <body>
 <header>
-  <div class="top"><h1>國語 <span>生字闖關</span></h1><button class="inst" id="installBtn" hidden>📲 安裝到裝置</button></div>
+  <div class="top"><h1><span id="h1s">國語</span> <span>學習闖關</span></h1><button class="inst" id="installBtn" hidden>📲 安裝到裝置</button></div>
   <p id="iosTip" hidden>iPhone／iPad：按 Safari 下方的「分享」→「加入主畫面」，就能像 App 一樣開啟。</p>
+  <div class="pick"><div class="seg" id="segSub" role="group" aria-label="科目"></div></div>
   <div class="pick">
     <div class="seg" id="segV" role="group" aria-label="出版社"></div>
     <div class="seg" id="segS" role="group" aria-label="學期"></div>
@@ -169,6 +185,8 @@ button:focus-visible{outline:3px solid var(--chalk);outline-offset:2px}
       <li><b>各版本各課生字、注音、語詞</b>：<a href="https://leyleyaiink.github.io/kids-chinese/" target="_blank" rel="noopener">國語生字學習站</a>（作者 leyleyaiink），該站整理自<a href="https://pedia.cloud.edu.tw/" target="_blank" rel="noopener">教育部教育百科</a>的生字詞彙表。上學期為 115 學年版本，下學期為 114 學年版本，若與課本不同，請以課本為準。</li>
       <li><b>字義</b>：教育部<a href="https://dict.mini.moe.edu.tw/" target="_blank" rel="noopener">《國語小字典》</a>，依<a href="https://creativecommons.org/licenses/by-nd/3.0/tw/" target="_blank" rel="noopener">創用CC 姓名標示－禁止改作 3.0 臺灣</a>授權使用，原文照錄未改寫。</li>
       <li><b>其餘約 800 字的解釋與例句</b>：本站自行編寫，若有錯誤歡迎回報。</li>
+      <li><b>閩南語</b>：臺羅拼音、辭典解釋與例句取自教育部<a href="https://sutian.moe.edu.tw/" target="_blank" rel="noopener">《臺灣台語常用詞辭典》</a>（創用CC 姓名標示－禁止改作 3.0 臺灣，原文照錄；資料經 <a href="https://github.com/g0v/moedict-data-twblg" target="_blank" rel="noopener">g0v moedict-data-twblg</a> 轉換）。主題分類與華語對照由本站編寫。真人發音請到辭典網站聆聽。</li>
+      <li><b>自然、社會、健康</b>：重點名詞與解釋由本站依十二年國教課綱的學習主題編寫，不是課本內容；單元名稱與順序可能和各版本課本不同，請以課本為準。</li>
       <li><b>圖示</b>：各裝置內建的表情符號（emoji）。</li>
       <li><b>朗讀</b>：裝置內建的語音合成，不是真人錄音。</li>
     </ul>
@@ -183,13 +201,20 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const $=id=>document.getElementById(id);
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 let DATA=null;
-let cfg=Object.assign({v:"n",g:5,s:"上"},store.get("sz_cfg",{}));
+let cfg=Object.assign({sub:"zh",v:"n",g:5,s:"上"},store.get("sz_cfg",{}));
 let sel=new Set(store.get("sz_sel_"+key(),[0]));
-let wrongBook=store.get("sz_wrong",[]);
+const wkey=()=>cfg.sub==="zh"?"sz_wrong":"sz_wrong_"+cfg.sub;
+let wrongBook=store.get(wkey(),[]);
 const MODES=[["zy2c","注音找國字"],["c2zy","國字選注音"],["fill","語詞補字"],["mem","翻牌配對"],["write","田字格寫字"],["wrong","錯字本"],["list","生字表"]];
-let mode=store.get("w5_mode","zy2c");
-function key(){return cfg.v+cfg.g+cfg.s}
-function lessons(){if(!DATA)return[];return ((DATA.v[cfg.v]||{})[cfg.s]||[]).map((l,i)=>({i,g:l[0],n:l[1],t:l[2],c:l[3]})).filter(l=>l.g===cfg.g)}
+const SUBS={zh:"國語",tw:"閩南語",zr:"自然",sh:"社會",jk:"健康"};
+const VMODES={tw:[["h2t","看華語選台語"],["t2h","看台語選華語"],["h2r","看漢字選臺羅"],["mem","翻牌配對"],["wrong","錯題本"],["list","詞表"]],term:[["m2t","看解釋選名詞"],["t2m","看名詞選解釋"],["mem","翻牌配對"],["wrong","錯題本"],["list","名詞表"]]};
+const modesFor=()=>cfg.sub==="zh"?MODES:cfg.sub==="tw"?VMODES.tw:VMODES.term;
+const mkey=()=>cfg.sub==="zh"?"w5_mode":"sz_mode_"+cfg.sub;
+let mode=store.get(mkey(),"zy2c");
+let VOC=null;
+function key(){return cfg.sub==="zh"?cfg.v+cfg.g+cfg.s:cfg.sub+cfg.g+(cfg.sub==="tw"?"":cfg.s)}
+function lessons(){if(cfg.sub!=="zh"){if(!VOC)return[];if(cfg.sub==="tw")return VOC.tw.filter(x=>x[0]===cfg.g).map((x,i)=>({i,t:x[1],c:x[2]}));return (((VOC[cfg.sub]||{})[cfg.g]||{})[cfg.s]||[]).map((x,i)=>({i,t:x[0],c:x[1]}))}
+  if(!DATA)return[];return ((DATA.v[cfg.v]||{})[cfg.s]||[]).map((l,i)=>({i,g:l[0],n:l[1],t:l[2],c:l[3]})).filter(l=>l.g===cfg.g)}
 function short(t){const m=t.match(/^(第.+?課)[:：](.*)$/);return m?[m[1],m[2]]:["",t]}
 function pool(){const out=[];lessons().forEach((l,k)=>{if(sel.has(k))l.c.forEach(x=>out.push({c:x[0],z:x[1],w:x[2],wz:x[3],e:x[4]||"",l:short(l.t)[0]||l.t}))});return out}
 /* ---------- 朗讀：一定要挑台灣中文語音，否則多音字、腔調都會怪 ---------- */
@@ -225,25 +250,29 @@ function playLesson(btn){const was=PLAY&&PLAY.btn===btn;stopPlay();if(was)return
   try{speechSynthesis.cancel()}catch(e){}step()}
 /* ---------- 選單 ---------- */
 function segs(){
+  $("segSub").innerHTML=Object.entries(SUBS).map(([k,n])=>`<button data-sub="${k}" aria-pressed="${cfg.sub===k}">${n}</button>`).join("");
+  const zh=cfg.sub==="zh";$("h1s").textContent=zh?"國語生字":SUBS[cfg.sub];$("segV").hidden=!zh;$("segS").hidden=cfg.sub==="tw";
+  if(!zh){$("sub").textContent=cfg.sub==="tw"?`閩南語 ${GN[cfg.g-1]}年級・生活主題常用詞（教育部臺灣台語常用詞辭典）　點主題可以複選`:`${SUBS[cfg.sub]} ${GN[cfg.g-1]}年級${cfg.s}學期・依課綱主題整理的重點名詞　點單元可以複選`;document.title=`${SUBS[cfg.sub]}闖關`}
   $("segV").innerHTML=Object.entries(VN).map(([k,n])=>`<button data-v="${k}" aria-pressed="${cfg.v===k}">${n}</button>`).join("");
   $("segG").innerHTML=GN.map((n,i)=>`<button data-g="${i+1}" aria-pressed="${cfg.g===i+1}">${n}</button>`).join("");
   $("segS").innerHTML=["上","下"].map(s=>`<button data-s="${s}" aria-pressed="${cfg.s===s}">${s}</button>`).join("");
-  $("sub").textContent=`${VN[cfg.v]}版 ${GN[cfg.g-1]}年級${cfg.s}學期（${DATA?DATA.sem[cfg.s]:""}）　點課次可以複選`;
-  document.title=`${GN[cfg.g-1]}${cfg.s}國語生字闖關`;
+  if(zh)$("sub").textContent=`${VN[cfg.v]}版 ${GN[cfg.g-1]}年級${cfg.s}學期（${DATA?DATA.sem[cfg.s]:""}）　點課次可以複選`;
+  if(zh)document.title=`${GN[cfg.g-1]}${cfg.s}國語生字闖關`;
 }
 function onPick(e){const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.sub){cfg.sub=b.dataset.sub;mode=store.get(mkey(),modesFor()[0][0]);if(!modesFor().some(m=>m[0]===mode))mode=modesFor()[0][0];wrongBook=store.get(wkey(),[]);tabs();if(cfg.sub!=="zh")loadVoc()}
   if(b.dataset.v)cfg.v=b.dataset.v;if(b.dataset.g)cfg.g=+b.dataset.g;if(b.dataset.s)cfg.s=b.dataset.s;
   store.set("sz_cfg",cfg);sel=new Set(store.get("sz_sel_"+key(),[0]));segs();chips();start()}
-["segV","segG","segS"].forEach(id=>$(id).onclick=onPick);
+["segSub","segV","segG","segS"].forEach(id=>$(id).onclick=onPick);
 function chips(){const L=lessons();
-  $("chips").innerHTML=L.map((l,k)=>{const [a,b]=short(l.t);return `<button class="chip" data-k="${k}" aria-pressed="${sel.has(k)}">${esc(a||b)}${a?` <small>${esc(b)}</small>`:""}</button>`}).join("")+(L.length?`<button class="chip all" data-k="all" aria-pressed="false">${sel.size===L.length?"全部取消":"全選"}</button>`:"")}
-function tabs(){$("modes").innerHTML=MODES.map(m=>`<button class="mode" role="tab" data-m="${m[0]}" aria-selected="${m[0]===mode}">${m[1]}${m[0]==="wrong"&&wrongBook.length?` (${wrongBook.length})`:""}</button>`).join("")}
+  $("chips").innerHTML=L.map((l,k)=>{const [a,b]=cfg.sub==="zh"?short(l.t):["",l.t];return `<button class="chip" data-k="${k}" aria-pressed="${sel.has(k)}">${esc(a||b)}${a?` <small>${esc(b)}</small>`:""}</button>`}).join("")+(L.length?`<button class="chip all" data-k="all" aria-pressed="false">${sel.size===L.length?"全部取消":"全選"}</button>`:"")}
+function tabs(){$("modes").innerHTML=modesFor().map(m=>`<button class="mode" role="tab" data-m="${m[0]}" aria-selected="${m[0]===mode}">${m[1]}${m[0]==="wrong"&&wrongBook.length?` (${wrongBook.length})`:""}</button>`).join("")}
 $("chips").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;const v=b.dataset.k,L=lessons();
   if(v==="all")sel=sel.size===L.length?new Set():new Set(L.map((_,k)=>k));else{const n=+v;sel.has(n)?sel.delete(n):sel.add(n)}
   store.set("sz_sel_"+key(),[...sel]);chips();start()};
-$("modes").onclick=e=>{const b=e.target.closest(".mode");if(!b)return;mode=b.dataset.m;store.set("w5_mode",mode);tabs();start()};
-function addWrong(w){if(!wrongBook.some(x=>x.c===w.c)){wrongBook.push({c:w.c,z:w.z,w:w.w,wz:w.wz,e:w.e||"",l:w.l});store.set("sz_wrong",wrongBook);tabs()}}
-function removeWrong(w){const n=wrongBook.length;wrongBook=wrongBook.filter(x=>x.c!==w.c);if(n!==wrongBook.length){store.set("sz_wrong",wrongBook);tabs()}}
+$("modes").onclick=e=>{const b=e.target.closest(".mode");if(!b)return;mode=b.dataset.m;store.set(mkey(),mode);tabs();start()};
+function addWrong(w){if(!wrongBook.some(x=>x.c===w.c)){wrongBook.push({c:w.c,z:w.z,w:w.w,wz:w.wz,e:w.e||"",l:w.l});store.set(wkey(),wrongBook);tabs()}}
+function removeWrong(w){const n=wrongBook.length;wrongBook=wrongBook.filter(x=>x.c!==w.c);if(n!==wrongBook.length){store.set(wkey(),wrongBook);tabs()}}
 let DEFS=null,DEFP=null;
 function loadDefs(){return DEFP=DEFP||fetch("defs.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>DEFS=d).catch(()=>{DEFP=null;return null})}
 const defOf=w=>DEFS&&DEFS[w.c+"|"+w.z];
@@ -266,6 +295,7 @@ function empty(msg){$("stage").innerHTML=`<div class="card end"><p style="font-s
 function start(){
   stopPlay();
   $("stage").onclick=null;
+  if(cfg.sub!=="zh")return vStart();
   if(!DATA)return;
   if(!lessons().length)return empty("這個年級學期目前沒有資料。");
   if(mode==="list")return showList();
@@ -295,6 +325,7 @@ function ask(){
   G.opts=opts;G.locked=false;
 }
 $("stage").addEventListener("click",e=>{
+  if(cfg.sub!=="zh")return;
   const pb=e.target.closest("[data-play]");if(pb)return playLesson(pb);
   const cd=e.target.closest("[data-card]");if(cd){const [li,j]=cd.dataset.card.split(".").map(Number);const L=DATA.v[cfg.v][cfg.s][li],x=L[3][j];stopPlay();return openCard({c:x[0],z:x[1],w:x[2],wz:x[3],e:x[4]||""})}
   const s=e.target.closest("[data-say]");if(s)return say(s.dataset.say);
@@ -312,7 +343,7 @@ function finish(){
   ${G.miss.length?`<p class="note">這些字已收進錯字本：</p><div class="wrongs kai">${G.miss.map(w=>`<span>${esc(w.c)}</span>`).join("")}</div>`:""}
   <div class="row"><button class="btn red" data-act="again">再玩一回</button>${wrongBook.length?`<button class="btn alt" data-act="wrong">練錯字本</button>`:""}</div></div>`;
 }
-function act(a){if(a==="next")return next();if(a==="again")start();if(a==="wrong"){mode="wrong";store.set("w5_mode",mode);tabs();start()}
+function act(a){if(a==="next")return next();if(a==="again")start();if(a==="wrong"){mode="wrong";store.set(mkey(),mode);tabs();start()}
   if(a==="show"){$("ans").classList.add("show");$("wfb").innerHTML=`正確答案：<b class="kai" style="font-size:26px">${esc(G.qs[G.i].c)}</b>　自己比一比，寫對了嗎？${shortMean(G.qs[G.i])}`;$("judge").hidden=false}
   if(a==="clear")clearPad();
   if(a==="right"){G.score+=10;removeWrong(G.qs[G.i]);next()}
@@ -353,8 +384,100 @@ function showList(){
   $("stage").innerHTML=L.map(l=>`<div class="lsh"><div class="ls">${esc(l.t)}</div><button class="play" data-play="${l.i}" data-label="▶ 播放整課生字">▶ 播放整課生字</button></div><div class="list" data-lk="${l.i}">${l.c.map((x,j)=>`<div class="li" role="button" tabindex="0" data-card="${l.i}.${j}" data-say="${esc(x[2])}" data-c="${esc(x[0])}">${x[4]?`<span class="e" aria-hidden="true">${x[4]}</span>`:""}<div class="c kai">${esc(x[0])}</div><div class="z">${esc(x[1])}</div><div class="w">${esc(x[2])}</div></div>`).join("")}</div>`).join("")+`<p class="note">點字卡可以看字義、例句並聽語詞；按「播放整課生字」會依序念「語詞的字」，例如「沙灘的灘」，再按一次可停止。</p>`;
 }
 segs();tabs();voiceNote();
-$("stage").addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches("[data-card]")){e.preventDefault();e.target.click()}});
-fetch("data.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{DATA=d;segs();chips();start();loadDefs()}).catch(()=>empty("生字資料載入失敗，請重新整理頁面。"));
+$("stage").addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches("[data-card],[data-vcard]")){e.preventDefault();e.target.click()}});
+
+/* ---------- 閩南語／自然／社會／健康 ---------- */
+function loadVoc(){if(VOC)return Promise.resolve(VOC);return fetch("vocab.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{VOC=d;sel=new Set(store.get("sz_sel_"+key(),[0]));chips();start();return d}).catch(()=>empty("資料載入失敗，請重新整理頁面。"))}
+const twSub=()=>cfg.sub==="tw";
+function vItems(x,l){return twSub()?{t:x[0],r:x[1],m:x[2],d:x[3],x:x[4],e:x[5]||"",l}:{t:x[0],r:"",m:x[1],d:"",x:"",e:x[2]||"",l}}
+function vPool(){const out=[];lessons().forEach((l,k)=>{if(sel.has(k))l.c.forEach(x=>out.push(vItems(x,l.t)))});return out}
+function exParts(x){const m=String(x||"").match(/￹(.*?)￺(.*?)￻(.*)/);return m?{h:m[1],r:m[2].trim(),c:m[3]}:null}
+const twFace=w=>`<span class="kai" style="font-size:1.15em">${esc(w.t)}</span><span class="rom">${esc(w.r)}</span>`;
+let V=null;
+function vNote(){return twSub()?`<p class="note">台語發音請查 <a href="https://sutian.moe.edu.tw/" target="_blank" rel="noopener">教育部臺灣台語常用詞辭典</a>（有真人錄音）；裝置內建的朗讀只會念華語，所以這裡不念台語。</p>`:""}
+function vStart(){
+  if(!VOC){loadVoc();return empty("載入中…")}
+  if(cfg.sub!=="tw"&&cfg.g<3&&cfg.sub!=="jk")return empty("一、二年級的自然和社會內容在「生活」課，這裡從三年級開始，請選三～六年級。");
+  if(!lessons().length)return empty("這個年級學期目前沒有資料。");
+  if(mode==="list")return vList();
+  if(mode==="mem")return vMem();
+  const src=mode==="wrong"?wrongBook.slice():vPool();
+  if(mode!=="wrong"&&!src.length)return empty("先在上面點選要練習的"+(twSub()?"主題":"單元")+"喔！");
+  if(mode==="wrong"&&!src.length)return empty("錯題本是空的，太棒了！答錯的題目會自動收進這裡。");
+  V={qs:shuffle(src).slice(0,Math.min(N,src.length)),i:0,score:0,miss:[],type:mode==="wrong"?(twSub()?"h2t":"m2t"):mode};
+  vAsk();
+}
+function vAsk(){
+  const w=V.qs[V.i],t=V.type,P0=vPool(),P=P0.length>=6?P0:P0.concat(wrongBook);
+  const others=shuffle(P.filter(x=>x.t!==w.t&&x.m!==w.m&&(t!=="h2r"||x.r!==w.r)));
+  const uniq=[],seen=new Set([t==="h2r"?w.r:t==="t2m"||t==="t2h"?w.m:w.t]);
+  for(const x of others){const k=t==="h2r"?x.r:t==="t2m"||t==="t2h"?x.m:x.t;if(!seen.has(k)){seen.add(k);uniq.push(x)}if(uniq.length===3)break}
+  const opts=shuffle([w,...uniq]).map(x=>({x,ok:x===w}));
+  let prompt,face,txt=false;
+  if(t==="h2t"){prompt="這個華語，台語怎麼說？";face=`<div class="vq">${esc(w.m)}${pic(w)}</div>`}
+  else if(t==="t2h"){prompt="這句台語是什麼意思？";face=`<div class="vq">${twFace(w)}</div>`;txt=true}
+  else if(t==="h2r"){prompt="這個台語詞的臺羅拼音是哪一個？";face=`<div class="vq"><span class="kai">${esc(w.t)}</span><div class="note">（${esc(w.m)}）</div></div>`}
+  else if(t==="t2m"){prompt="這個名詞是什麼意思？";face=`<div class="vq">${esc(w.t)}${pic(w)}</div>`;txt=true}
+  else {prompt="哪一個名詞符合這個說明？";face=`<div class="vq vq-s">${esc(w.m)}</div>`}
+  const lab=o=>t==="h2t"?twFace(o.x):t==="h2r"?`<span class="rom">${esc(o.x.r)}</span>`:(t==="t2h"||t==="t2m")?esc(o.x.m):esc(o.x.t);
+  $("stage").innerHTML=`<div class="hud"><span>第 <b>${V.i+1}</b> / ${V.qs.length} 題</span><div class="bar"><i style="width:${V.i/V.qs.length*100}%"></i></div><span>得分 <b>${V.score}</b></span></div>
+  <div class="card"><div class="prompt">${prompt}　<small>（${esc(w.l)}）</small></div>${face}${!twSub()?`<button class="say" data-vsay="${esc(w.t)}">🔈 聽</button>`:""}
+  <div class="opts ${txt?"opts-t":""}">${opts.map((o,k)=>`<button class="opt vopt ${txt?"txt":""}" data-k="${k}">${lab(o)}</button>`).join("")}</div><div class="fb" id="fb"></div></div>`;
+  V.opts=opts;V.locked=false;
+  $("stage").onclick=vClick;
+}
+function vInfo(w){return twSub()?`<div class="mean"><b>${esc(w.t)}</b>　<span class="rom">${esc(w.r)}</span>　${esc(w.m)}<br><b>辭典</b>　${esc(w.d)}${(()=>{const p=exParts(w.x);return p?`<br><b>例句</b>　${esc(p.h)}<br><span class="rom">${esc(p.r)}</span><br>${esc(p.c)}`:""})()}</div>`:`<div class="mean"><b>${esc(w.t)}</b>　${esc(w.m)}</div>`}
+function vClick(e){
+  const sv=e.target.closest("[data-vsay]");if(sv)return say(sv.dataset.vsay);
+  const cd=e.target.closest("[data-vcard]");if(cd){const [li,j]=cd.dataset.vcard.split(".").map(Number);const L=lessons()[li];return vCard(vItems(L.c[j],L.t))}
+  const a=e.target.closest("[data-vact]");if(a){const v=a.dataset.vact;if(v==="next")return vNext();if(v==="again")return start();if(v==="wrong"){mode="wrong";store.set(mkey(),mode);tabs();return start()}}
+  const o=e.target.closest(".vopt");if(!o||!V||V.locked)return;V.locked=true;
+  const k=+o.dataset.k,w=V.qs[V.i],ok=V.opts[k].ok;
+  document.querySelectorAll(".vopt").forEach((b,j)=>{if(V.opts[j].ok)b.classList.add("good")});
+  if(ok){V.score+=10;if(mode==="wrong")removeVWrong(w)}else{o.classList.add("bad");V.miss.push(w);addVWrong(w)}
+  $("fb").innerHTML=`<span style="color:${ok?"var(--ok)":"var(--red)"}">${ok?"答對了！":"再記一次："}</span>${vInfo(w)}<div class="row"><button class="btn red" data-vact="next">下一題 →</button></div>`;
+  if(!twSub())speak(w.t);try{$("fb").scrollIntoView({block:"nearest",behavior:"smooth"})}catch(_){}
+  V.timer=setTimeout(vNext,ok?3500:7000);
+}
+function vNext(){clearTimeout(V.timer);if(V.done===V.i)return;V.done=V.i;V.i++;if(V.i<V.qs.length)return vAsk();
+  const pct=V.score/(V.qs.length*10),st=pct>=.9?3:pct>=.6?2:pct>0?1:0;
+  $("stage").innerHTML=`<div class="card end"><div class="stars">${"★".repeat(st)}${"☆".repeat(3-st)}</div><div class="big">${V.score} 分</div><p>${st===3?"太厲害了！":st===2?"很不錯，再練一次就滿分！":"加油！多練幾次就會記住。"}</p>
+  ${V.miss.length?`<p class="note">這些已收進錯題本：</p><div class="wrongs">${V.miss.map(w=>`<span style="font-size:18px">${esc(w.t)}</span>`).join("")}</div>`:""}
+  <div class="row"><button class="btn red" data-vact="again">再玩一回</button>${wrongBook.length?`<button class="btn alt" data-vact="wrong">練錯題本</button>`:""}</div></div>`}
+function addVWrong(w){if(!wrongBook.some(x=>x.t===w.t)){wrongBook.push(w);store.set(wkey(),wrongBook);tabs()}}
+function removeVWrong(w){const n=wrongBook.length;wrongBook=wrongBook.filter(x=>x.t!==w.t);if(n!==wrongBook.length){store.set(wkey(),wrongBook);tabs()}}
+function vMem(){
+  const P=vPool();if(P.length<3)return empty("翻牌配對至少要 3 個詞，請多選幾個"+(twSub()?"主題":"單元")+"。");
+  const pick=shuffle(P).filter((w,i,a)=>a.findIndex(x=>x.t===w.t||x.m===w.m)===i).slice(0,6);
+  const cards=shuffle(pick.flatMap((w,i)=>[{id:i,h:twSub()?twFace(w):esc(w.t),a:0},{id:i,h:esc(w.m),a:1}]));
+  let open=[],moves=0,done=0,lock=false;
+  const draw=()=>{$("stage").innerHTML=`<div class="hud"><span>把${twSub()?"台語和華語":"名詞和解釋"}配成一對</span><span>翻牌 <b>${moves}</b> 次・配對 <b>${done}</b>/${pick.length}</span></div><div class="card"><div class="mem">${cards.map((c,k)=>`<button class="mc vmc ${c.done?"done":c.open?"open":""}" data-mk="${k}" aria-label="${c.open||c.done?"已翻開":"蓋著的牌"}">${c.open||c.done?c.h:""}</button>`).join("")}</div>
+  ${done===pick.length?`<div class="end" style="margin-top:16px"><div class="stars">${moves<=pick.length*2+2?"★★★":moves<=pick.length*3?"★★☆":"★☆☆"}</div><p>全部配對完成！共翻 ${moves} 次</p><button class="btn red" data-vact="again">再玩一回</button></div>`:""}${vNote()}</div>`};
+  draw();
+  $("stage").onclick=e=>{const a=e.target.closest("[data-vact]");if(a)return start();const b=e.target.closest("[data-mk]");if(!b||lock)return;const c=cards[+b.dataset.mk];if(c.open||c.done)return;
+    c.open=true;open.push(c);
+    if(open.length===2){moves++;const [x,y]=open;
+      if(x.id===y.id&&x.a!==y.a){x.done=y.done=true;done++;open=[];if(!twSub())speak(pick[x.id].t);draw()}
+      else{lock=true;draw();setTimeout(()=>{x.open=y.open=false;open=[];lock=false;draw()},1100)}}
+    else draw()};
+}
+function vList(){
+  const L=lessons().map((l,i)=>({...l,i})).filter(l=>sel.has(l.i));if(!L.length)return empty("先在上面點選"+(twSub()?"主題":"單元")+"，就能看到"+(twSub()?"詞表":"名詞表")+"。");
+  $("stage").innerHTML=L.map(l=>`<div class="lsh"><div class="ls">${esc(l.t)}</div></div><div class="list vlist">${l.c.map((x,j)=>{const w=vItems(x,l.t);return `<div class="li" role="button" tabindex="0" data-vcard="${l.i}.${j}">${w.e?`<span class="e" aria-hidden="true">${w.e}</span>`:""}<div class="c ${twSub()?"kai":""}" style="font-size:${twSub()?"32px":"22px"}">${esc(w.t)}</div>${twSub()?`<div class="z rom">${esc(w.r)}</div>`:""}<div class="w">${esc(w.m)}</div></div>`}).join("")}</div>`).join("")+vNote()+(twSub()?"":`<p class="note">名詞與解釋由本站依十二年國教課綱主題整理，單元名稱與順序可能和課本不同，請以課本為準。點名詞卡可以聽發音。</p>`);
+  $("stage").onclick=vClick;
+}
+function vCard(w){if(!twSub())speak(w.t);
+  const box=document.createElement("div");box.className="sheet";const p=exParts(w.x);
+  box.innerHTML=`<div class="sh" role="dialog" aria-modal="true" aria-label="${esc(w.t)}"><button class="x" aria-label="關閉">✕</button>
+  <div class="sh-top"><div><div class="sh-w ${twSub()?"kai":""}" style="font-size:34px">${esc(w.t)}</div>${twSub()?`<div class="sh-z rom">${esc(w.r)}</div>`:""}</div>${w.e?`<div class="big-e" aria-hidden="true">${w.e}</div>`:""}</div>
+  ${twSub()?`<h3>華語</h3><p>${esc(w.m)}</p><h3>辭典解釋</h3><p>${esc(w.d)}</p>${p?`<h3>例句</h3><p class="ex">${esc(p.h)}<br><span class="rom">${esc(p.r)}</span><br>${esc(p.c)}</p>`:""}<p class="note">臺羅、解釋與例句：教育部《臺灣台語常用詞辭典》（創用CC 姓名標示－禁止改作 3.0 臺灣）。華語對照由本站編寫。</p>${vNote()}`
+  :`<h3>解釋</h3><p>${esc(w.m)}</p><div class="row" style="justify-content:flex-start"><button class="say" data-c1="1">🔈 聽</button></div><p class="note">由本站依課綱主題編寫，請以課本為準。</p>`}</div>`;
+  const close=()=>{box.remove();document.removeEventListener("keydown",k)};const k=e=>{if(e.key==="Escape")close()};
+  box.onclick=e=>{if(e.target===box||e.target.closest(".x"))close();else if(e.target.closest("[data-c1]"))say(w.t)};document.addEventListener("keydown",k);
+  document.body.appendChild(box);box.querySelector(".x").focus()}
+
+if(cfg.sub!=="zh")loadVoc();
+fetch("data.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{DATA=d;segs();if(cfg.sub==="zh"){chips();start()}loadDefs()}).catch(()=>empty("生字資料載入失敗，請重新整理頁面。"));
 let deferred=null;
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e;$("installBtn").hidden=false});
 $("installBtn").onclick=async()=>{if(!deferred)return;deferred.prompt();try{await deferred.userChoice}catch(e){}deferred=null;$("installBtn").hidden=true};
