@@ -1,0 +1,17 @@
+{
+  "name": "五上國語生字闖關",
+  "short_name": "生字闖關",
+  "description": "南一版國小五年級上學期國語第1～12課生字練習小遊戲",
+  "lang": "zh-Hant-TW",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#1f4d45",
+  "theme_color": "#1f4d45",
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
