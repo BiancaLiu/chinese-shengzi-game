@@ -300,7 +300,18 @@ function voiceNote(){VOICE=twVoice();const n=$("voice");if(!HASTTS){n.className=
   const sl=$("vsel");if(sl)sl.onchange=()=>{store.set("sz_voice",sl.value);voiceNote();say("你好，我們來練習生字。")};
   const vt=$("vtest");if(vt)vt.onclick=()=>say("沙灘的灘，年邁的邁")}
 try{speechSynthesis.onvoiceschanged=voiceNote}catch(e){}
-function speak(t,done){if(!HASTTS){if(done)setTimeout(done,600);return}try{const u=new SpeechSynthesisUtterance(t);VOICE=VOICE||twVoice();if(VOICE){u.voice=VOICE;u.lang=VOICE.lang}else u.lang="zh-TW";u.rate=.85;
+/* 朗讀前把數學符號、分數、單位改成念得出來的中文 */
+function spkTxt(t){t=String(t);
+  t=t.replace(/（[A-Za-z²³]+）/g,"");
+  t=t.replace(/(-?\d+(?:\.\d+)?)\s*°C/g,(m,n)=>(n[0]==="-"?"零下"+n.slice(1):n)+"度");
+  t=t.replace(/(\d+)\s*又\s*(\d+)\s*\/\s*(\d+)/g,"$1又$3分之$2");
+  t=t.replace(/(\d+)\s*\/\s*(\d+)/g,"$2分之$1");
+  t=t.replace(/(\d+(?:\.\d+)?)\s*%/g,"百分之$1");
+  t=t.replace(/(\d)\s*(cm|m|km|mm)³/g,(m,d,u)=>d+"立方"+{cm:"公分",m:"公尺",km:"公里",mm:"公釐"}[u]).replace(/(\d)\s*(cm|m|km|mm)²/g,(m,d,u)=>d+"平方"+{cm:"公分",m:"公尺",km:"公里",mm:"公釐"}[u]);
+  t=t.replace(/[(（]([^()（）]*[+\-−×÷][^()（）]*)[)）]\s*([×÷])/g,"先算$1，再$2");t=t.replace(/[×✕]/g,"乘").replace(/÷/g,"除以").replace(/＋|\+/g,"加").replace(/[−–]/g,"減").replace(/(\d)\s+-\s+(\d)/g,"$1減$2").replace(/＝|=/g,"等於");
+  t=t.replace(/</g,"小於").replace(/>/g,"大於").replace(/□/g,"框框").replace(/○/g,"圈圈").replace(/[()]/g," ");
+  t=t.replace(/等於\s*？/g,"等於多少？");t=t.replace(/(\d)\s*[～~]\s*(\d)/g,"$1到$2").replace(/…+/g,"，").replace(/\b0?(\d{1,2}):(\d\d)\b/g,(m,h,mi)=>+h+"點"+(+mi?+mi+"分":""));return t.replace(/\s{2,}/g," ")}
+function speak(t,done){t=spkTxt(t);if(!HASTTS){if(done)setTimeout(done,600);return}try{const u=new SpeechSynthesisUtterance(t);VOICE=VOICE||twVoice();if(VOICE){u.voice=VOICE;u.lang=VOICE.lang}else u.lang="zh-TW";u.rate=.85;
   if(done){let fired=false;const fin=()=>{if(fired)return;fired=true;clearTimeout(tm);done()};u.onend=fin;u.onerror=fin;const tm=setTimeout(fin,1500+[...t].length*450)}
   speechSynthesis.speak(u)}catch(e){if(done)setTimeout(done,600)}}
 function say(t){stopPlay();try{speechSynthesis.cancel()}catch(e){}speak(t)}
