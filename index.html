@@ -33,6 +33,7 @@ header{background:var(--board);color:#f3f7f5;padding:calc(18px + env(safe-area-i
 button{touch-action:manipulation}
 main{padding-bottom:calc(40px + env(safe-area-inset-bottom))!important}
 .top{display:flex;gap:12px;align-items:flex-start;justify-content:space-between}
+.tb{flex:none;display:flex;gap:8px;align-items:center}.hubb{flex:none;background:#fff;color:#1b2422;border:0;border-radius:999px;padding:8px 14px;min-height:40px;font:700 14px "Noto Sans TC";cursor:pointer}
 .inst{flex:none;background:var(--chalk);color:#1b2422;border:0;border-radius:999px;padding:8px 14px;min-height:40px;font:700 14px "Noto Sans TC";cursor:pointer}
 #iosTip{background:#ffffff1a;border-radius:10px;padding:8px 12px;font-size:14px;margin:0 0 10px}
 h1{margin:0;font:900 clamp(26px,5vw,40px)/1.1 "Noto Sans TC",sans-serif;text-wrap:balance}
@@ -214,7 +215,7 @@ ol.sum li.reading,.twr.reading{background:light-dark(#fff5cc,#3a3517);border-rad
 </head>
 <body>
 <header>
-  <div class="top"><h1><span id="h1s">國語</span> <span>學習闖關</span></h1><button class="inst" id="installBtn" hidden>📲 安裝到裝置</button></div>
+  <div class="top"><h1><span id="h1s">國語</span> <span>學習闖關</span></h1><div class="tb"><button class="hubb" id="hubBtn" type="button" hidden aria-label="回學習遊戲樂園">🎮 樂園</button><button class="inst" id="installBtn" hidden>📲 安裝到裝置</button></div></div>
   <p id="iosTip" hidden>iPhone／iPad：按 Safari 下方的「分享」→「加入主畫面」，就能像 App 一樣開啟。</p>
   <div class="pick"><div class="seg" id="segSub" role="group" aria-label="科目"></div></div>
   <div class="pick">
@@ -256,6 +257,8 @@ const $=id=>document.getElementById(id);
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 let DATA=null;
 let cfg=Object.assign({sub:"zh",v:"n",g:5,s:"上"},store.get("sz_cfg",{}));
+/* 從學習遊戲樂園點進來時，網址會帶 ?sub=科目，直接切到那一科 */
+{const q=new URLSearchParams(location.search).get("sub");if(q&&/^(zh|tw|zr|sh|jk|ma)$/.test(q)&&q!==cfg.sub){cfg.sub=q;store.set("sz_cfg",cfg)}}
 let sel=new Set(store.get("sz_sel_"+key(),[0]));
 const wkey=()=>cfg.sub==="zh"?"sz_wrong":"sz_wrong_"+cfg.sub;
 const loadWrong=()=>{const w=store.get(wkey(),[]);return cfg.sub==="zh"?w:w.filter(x=>x&&x.k)};
@@ -813,11 +816,16 @@ function vCard(w){if(AUTO){if(twSub())twPlay(both(w));else say(w.t)}
 if(cfg.sub!=="zh")loadVoc();
 fetch("data.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{DATA=d;segs();if(cfg.sub==="zh"){chips();start()}loadDefs()}).catch(()=>empty("生字資料載入失敗，請重新整理頁面。"));
 let deferred=null;
-window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e;$("installBtn").hidden=false});
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e;if(!inHub)$("installBtn").hidden=false});
 $("installBtn").onclick=async()=>{if(!deferred)return;deferred.prompt();try{await deferred.userChoice}catch(e){}deferred=null;$("installBtn").hidden=true};
 window.addEventListener("appinstalled",()=>{$("installBtn").hidden=true});
 const standalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone;
-if(/iphone|ipad|ipod/i.test(navigator.userAgent)&&!standalone&&!store.get("w5_iosTip",false)){$("iosTip").hidden=false;$("iosTip").onclick=()=>{$("iosTip").hidden=true;store.set("w5_iosTip",true)}}
+/* 學習遊戲樂園：在樂園裡打開時，按「🎮 樂園」回去；直接打開這個網址時，樂園存在才顯示按鈕 */
+const HUB="/kids-games/";
+const inHub=(()=>{try{return window.top!==window&&window.top.location.origin===location.origin&&window.top.location.pathname.startsWith(HUB)}catch(e){return false}})();
+if(inHub){$("hubBtn").hidden=false;$("hubBtn").onclick=()=>window.top.postMessage({type:"kg-home"},location.origin);$("installBtn").hidden=true}
+else if(location.protocol.startsWith("http")){fetch(HUB,{method:"HEAD",cache:"no-store"}).then(r=>{if(r.ok){$("hubBtn").hidden=false;$("hubBtn").onclick=()=>{location.href=HUB}}}).catch(()=>{})}
+if(/iphone|ipad|ipod/i.test(navigator.userAgent)&&!standalone&&!inHub&&!store.get("w5_iosTip",false)){$("iosTip").hidden=false;$("iosTip").onclick=()=>{$("iosTip").hidden=true;store.set("w5_iosTip",true)}}
 if("serviceWorker" in navigator&&location.protocol.startsWith("http")){navigator.serviceWorker.register("sw.js").catch(()=>{})}
 }
 </script>
