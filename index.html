@@ -211,6 +211,41 @@ ol.sum li.reading,.twr.reading{background:light-dark(#fff5cc,#3a3517);border-rad
 .gcx{font-size:14px;padding:3px 0;border-top:1px dashed var(--line)}.gcx:first-of-type{border-top:0}
 .les{font-size:14px;color:var(--mute);margin:0 0 6px}.les b{color:var(--red)}
 .mex{display:grid;gap:8px}.mx{border:1px dashed var(--line);border-radius:10px;padding:8px 12px;font-size:16px}.mx details{margin:6px 0 0;padding:0;border:0;background:none}.mx summary{color:var(--red);font-size:14px;cursor:pointer}
+/*FUNCSS-START*/
+.fun{--ink:#2a2340;--mute:#6a5a4a;--line:#e8cfa6;--paper:#fff;color:#2a2340;color-scheme:light;padding:16px 14px 18px;background:linear-gradient(#fffaf0,#fff3dd)}
+.fun .say{color:#5a4a3a;border-color:#e2c7a0;background:#fff8ec}
+.fmap{margin:-4px 0 12px}.ftrip{font-weight:900;color:#c2643a;font-size:15px;margin-bottom:6px}
+.fpath{display:flex;align-items:center;gap:4px;overflow-x:auto;padding:4px 2px 8px;scrollbar-width:none}
+.fstop{flex:0 0 auto;width:38px;height:38px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:20px;box-shadow:0 2px 0 #ecd8b6;position:relative}
+.fstop+.fstop::before{content:"";position:absolute;right:100%;top:50%;width:6px;border-top:3px dotted #e2b85a}
+.fstop.done{background:#fff7c2}.fstop.now{width:54px;height:54px;background:#ffe1c4;animation:fhop 1.2s ease-in-out infinite}.fstop.goal{background:#e8f6ff}
+.fstop .crit{width:46px;height:46px}
+@keyframes fhop{50%{transform:translateY(-5px)}}
+.fscene{display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:start}
+.fhost{text-align:center}.fhost .crit{width:92px;height:92px;filter:drop-shadow(0 4px 0 #0001)}.fhost small{display:block;font-weight:800;color:#8a6a4a}
+.fbub{background:#fff;border-radius:20px;padding:14px 16px;position:relative;box-shadow:0 4px 14px #c9842a22;border:3px solid #ffe0b3}
+.fbub::before{content:"";position:absolute;left:-14px;top:28px;border:8px solid transparent;border-right:10px solid #ffe0b3}
+.fs{margin:0 0 8px;color:#7a5a3a;font-size:17px}.fask{margin:10px 0 6px;font-size:22px;font-weight:900;color:var(--ink)}
+.fart{display:flex;flex-direction:column;gap:6px;align-items:center;font-size:30px;line-height:1.25;margin:6px 0}
+.frow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;font-size:24px}.frow .fx{font-size:16px;font-weight:800;color:#a86d3e}
+.fg{background:#fff6e0;border-radius:10px;padding:2px 6px;letter-spacing:-2px}
+.plates{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.plate{background:#fff;border:3px solid #f2c9d8;border-radius:50%;padding:8px 10px;font-size:20px;max-width:120px;text-align:center;letter-spacing:-3px;line-height:1.1}
+.jars{display:flex;gap:14px;justify-content:center}.jar{background:#f3fbff;border-radius:16px;padding:8px 14px;text-align:center;font-size:40px}.jar b{display:block;font-size:20px}.jar small{display:block;font-size:14px;color:#6a6a8a}
+.frog-road{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}.stone{background:#d9d2c5;border-radius:40% 40% 46% 46%;padding:8px 10px;font-size:18px;font-weight:900;min-width:52px;text-align:center}.stone.hole{background:#ffe08a}
+.fsvg{width:min(320px,100%);height:auto}.fclock{width:150px}.fbig{font-size:76px;line-height:1.1}
+.fopts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}.fopts.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.fopt{border:0;border-radius:20px;background:#fff;min-height:70px;padding:12px;font:800 20px "Noto Sans TC";color:var(--ink);box-shadow:0 5px 0 #f0c98a;cursor:pointer;transition:transform .1s}
+.fopt:active{transform:translateY(3px);box-shadow:0 2px 0 #f0c98a}.fopt.tfc{font-size:22px}.fopt.tfc::first-line{font-size:34px}
+.fopt.pic{display:flex;flex-direction:column;align-items:center;gap:4px}.fshape{width:76px;height:76px}
+.fopt.good{background:#d9f7c9;box-shadow:0 5px 0 #8fd16f;animation:fpop .4s}.fopt.bad{background:#ffe0e0;box-shadow:0 5px 0 #f2a0a0;animation:fshake .35s}
+@keyframes fpop{50%{transform:scale(1.08)}}@keyframes fshake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.fwhy{min-height:1.6em;font-size:17px;font-weight:700;color:#6a4a2a;margin:12px 4px 0}
+.fspark{position:fixed;z-index:60;pointer-events:none;font-size:22px;animation:fspark .9s ease-out forwards}
+@keyframes fspark{to{transform:translate(var(--dx),var(--dy)) scale(.6);opacity:0}}
+.fend{text-align:center}.fend h2{margin:10px 0 4px}.fstars{font-size:40px;letter-spacing:6px}
+@media(max-width:520px){.fscene{grid-template-columns:70px 1fr;gap:8px}.fhost .crit{width:68px;height:68px}.fask{font-size:20px}.fopt{font-size:18px;min-height:62px}.fopts.three{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.fstop.now,.fopt.good,.fopt.bad{animation:none}.fspark{display:none}}
+/*FUNCSS-END*/
 </style>
 </head>
 <body>
@@ -268,15 +303,16 @@ const SUBS={zh:"國語",tw:"閩南語",zr:"自然",sh:"社會",jk:"健康",ma:"�
 /* 每一科的玩法：依照該科需要設計 */
 const VMODES={
   tw:[["sum","主題重點"],["sce","生活情境"],["lis","聽音選詞"],["pic","看圖說台語"],["h2t","華語→台語"],["rom","臺羅拼讀"],["cloze","例句填空"],["mem","翻牌配對"],["wrong","錯題本"],["list","詞表"]],
-  zr:[["sum","重點整理"],["tf","是非判斷"],["sce","實驗情境"],["cls","分類與排序"],["m2t","名詞配對"],["mem","翻牌"],["wrong","錯題本"],["list","名詞表"]],
-  sh:[["sum","重點整理"],["tf","是非判斷"],["sce","生活情境"],["ord","時間與順序"],["cls","分類挑戰"],["m2t","名詞配對"],["wrong","錯題本"],["list","名詞表"]],
-  jk:[["sum","重點整理"],["sce","情境挑戰"],["tf","對的做法"],["ord","步驟排序"],["m2t","名詞配對"],["wrong","錯題本"],["list","名詞表"]],
-  ma:[["sum","重點整理"],["calc","計算練習"],["word","應用題"],["tf","觀念判斷"],["m2t","名詞配對"],["wrong","錯題本"],["list","名詞表"]]};
+  zr:[["adv","🎪 冒險闖關"],["sum","重點整理"],["tf","是非判斷"],["sce","實驗情境"],["cls","分類與排序"],["m2t","名詞配對"],["mem","翻牌"],["wrong","錯題本"],["list","名詞表"]],
+  sh:[["adv","🎪 冒險闖關"],["sum","重點整理"],["tf","是非判斷"],["sce","生活情境"],["ord","時間與順序"],["cls","分類挑戰"],["m2t","名詞配對"],["wrong","錯題本"],["list","名詞表"]],
+  jk:[["adv","🎪 冒險闖關"],["sum","重點整理"],["sce","情境挑戰"],["tf","對的做法"],["ord","步驟排序"],["m2t","名詞配對"],["wrong","錯題本"],["list","名詞表"]],
+  ma:[["adv","🎪 冒險闖關"],["sum","重點整理"],["calc","計算練習"],["word","應用題"],["tf","觀念判斷"],["m2t","名詞配對"],["wrong","錯題本"],["list","名詞表"]]};
 const modesFor=()=>cfg.sub==="zh"?MODES:VMODES[cfg.sub];
 const mkey=()=>cfg.sub==="zh"?"w5_mode":"sz_mode_"+cfg.sub;
-let mode=store.get(mkey(),"zy2c");if(!modesFor().some(m=>m[0]===mode))mode=modesFor()[0][0];
+let mode=store.get(mkey(),"zy2c");if(!modesFor().some(m=>m[0]===mode))mode=modesFor()[0][0];if(cfg.sub!=="zh"&&cfg.sub!=="tw"&&!store.get("sz_adv_"+cfg.sub,false)){mode="adv";store.set("sz_adv_"+cfg.sub,true)}
 let VOC=null;
-let AUTO=store.get("sz_auto",true);
+const autoKey=()=>"sz_auto_"+cfg.sub,autoDef=()=>["zh","tw"].includes(cfg.sub)?store.get("sz_auto",true):false;
+let AUTO=store.get(autoKey(),autoDef());
 function autoUI(){const b=$("autoBtn");if(!b)return;b.setAttribute("aria-pressed",AUTO);b.textContent="🔊 自動發音："+(AUTO?"開":"關")}
 function key(){if(cfg.sub==="tw"&&twPub())return "tw"+twV()+cfg.g+(twV()==="t"?"":cfg.s);return cfg.sub==="zh"?cfg.v+cfg.g+cfg.s:cfg.sub+(typeof pubOf==="function"&&pubOf()?cfg.v:"")+cfg.g+(cfg.sub==="tw"?"":cfg.s)}
 function twPub(){try{return VOC&&VOC.twpub&&VOC.twpub[cfg.g]||null}catch(e){return null}}function twV(){return TVN[cfg.tv]?cfg.tv:"k"}
@@ -292,7 +328,7 @@ const TWRE=/zh[-_]TW|zh[-_]Hant|Mei-?Jia|美佳|臺灣|台灣|Taiwan|HsiaoChen|H
 let VOICE=null,HASTTS="speechSynthesis" in window;
 const isTW=x=>/zh[-_]TW/i.test(x.lang)||(TWRE.test(x.name)&&!/zh[-_](CN|HK)|cmn[-_]CN/i.test(x.lang));
 const isZH=x=>/^(zh|cmn|yue)/i.test(x.lang)||/chinese|中文|國語|普通话/i.test(x.name);
-function zhVoices(){try{const v=speechSynthesis.getVoices().filter(isZH);const rank=x=>isTW(x)?(/natural|online|neural/i.test(x.name)?0:1):/HK|yue/i.test(x.lang)?3:2;return v.sort((a,b)=>rank(a)-rank(b))}catch(e){return[]}}
+function zhVoices(){try{const v=speechSynthesis.getVoices().filter(isZH);const rank=x=>isTW(x)?(/natural|online|neural|Mei-Jia|美佳|HsiaoChen|HsiaoYu|Yating/i.test(x.name)?0:1):/HK|yue/i.test(x.lang)?3:2;return v.sort((a,b)=>rank(a)-rank(b))}catch(e){return[]}}
 function twVoice(){const v=zhVoices(),want=store.get("sz_voice","");return v.find(x=>x.name===want)||v.find(isTW)||null}
 function voiceNote(){VOICE=twVoice();const n=$("voice");if(!HASTTS){n.className="voice warn";n.textContent="這個瀏覽器不支援朗讀，聽語詞按鈕會沒有聲音。";return}
   const vs=zhVoices(),opt=vs.map(x=>`<option value="${esc(x.name)}"${VOICE&&x.name===VOICE.name?" selected":""}>${isTW(x)?"🇹🇼 ":""}${esc(x.name)}</option>`).join("");
@@ -314,7 +350,7 @@ function spkTxt(t){t=String(t);
   t=t.replace(/[(（]([^()（）]*[+\-−×÷][^()（）]*)[)）]\s*([×÷])/g,"先算$1，再$2");t=t.replace(/[×✕]/g,"乘").replace(/÷/g,"除以").replace(/＋|\+/g,"加").replace(/[−–]/g,"減").replace(/(\d)\s+-\s+(\d)/g,"$1減$2").replace(/＝|=/g,"等於");
   t=t.replace(/</g,"小於").replace(/>/g,"大於").replace(/□/g,"框框").replace(/○/g,"圈圈").replace(/[()]/g," ");
   t=t.replace(/等於\s*？/g,"等於多少？");t=t.replace(/(\d)\s*[～~]\s*(\d)/g,"$1到$2").replace(/…+/g,"，").replace(/\b0?(\d{1,2}):(\d\d)\b/g,(m,h,mi)=>+h+"點"+(+mi?+mi+"分":""));return t.replace(/\s{2,}/g," ")}
-function speak(t,done){t=spkTxt(t);if(!HASTTS){if(done)setTimeout(done,600);return}try{const u=new SpeechSynthesisUtterance(t);VOICE=VOICE||twVoice();if(VOICE){u.voice=VOICE;u.lang=VOICE.lang}else u.lang="zh-TW";u.rate=.85;
+function speak(t,done){t=spkTxt(t);if(!HASTTS){if(done)setTimeout(done,600);return}try{const u=new SpeechSynthesisUtterance(t);VOICE=VOICE||twVoice();if(VOICE){u.voice=VOICE;u.lang=VOICE.lang}else u.lang="zh-TW";u.rate=1;
   if(done){let fired=false;const fin=()=>{if(fired)return;fired=true;clearTimeout(tm);done()};u.onend=fin;u.onerror=fin;const tm=setTimeout(fin,1500+[...t].length*450)}
   speechSynthesis.speak(u)}catch(e){if(done)setTimeout(done,600)}}
 function say(t){stopPlay();try{speechSynthesis.cancel()}catch(e){}speak(t)}
@@ -341,7 +377,7 @@ function segs(){
   if(zh)document.title=`${GN[cfg.g-1]}${cfg.s}國語生字闖關`;
 }
 function onPick(e){const b=e.target.closest("button");if(!b)return;
-  if(b.dataset.sub){cfg.sub=b.dataset.sub;mode=store.get(mkey(),modesFor()[0][0]);if(!modesFor().some(m=>m[0]===mode))mode=modesFor()[0][0];wrongBook=loadWrong();tabs();if(cfg.sub!=="zh")loadVoc()}
+  if(b.dataset.sub){cfg.sub=b.dataset.sub;mode=store.get(mkey(),modesFor()[0][0]);if(!modesFor().some(m=>m[0]===mode))mode=modesFor()[0][0];if(cfg.sub!=="zh"&&cfg.sub!=="tw"&&!store.get("sz_adv_"+cfg.sub,false)){mode="adv";store.set("sz_adv_"+cfg.sub,true);store.set(mkey(),mode)}wrongBook=loadWrong();AUTO=store.get(autoKey(),autoDef());autoUI();tabs();if(cfg.sub!=="zh")loadVoc()}
   if(b.dataset.v)cfg.v=b.dataset.v;if(b.dataset.tv)cfg.tv=b.dataset.tv;if(b.dataset.g)cfg.g=+b.dataset.g;if(b.dataset.s)cfg.s=b.dataset.s;
   store.set("sz_cfg",cfg);sel=new Set(store.get("sz_sel_"+key(),[0]));segs();chips();start()}
 ["segSub","segV","segG","segS"].forEach(id=>$(id).onclick=onPick);
@@ -466,7 +502,7 @@ function showList(){
   const L=lessons().filter((l,k)=>sel.has(k));if(!L.length)return empty("先在上面點選課次，就能看到生字表。");
   $("stage").innerHTML=L.map(l=>`<div class="lsh"><div class="ls">${esc(l.t)}</div><button class="play" data-play="${l.i}" data-label="▶ 播放整課生字">▶ 播放整課生字</button></div><div class="list" data-lk="${l.i}">${l.c.map((x,j)=>`<div class="li" role="button" tabindex="0" data-card="${l.i}.${j}" data-say="${esc(x[2])}" data-c="${esc(x[0])}">${x[4]?`<span class="e" aria-hidden="true">${x[4]}</span>`:""}<div class="c kai">${esc(x[0])}</div><div class="z">${esc(x[1])}</div><div class="w">${esc(x[2])}</div></div>`).join("")}</div>`).join("")+`<p class="note">點字卡可以看字義、例句並聽語詞；按「播放整課生字」會依序念「語詞的字」，例如「沙灘的灘」，再按一次可停止。</p>`;
 }
-segs();tabs();voiceNote();autoUI();$("autoBtn").onclick=()=>{AUTO=!AUTO;store.set("sz_auto",AUTO);autoUI();if(!AUTO){try{speechSynthesis.cancel()}catch(e){}if(typeof twStop==="function")twStop()}};
+segs();tabs();voiceNote();autoUI();$("autoBtn").onclick=()=>{AUTO=!AUTO;store.set(autoKey(),AUTO);autoUI();if(!AUTO){try{speechSynthesis.cancel()}catch(e){}if(typeof twStop==="function")twStop()}};
 $("stage").addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches("[data-card],[data-vcard]")){e.preventDefault();e.target.click()}});
 
 /* ---------- 閩南語／自然／社會／健康：各科有自己的玩法 ---------- */
@@ -641,6 +677,7 @@ function vStart(){
   if(cfg.sub==="ma"&&!pubOf())return empty("數學目前有二年級和五年級（南一、康軒、翰林），請選二或五年級。");
   if(cfg.sub!=="tw"&&cfg.g<3&&cfg.sub!=="jk"&&cfg.sub!=="ma")return empty("一、二年級的自然和社會內容在「生活」課，這裡從三年級開始，請選三～六年級。");
   if(!lessons().length)return empty("這個年級學期目前沒有資料。");
+  if(mode==="adv")return funStart();
   if(mode==="sum")return vSum();
   if(mode==="list")return vList();
   if(mode==="mem")return vMem();
@@ -827,6 +864,110 @@ if(inHub){$("hubBtn").hidden=false;$("hubBtn").onclick=()=>window.top.postMessag
 else if(location.protocol.startsWith("http")){fetch(HUB,{method:"HEAD",cache:"no-store"}).then(r=>{if(r.ok){$("hubBtn").hidden=false;$("hubBtn").onclick=()=>{location.href=HUB}}}).catch(()=>{})}
 if(/iphone|ipad|ipod/i.test(navigator.userAgent)&&!standalone&&!inHub&&!store.get("w5_iosTip",false)){$("iosTip").hidden=false;$("iosTip").onclick=()=>{$("iosTip").hidden=true;store.set("w5_iosTip",true)}}
 if("serviceWorker" in navigator&&location.protocol.startsWith("http")){navigator.serviceWorker.register("sw.js").catch(()=>{})}
+/*FUN-START*/
+/* ===== 🎪 冒險闖關：故事、可愛角色和圖片的題目（自然、社會、健康、數學） ===== */
+const FC={bear:["#c98a55","#a86d3e","#f3d3b0"],bunny:["#f4eef0","#f2b6c6","#fff"],cat:["#f6a64a","#e0872a","#ffe2bf"],frog:["#7cc95a","#5aa83c","#d9f2c7"],fox:["#f28a3c","#d96d22","#fff"],chick:["#ffd84a","#f2b81c","#fff3b8"]};
+function critter(k,mood){const [c,d,l]=FC[k]||FC.bear;
+  const ears={bear:`<circle cx="22" cy="22" r="11" fill="${c}"/><circle cx="78" cy="22" r="11" fill="${c}"/><circle cx="22" cy="22" r="5" fill="${d}"/><circle cx="78" cy="22" r="5" fill="${d}"/>`,
+    bunny:`<ellipse cx="34" cy="10" rx="8" ry="22" fill="${c}" stroke="#e6d6da" stroke-width="2"/><ellipse cx="66" cy="10" rx="8" ry="22" fill="${c}" stroke="#e6d6da" stroke-width="2"/><ellipse cx="34" cy="12" rx="4" ry="15" fill="${d}"/><ellipse cx="66" cy="12" rx="4" ry="15" fill="${d}"/>`,
+    cat:`<path d="M14 36 L20 6 L40 24Z" fill="${c}"/><path d="M86 36 L80 6 L60 24Z" fill="${c}"/><path d="M20 30 L22 14 L33 25Z" fill="${l}"/><path d="M80 30 L78 14 L67 25Z" fill="${l}"/>`,
+    frog:`<circle cx="30" cy="26" r="14" fill="${c}"/><circle cx="70" cy="26" r="14" fill="${c}"/>`,
+    fox:`<path d="M12 40 L18 4 L42 26Z" fill="${c}"/><path d="M88 40 L82 4 L58 26Z" fill="${c}"/><path d="M19 32 L21 14 L34 26Z" fill="#3a2a22"/><path d="M81 32 L79 14 L66 26Z" fill="#3a2a22"/>`,
+    chick:`<path d="M46 14 Q50 0 54 14" fill="${d}"/><path d="M50 14 Q58 2 60 16" fill="${d}"/>`}[k]||"";
+  const face=k==="fox"?`<path d="M22 58 Q50 92 78 58 Q66 74 50 74 Q34 74 22 58Z" fill="${l}"/>`:k==="frog"?"":`<ellipse cx="50" cy="68" rx="20" ry="14" fill="${l}"/>`;
+  const ey=k==="frog"?26:52,ex=k==="frog"?[30,70]:[37,63];
+  const eye=mood==="happy"?ex.map(x=>`<path d="M${x-6} ${ey+1} Q${x} ${ey-6} ${x+6} ${ey+1}" stroke="#2a2340" stroke-width="3.5" fill="none" stroke-linecap="round"/>`).join("")
+    :ex.map(x=>`<circle cx="${x}" cy="${ey}" r="${k==="frog"?6:5.5}" fill="#2a2340"/><circle cx="${x+2}" cy="${ey-2}" r="2" fill="#fff"/>`).join("");
+  const my=k==="frog"?62:70,mouth=mood==="oops"?`<path d="M42 ${my+4} Q50 ${my-3} 58 ${my+4}" stroke="#2a2340" stroke-width="3" fill="none" stroke-linecap="round"/>`
+    :mood==="happy"?`<path d="M40 ${my-3} Q50 ${my+11} 60 ${my-3}Z" fill="#c2414b"/>`:`<path d="M43 ${my} Q50 ${my+6} 57 ${my}" stroke="#2a2340" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+  const nose=k==="chick"?`<path d="M44 ${my-8} L56 ${my-8} L50 ${my}Z" fill="#f28a1c"/>`:k==="frog"?"":`<ellipse cx="50" cy="${my-8}" rx="5" ry="3.6" fill="#3a2a22"/>`;
+  return `<svg class="crit" viewBox="0 0 100 100" aria-hidden="true">${ears}<circle cx="50" cy="56" r="${k==="frog"?38:36}" fill="${c}"${k==="bunny"?' stroke="#e6d6da" stroke-width="2"':""}/>${face}<circle cx="24" cy="${my-6}" r="6" fill="#ff8fa3" opacity=".45"/><circle cx="76" cy="${my-6}" r="6" fill="#ff8fa3" opacity=".45"/>${eye}${nose}${k==="chick"?mouth.replace("#c2414b","#f28a1c"):mouth}</svg>`}
+const FTHEME={ma:{who:["bear","bunny","cat","frog"],trip:"糖果小鎮大冒險",goal:"🍭",stops:"🏠🍬🌳🧁🎠🍩🌈🏰"},
+  zr:{who:["fox"],trip:"小狐狸探險隊",goal:"🔭",stops:"⛺🌿🦋🔬🌋💧🌙🔭"},sh:{who:["chick"],trip:"小雞環島旅行",goal:"🗺️",stops:"🏠🚌🏯🌾⛰️🏖️🚂🗺️"},
+  jk:{who:["bunny"],trip:"兔兔健康隊",goal:"🏅",stops:"🏠🥦🪥🏃🧼🍎😴🏅"}};
+const FNAME={bear:"熊熊",bunny:"兔兔",cat:"喵喵",frog:"呱呱",fox:"狐狸隊長",chick:"小雞皮皮"};
+const rep=(e,n)=>Array.from({length:n},()=>e).join("");
+const grp=(e,n,per)=>{let h="";for(let i=0;i<n;i+=per)h+=`<span class="fg">${rep(e,Math.min(per,n-i))}</span>`;return h};
+function fruler(len,thing){const W=Math.max(len,10)+2,u=300/W;let t="";for(let i=0;i<=W;i++)t+=`<line x1="${10+i*u}" y1="62" x2="${10+i*u}" y2="${i%5?52:46}" stroke="#7a5a2a" stroke-width="1.5"/>`+(i%5===0||W<=12?`<text x="${10+i*u}" y="78" font-size="10" text-anchor="middle" fill="#7a5a2a">${i}</text>`:"");
+  return `<svg class="fsvg" viewBox="0 0 320 86" role="img" aria-label="尺"><rect x="4" y="40" width="312" height="44" rx="6" fill="#ffe7a8" stroke="#e2b85a"/>${t}<rect x="10" y="24" width="${len*u}" height="14" rx="7" fill="#7cc95a"/><text x="${10+len*u+6}" y="36" font-size="18">${thing}</text></svg>`}
+function fclock(h,m){const a=(m/60)*360,b=((h%12)+m/60)*30,hand=(deg,len,w,c)=>{const r=(deg-90)*Math.PI/180;return `<line x1="60" y1="60" x2="${60+len*Math.cos(r)}" y2="${60+len*Math.sin(r)}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`};
+  let n="";for(let i=1;i<=12;i++){const r=(i*30-90)*Math.PI/180;n+=`<text x="${60+40*Math.cos(r)}" y="${64+40*Math.sin(r)}" font-size="11" font-weight="700" text-anchor="middle" fill="#2a2340">${i}</text>`}
+  return `<svg class="fsvg fclock" viewBox="0 0 120 120" role="img" aria-label="時鐘"><circle cx="60" cy="60" r="54" fill="#fff" stroke="#ff9f43" stroke-width="7"/>${n}${hand(b,26,6,"#2a2340")}${hand(a,40,3.5,"#e8475b")}<circle cx="60" cy="60" r="4" fill="#2a2340"/></svg>`}
+function fpizza(n,k){let s="";for(let i=0;i<n;i++){const a0=i/n*2*Math.PI-Math.PI/2,a1=(i+1)/n*2*Math.PI-Math.PI/2,x0=60+50*Math.cos(a0),y0=60+50*Math.sin(a0),x1=60+50*Math.cos(a1),y1=60+50*Math.sin(a1);
+  s+=`<path d="M60 60 L${x0} ${y0} A50 50 0 ${n<=2?1:0} 1 ${x1} ${y1}Z" fill="${i<k?"#ff8a5b":"#ffe6a8"}" stroke="#c9842a" stroke-width="2"/>`}
+  return `<svg class="fsvg" viewBox="0 0 120 120" role="img" aria-label="披薩"><circle cx="60" cy="60" r="54" fill="#e9b25c"/>${s}</svg>`}
+function fshape(t,c){const P={tri:'<polygon points="50,8 92,86 8,86"/>',sq:'<rect x="12" y="12" width="76" height="76" rx="3"/>',rect:'<rect x="4" y="26" width="92" height="50" rx="3"/>',cir:'<circle cx="50" cy="50" r="42"/>'};
+  return `<svg class="fshape" viewBox="0 0 100 100" aria-hidden="true"><g fill="${c}" stroke="#2a2340" stroke-width="3">${P[t]}</g><circle cx="38" cy="56" r="4" fill="#2a2340"/><circle cx="62" cy="56" r="4" fill="#2a2340"/><path d="M42 66 Q50 72 58 66" stroke="#2a2340" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`}
+const fnum=(a,wr)=>MQ("",a,wr).o;
+const FQ=(s,art,ask,a,wr,why,o)=>Object.assign({s,art,ask,a:String(a),o:fnum(a,wr),why},o||{});
+/* 二年級數學：用圖片出題 */
+const PIC={
+NUM:()=>{const big=cfg.s==="下"?9:2,h=R(1,big),t=R(0,9),o=R(0,9),n=h*100+t*10+o,m=R(0,2);
+  if(Math.random()<.25){const H=R(1,big),T=R(0,9),O=R(0,9),v=H*100+T*10+O,tt=T>H?`比百位多 ${T-H}`:T<H?`比百位少 ${H-T}`:"和百位一樣";return FQ(`喵喵出了一個數字謎語：「我是一個三位數，百位是 ${H}，十位${tt}，個位是 ${O}。」`,`<div class="fbig">🐱❓</div>`,"這個數字是多少？",v,[H*100+O*10+T,v+10,v-10],`百位 ${H}、十位 ${T}、個位 ${O}，就是 ${v}`)}
+  if(m===0)return FQ(`熊熊的糖果工廠打包好了！一大盒有 100 顆，一包有 10 顆。`,`<div class="frow">${grp("📦",h,5)}<span class="fx">×100</span></div><div class="frow">${grp("🛍️",t,5)}<span class="fx">×10</span></div><div class="frow">${grp("🍬",o,5)}<span class="fx">×1</span></div>`,"一共有幾顆糖果？",n,[h*10+t+o,h*100+o*10+t,(h+1)*100+t*10+o-100+10],`${h} 個百、${t} 個十、${o} 個一，就是 ${n}`);
+  if(m===1){const st=pickOne([1,10]),a0=R(1,big)*100+R(1,8)*10-30,seq=[0,1,2,3,4].map(i=>a0+i*st),hole=R(1,3);return FQ(`呱呱在數字石頭上跳，每次跳一樣遠。`,`<div class="frog-road">${seq.map((x,i)=>`<span class="stone${i===hole?" hole":""}">${i===hole?"❓":x}</span>`).join("")}</div><div class="frow">🐸 跳跳跳</div>`,"問號石頭上是多少？",seq[hole],[seq[hole]+st,seq[hole]-st,seq[hole]+(st===1?10:1)],`每次多 ${st}，所以是 ${seq[hole]}`)}
+  const a=R(1,big)*100+R(0,99),b=Math.random()<.5?a+pickOne([1,10,100,-1,-10]):a+R(-60,60);if(a===b)return PIC.NUM();
+  return {s:`兔兔和喵喵各有一罐糖果，罐子上寫著有幾顆。`,art:`<div class="jars"><div class="jar">🫙<b>${a}</b><small>兔兔</small></div><div class="jar">🫙<b>${b}</b><small>喵喵</small></div></div>`,ask:"誰的糖果比較多？",a:a>b?"兔兔":"喵喵",o:[a>b?"喵喵":"兔兔","一樣多"],why:`先比百位，再比十位、個位：${Math.max(a,b)} 比較大`}},
+AS2:()=>{const sub=Math.random()<.5,x=R(25,80),y=sub?R(11,x-8):R(11,99-x);
+  return sub?FQ(`兔兔種了 ${x} 根紅蘿蔔，貪吃的小鳥吃掉了 ${y} 根！`,`<div class="frow">${grp("🥕",Math.min(x,30),10)}${x>30?`<span class="fx">…共 ${x} 根</span>`:""}</div><div class="frow">🐦🐦 吃掉 ${y} 根</div>`,"還剩幾根紅蘿蔔？",x-y,[x+y,x-y+10,x-y-1],`${x} − ${y} = ${x-y}`)
+    :FQ(`熊熊早上烤了 ${x} 個麵包，下午又烤了 ${y} 個。`,`<div class="frow">🥐 ${x} 個</div><div class="frow">🥖 ${y} 個</div>`,"一共烤了幾個麵包？",x+y,[x+y+10,x+y-10,Math.abs(x-y)],`${x} + ${y} = ${x+y}`)},
+AS3:()=>{const x=R(120,800),y=R(50,Math.min(x-20,300)),sub=Math.random()<.5;return sub?FQ(`喵喵郵差要送 ${x} 封信，已經送了 ${y} 封。`,`<div class="frow">✉️✉️✉️ ${x} 封</div><div class="frow">📮 送出 ${y} 封</div>`,"還有幾封信沒送？",x-y,[x+y,x-y+100,x-y-10],`${x} − ${y} = ${x-y}`):FQ(`遊樂園上午來了 ${x} 人，下午來了 ${y} 人。`,`<div class="frow">🎠 上午 ${x} 人</div><div class="frow">🎡 下午 ${y} 人</div>`,"一共來了幾人？",x+y,[x+y+100,x+y-10,x-y],`${x} + ${y} = ${x+y}`)},
+CM:()=>{const n=R(3,14),th=pickOne(["🐛","✏️","🖍️","🐍"]);return FQ(`${th==="🐛"?"毛毛蟲":th==="🐍"?"小蛇":"這支筆"}躺在尺上，頭在 0 的地方。`,fruler(n,th),"它有幾公分長？",n,[n+1,n-1,n+2],`從 0 數到 ${n}，就是 ${n} 公分`)},
+METER:()=>{const m=R(1,4),c=R(5,95);return FQ(`呱呱跳遠，跳了 ${m} 公尺 ${c} 公分。`,`<div class="frow">🐸💨 ${m} 公尺 ${c} 公分</div><div class="frow">📏 1 公尺 = 100 公分</div>`,"一共是幾公分？",m*100+c,[m*10+c,m+c,m*100+c+10],`${m} 公尺是 ${m*100} 公分，再加 ${c}，是 ${m*100+c} 公分`)},
+ASREL:()=>{const a=R(8,40),b=R(5,30),add=Math.random()<.5;return add?FQ(`魔術師喵喵的帽子裡有一些兔子，又跳進去 ${b} 隻，現在有 ${a+b} 隻。`,`<div class="frow">🎩❓ ＋ ${grp("🐇",Math.min(b,10),10)}${b>10?`<span class="fx">共 ${b} 隻</span>`:""}</div>`,"帽子裡原本有幾隻兔子？",a,[a+b+b,a+1,b],`原本 = ${a+b} − ${b} = ${a}`):FQ(`熊熊的存錢筒拿出 ${b} 元買冰淇淋，還剩 ${a} 元。`,`<div class="frow">🐷❓ − ${b} 元 🍦</div><div class="frow">還剩 ${a} 元</div>`,"存錢筒原本有幾元？",a+b,[a>b?a-b:a+1,a,b],`原本 = ${a} + ${b} = ${a+b}`)},
+TWOSTEP:()=>{const a=R(15,40),b=R(3,a-5),c=R(3,20);return FQ(`公車上有 ${a} 隻小動物，到了森林站下車 ${b} 隻，又上車 ${c} 隻。`,`<div class="frow">🚌 ${a} 隻</div><div class="frow">⬇️ 下車 ${b} 隻　⬆️ 上車 ${c} 隻</div>`,"現在車上有幾隻？",a-b+c,[a+b+c,a-b-c,a-b],`${a} − ${b} + ${c} = ${a-b+c}`)},
+MUL:(ns)=>{const n=pickOne(ns),m=R(2,9),e=pickOne(["🍓","🍪","🐟","⭐","🌸","🍩"]);return FQ(`${pickOne(["熊熊","兔兔","喵喵"])}把點心擺在盤子上，每盤 ${n} 個，擺了 ${m} 盤。`,`<div class="plates">${Array.from({length:m},()=>`<span class="plate">${rep(e,n)}</span>`).join("")}</div>`,"一共有幾個？",n*m,[n*m+n,n*m-n,n+m],`${n} 的 ${m} 倍：${n} × ${m} = ${n*m}`)},
+MULA:()=>PIC.MUL([2,5,4,8]),MULB:()=>PIC.MUL([3,6,7,9]),MULC:()=>Math.random()<.5?PIC.MUL([1,10]):FQ(`喵喵有 ${R(2,9)} 個空空的魚缸。`,`<div class="frow">🫙🫙🫙 裡面 0 條魚</div>`,"一共有幾條魚？",0,[1,2,10],"0 乘以任何數都是 0"),
+MULSTEP:()=>{const n=pickOne([2,3,4,5]),m=R(2,6),k=R(1,9);return FQ(`兔兔買了 ${m} 包紅蘿蔔，每包 ${n} 根，回家路上又撿到 ${k} 根。`,`<div class="plates">${Array.from({length:m},()=>`<span class="plate">${rep("🥕",n)}</span>`).join("")}</div><div class="frow">＋ ${rep("🥕",k)}</div>`,"一共有幾根？",n*m+k,[n*m,n*(m+k),n*m+k+1],`${n} × ${m} + ${k} = ${n*m+k}`)},
+CLOCK:()=>{const h=R(1,12),m=pickOne([0,5,10,15,20,25,30,35,40,45,50,55]),f=(h,m)=>`${h} 時 ${m?m+" 分":"整"}`;return FQ(`熊熊起床囉！看看時鐘。`,fclock(h,m),"現在是幾時幾分？",f(h,m),[f(h,(m+30)%60),f(h%12+1,m),f(m/5||12,h*5%60)],`短針指 ${h}，長針指 ${m/5||12}，是 ${f(h,m)}`)},
+SHAPE:()=>{const T=[["tri","三角形","#7cc95a"],["sq","正方形","#5aa9e6"],["rect","長方形","#ff9f43"],["cir","圓形","#f27aa6"]],w=pickOne(T);
+  return {s:`形狀國的居民排排站，喵喵要找好朋友。`,ask:`哪一個是${w[1]}？`,a:w[1],o:T.filter(x=>x!==w).map(x=>x[1]),pics:Object.fromEntries(T.map(x=>[x[1],fshape(x[0],x[2])])),why:{三角形:"三角形有 3 個邊、3 個角",正方形:"正方形 4 個邊一樣長",長方形:"長方形有 4 個直角，對邊一樣長",圓形:"圓形沒有角，圓圓的"}[w[1]],art:""}},
+SHARE:()=>{const p=R(2,5),e=R(2,5),n=p*e;return FQ(`${n} 片餅乾要平分給 ${p} 隻小熊。`,`<div class="frow">${grp("🍪",n,10)}</div><div class="frow">${rep("🐻",p)}</div>`,"每隻小熊分到幾片？",e,[e+1,n-p,p],`${n} ÷ ${p} = ${e}，每隻 ${e} 片`)},
+FRAC2:()=>{const n=pickOne([2,3,4,5,6,8]);return FQ(`喵喵把披薩切成一樣大的 ${n} 片，吃掉橘色的 1 片。`,fpizza(n,1),"吃掉的是整個披薩的幾分之幾？",`${n}分之1`,[`${n}分之${n-1}`,`1分之${n}`,`${n+1}分之1`],`切成 ${n} 片一樣大，1 片就是 ${n} 分之 1`)},
+CAPW:()=>{const a=R(3,9),b=R(2,9);if(a===b)return PIC.CAPW();const w=Math.random()<.5;return {s:w?`兔兔用天平比一比，再用一樣的積木🧱放另一邊。`:`熊熊用一樣大的小杯子🥛倒水。`,
+  art:w?`<div class="jars"><div class="jar">🍉<b>${a} 個積木重</b></div><div class="jar">🎃<b>${b} 個積木重</b></div></div>`:`<div class="jars"><div class="jar">🫖<b>倒了 ${a} 杯</b><small>紅水壺</small></div><div class="jar">🍶<b>倒了 ${b} 杯</b><small>藍水壺</small></div></div>`,
+  ask:w?"哪一個比較重？":"哪一個水壺裝比較多水？",a:w?(a>b?"西瓜":"南瓜"):(a>b?"紅水壺":"藍水壺"),o:w?[a>b?"南瓜":"西瓜","一樣重"]:[a>b?"藍水壺":"紅水壺","一樣多"],why:`${Math.max(a,b)} 比 ${Math.min(a,b)} 多`}}};
+const FSTO={ma:["熊熊的麵包店來了一位客人，他問：","喵喵寫作業遇到一題：","呱呱在河邊撿到一張紙條：","兔兔考考你："],zr:["狐狸隊長在探險筆記上寫著：","探險隊發現了一個祕密：","狐狸隊長拿著放大鏡問："],sh:["小雞皮皮在旅行中聽導遊說：","皮皮在地圖上看到：","皮皮遇到一位老爺爺，他說："],jk:["兔兔健康隊出任務：","兔兔看到同學這樣做：","健康小博士兔兔問："]};
+const FKEY=[["牙","🦷"],["眼","👀"],["耳","👂"],["鼻","👃"],["皮膚","🖐️"],["手","🙌"],["洗","🧼"],["睡","😴"],["運動","🏃"],["跑","🏃"],["吃","🍽️"],["蔬菜","🥦"],["水果","🍎"],["喝","🥤"],["稱讚","👏"],["朋友","🤝"],["同學","🧒"],["家人","👨‍👩‍👧"],["媽媽","👩"],["爸爸","👨"],["老師","🧑‍🏫"],["生氣","😤"],["難過","😢"],["害怕","😨"],["開心","😄"],["安全","⛑️"],["車","🚗"],["馬路","🚸"],["火","🔥"],["電","⚡"],["藥","💊"],["醫","🩺"],["植物","🪴"],["種子","🌰"],["葉","🍃"],["花","🌸"],["根","🌱"],["莖","🌿"],["果實","🍎"],["太陽","☀️"],["陽光","☀️"],["月","🌙"],["星","⭐"],["地球","🌏"],["天氣","⛅"],["雨","🌧️"],["風","🌬️"],["颱風","🌀"],["雲","☁️"],["水","💧"],["冰","🧊"],["溫度","🌡️"],["磁","🧲"],["光","💡"],["聲音","🔊"],["空氣","🎈"],["動物","🐾"],["昆蟲","🐞"],["蝴蝶","🦋"],["魚","🐟"],["鳥","🐦"],["青蛙","🐸"],["石","🪨"],["土","🟫"],["山","⛰️"],["海","🌊"],["河","🏞️"],["島","🏝️"],["地圖","🗺️"],["方位","🧭"],["家","🏠"],["學校","🏫"],["社區","🏘️"],["錢","💰"],["買","🛒"],["商店","🏪"],["工作","👷"],["農","🌾"],["廟","🏯"],["節","🏮"],["選舉","🗳️"],["法律","⚖️"],["總統","🏛️"],["歷史","📜"],["垃圾","🗑️"],["資源","♻️"],["手機","📱"],["書","📚"]];
+function fEmoji(l,txt){try{const L=lessons().find(x=>x.t===l);if(L){for(const x of L.c){const w=vItems(x,l);if(w.e&&txt.includes(w.t))return w.e}}}catch(e){}const k=FKEY.find(k=>txt.includes(k[0]));return k?k[1]:""}
+function funQs(){const L=lessons().filter((l,k)=>sel.has(k)),out=[],th=FTHEME[cfg.sub];
+  if(cfg.sub==="ma"){const keys=[];L.forEach(l=>(l.mods||[]).forEach(k=>keys.push([k,l.t])));
+    for(let i=0;i<8&&keys.length;i++){const [k,t]=keys[i%keys.length];try{let q;if(PIC[k])q=PIC[k]();else{const g=GEN[k](Math.random()<.5?"word":"calc");q={s:pickOne(FSTO.ma),ask:g.s,a:g.a,o:g.o,why:g.why,art:""}}q.l=t;out.push(q)}catch(e){}}
+    return out}
+  L.forEach(l=>{const X=exOf(l)||{T:[],Q:[]},pool=l.c.map(x=>vItems(x,l.t));
+    X.T.forEach(t=>out.push({tf:1,s:pickOne(FSTO[cfg.sub]),ask:t[0],a:t[1]?"對":"不對",o:[t[1]?"不對":"對"],why:t[2],art:(e=>e?`<div class="fbig">${e}</div>`:"")(fEmoji(l.t,t[0])),l:l.t}));
+    X.Q.forEach(q=>out.push({s:pickOne(FSTO[cfg.sub]),ask:q[0],a:q[1],o:q.slice(2),why:"",art:(e=>e?`<div class="fbig">${e}</div>`:"")(fEmoji(l.t,q[0])),l:l.t}));
+    pool.filter(w=>w.e).forEach(w=>{const ot=shuffle(pool.filter(x=>x.t!==w.t)).slice(0,3).map(x=>x.t);if(ot.length>=2)out.push({guess:1,s:"猜猜我是誰？",ask:w.m,a:w.t,o:ot,why:`${w.t}：${w.m}`,art:`<div class="fbig">${w.e}</div>`,l:l.t})})});
+  return shuffle(out).slice(0,8)}
+let F=null;
+function funStart(){if(!sel.size)return empty(`先在上面點選要玩的${unitWord()}喔！`);const qs=funQs();if(!qs.length)return empty(`這個${unitWord()}還沒有冒險題目，換一個${unitWord()}試試。`);
+  const th=FTHEME[cfg.sub];F={qs,i:0,first:0,coins:0,tries:0,th};funAsk()}
+function funMap(){const th=F.th,st=[...th.stops];return `<div class="fmap"><div class="ftrip">${th.trip}</div><div class="fpath">${F.qs.map((q,i)=>`<span class="fstop${i<F.i?" done":i===F.i?" now":""}">${i===F.i?critter(th.who[i%th.who.length],"happy"):i<F.i?"⭐":st[i%st.length]}</span>`).join("")}<span class="fstop goal">${th.goal}</span></div></div>`}
+function funAsk(){const q=F.qs[F.i],who=F.th.who[F.i%F.th.who.length];F.tries=0;F.who=who;F.locked=false;
+  const opts=shuffle([q.a,...q.o]);F.opts=opts;
+  const card=o=>q.pics?`<button class="fopt pic" data-o="${esc(o)}">${q.pics[o]}<b>${esc(o)}</b></button>`:q.tf?`<button class="fopt tfc" data-o="${esc(o)}">${o==="對"?"👍":"👎"}<b>${o}</b></button>`:`<button class="fopt" data-o="${esc(o)}">${esc(o)}</button>`;
+  $("stage").innerHTML=`<div class="card fun">${funMap()}<div class="fscene"><div class="fhost" id="fhost">${critter(who,"talk")}<small>${FNAME[who]}</small></div><div class="fbub"><p class="fs">${esc(q.s)}</p>${q.art?`<div class="fart">${q.art}</div>`:""}<p class="fask">${esc(q.ask)}</p><button class="say" id="fsay" type="button">🔈 再聽一次</button></div></div>
+    <div class="fopts ${q.pics?"four":opts.length<=2?"two":opts.length===3?"three":""}">${opts.map(card).join("")}</div><p class="fwhy" id="fwhy" aria-live="polite"></p></div>`;
+  const read=()=>say(q.s.replace(/[：:]$/,"，")+"。"+q.ask);if(AUTO)read();$("fsay").onclick=read;
+  document.querySelectorAll(".fopt").forEach(b=>b.onclick=()=>funPick(b))}
+function fsfx(ok){try{const A=window.AudioContext||window.webkitAudioContext;F.ac=F.ac||new A();const ac=F.ac,t=ac.currentTime;(ok?[660,880,1175]:[300,220]).forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;o.type="triangle";g.gain.setValueAtTime(.18,t+i*.1);g.gain.exponentialRampToValueAtTime(.001,t+i*.1+.25);o.connect(g).connect(ac.destination);o.start(t+i*.1);o.stop(t+i*.1+.3)})}catch(e){}}
+function funPick(b){if(F.locked)return;const q=F.qs[F.i],ok=b.dataset.o===q.a;F.tries++;
+  if(ok){F.locked=true;b.classList.add("good");fsfx(1);if(F.tries===1){F.first++;F.coins+=2}else F.coins+=1;
+    $("fhost").innerHTML=critter(F.who,"happy")+`<small>${FNAME[F.who]}</small>`;const pr=pickOne(["答對了，好厲害！","太棒了！","你真聰明！","沒錯，就是這樣！"]);
+    $("fwhy").innerHTML=`🎉 ${esc(pr)}${q.why?" "+esc(q.why):""}`;burst(b);funSay(pr+(q.why?"。"+q.why:""),q,q.why?2600:1500);return}
+  b.classList.add("bad");b.disabled=true;fsfx(0);$("fhost").innerHTML=critter(F.who,"oops")+`<small>${FNAME[F.who]}</small>`;
+  if(F.tries>=2){F.locked=true;document.querySelectorAll(".fopt").forEach(x=>{if(x.dataset.o===q.a)x.classList.add("good")});const w=`答案是「${q.a}」。${q.why||""}`;$("fwhy").textContent="💡 "+w;funSay("沒關係，"+w,q,3200)}
+  else{$("fwhy").textContent="再想想看，你可以的！";if(AUTO)say("再想想看")}}
+function burst(el){const r=el.getBoundingClientRect();for(let i=0;i<10;i++){const s=document.createElement("span");s.className="fspark";s.textContent=pickOne(["⭐","✨","💖","🎈"]);s.style.left=(r.left+r.width/2)+"px";s.style.top=(r.top+r.height/2)+"px";s.style.setProperty("--dx",(Math.random()*200-100)+"px");s.style.setProperty("--dy",(-Math.random()*140-30)+"px");document.body.append(s);setTimeout(()=>s.remove(),900)}}
+function funSay(t,q,ms){const go=()=>{if(F&&F.qs[F.i]===q)funNext()};if(AUTO)speak(t,go);else setTimeout(go,ms)}
+function funNext(){if(F.adv)return;F.adv=1;setTimeout(()=>{F.adv=0;F.i++;if(F.i>=F.qs.length)return funEnd();funAsk()},500)}
+function funEnd(){const n=F.qs.length,st=F.first/n>=.9?3:F.first/n>=.6?2:1,th=F.th;
+  try{store.set("kg_coins",(+store.get("kg_coins",0)||0)+F.coins)}catch(e){}
+  $("stage").innerHTML=`<div class="card fun fend"><div class="fpath">${F.qs.map(()=>`<span class="fstop done">⭐</span>`).join("")}<span class="fstop goal now">${critter(th.who[0],"happy")}</span></div>
+    <h2>${th.goal} 抵達終點！</h2><div class="fstars">${"⭐".repeat(st)}${"☆".repeat(3-st)}</div><p>一次就答對 <b>${F.first}</b> / ${n} 題，拿到 <b>💰 ${F.coins}</b> 個金幣</p><p class="note">金幣會存進學習遊戲樂園的錢包，可以兌換新遊戲。</p>
+    <div class="row"><button class="btn" id="fagain" type="button">再玩一次 🔁</button></div></div>`;
+  if(AUTO)say(st===3?"太厲害了，三顆星！":"抵達終點了，你好棒！");$("fagain").onclick=funStart;F=null}
+/*FUN-END*/
 }
 </script>
 </body>
