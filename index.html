@@ -246,6 +246,17 @@ ol.sum li.reading,.twr.reading{background:light-dark(#fff5cc,#3a3517);border-rad
 @media(max-width:520px){.fscene{grid-template-columns:70px 1fr;gap:8px}.fhost .crit{width:68px;height:68px}.fask{font-size:20px}.fopt{font-size:18px;min-height:62px}.fopts.three{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.fstop.now,.fopt.good,.fopt.bad{animation:none}.fspark{display:none}}
 /*FUNCSS-END*/
+.combo{color:#d97706;font-weight:900;animation:pop .3s}
+.floatp{position:fixed;z-index:50;pointer-events:none;font:900 22px/1 "Noto Sans TC",sans-serif;color:var(--ok);text-shadow:0 1px 0 #fff8;white-space:nowrap;animation:floatup .9s ease-out forwards}
+@keyframes floatup{0%{opacity:0;transform:translate(-50%,0) scale(.8)}20%{opacity:1}100%{opacity:0;transform:translate(-50%,-60px) scale(1.15)}}
+.shake{animation:shake .4s}
+@keyframes shake{0%,100%{transform:none}20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.coinwin{font-size:20px;font-weight:900;color:#b7791f;margin:6px 0}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden}
+.confetti i{position:absolute;top:-30px;font-style:normal;font-size:26px;animation:fall 1.8s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+.vq-s{white-space:pre-line}
+@media (prefers-reduced-motion:reduce){.floatp,.shake,.confetti i,.combo{animation:none}.confetti{display:none}}
 </style>
 </head>
 <body>
@@ -303,10 +314,10 @@ const SUBS={zh:"國語",tw:"閩南語",zr:"自然",sh:"社會",jk:"健康",ma:"�
 /* 每一科的玩法：依照該科需要設計 */
 const VMODES={
   tw:[["sum","主題重點"],["sce","生活情境"],["lis","聽音選詞"],["pic","看圖說台語"],["h2t","華語→台語"],["rom","臺羅拼讀"],["cloze","例句填空"],["mem","翻牌配對"],["wrong","錯題本"],["list","詞表"]],
-  zr:[["adv","🎪 冒險闖關"],["sum","重點整理"],["tf","是非判斷"],["sce","實驗情境"],["cls","分類與排序"],["m2t","名詞配對"],["mem","翻牌"],["wrong","錯題本"],["list","名詞表"]],
-  sh:[["adv","🎪 冒險闖關"],["sum","重點整理"],["tf","是非判斷"],["sce","生活情境"],["ord","時間與順序"],["cls","分類挑戰"],["m2t","名詞配對"],["wrong","錯題本"],["list","名詞表"]],
-  jk:[["adv","🎪 冒險闖關"],["sum","重點整理"],["sce","情境挑戰"],["tf","對的做法"],["ord","步驟排序"],["m2t","名詞配對"],["wrong","錯題本"],["list","名詞表"]],
-  ma:[["adv","🎪 冒險闖關"],["sum","重點整理"],["calc","計算練習"],["word","應用題"],["tf","觀念判斷"],["m2t","名詞配對"],["wrong","錯題本"],["list","名詞表"]]};
+  zr:[["adv","🎪 冒險闖關"],["sum","重點整理"],["mix","🏆 綜合闖關"],["tf","是非判斷"],["sce","實驗情境"],["cls","分類與排序"],["m2t","名詞配對"],["mem","翻牌"],["wrong","錯題本"],["list","名詞表"]],
+  sh:[["adv","🎪 冒險闖關"],["sum","重點整理"],["mix","🏆 綜合闖關"],["tf","是非判斷"],["sce","生活情境"],["ord","時間與順序"],["cls","分類挑戰"],["m2t","名詞配對"],["wrong","錯題本"],["list","名詞表"]],
+  jk:[["adv","🎪 冒險闖關"],["sum","重點整理"],["mix","🏆 綜合闖關"],["sce","情境挑戰"],["tf","對的做法"],["ord","步驟排序"],["m2t","名詞配對"],["wrong","錯題本"],["list","名詞表"]],
+  ma:[["adv","🎪 冒險闖關"],["sum","重點整理"],["mix","🏆 綜合闖關"],["calc","計算練習"],["word","應用題"],["tf","觀念判斷"],["m2t","名詞配對"],["wrong","錯題本"],["list","名詞表"]]};
 const modesFor=()=>cfg.sub==="zh"?MODES:VMODES[cfg.sub];
 const mkey=()=>cfg.sub==="zh"?"w5_mode":"sz_mode_"+cfg.sub;
 let mode=store.get(mkey(),"zy2c");if(!modesFor().some(m=>m[0]===mode))mode=modesFor()[0][0];if(cfg.sub!=="zh"&&cfg.sub!=="tw"&&!store.get("sz_adv_"+cfg.sub,false)){mode="adv";store.set("sz_adv_"+cfg.sub,true)}
@@ -424,7 +435,7 @@ function start(){
   G={qs,i:0,score:0,miss:[],type:mode==="wrong"?"zy2c":mode};
   G.type==="write"?writeQ():ask();
 }
-function hud(){return `<div class="hud"><span>第 <b>${G.i+1}</b> / ${G.qs.length} 題</span><div class="bar"><i style="width:${G.i/G.qs.length*100}%"></i></div><span>得分 <b>${G.score}</b></span></div>`}
+function hud(){return `<div class="hud"><span>${G.retry?"🔁 ":""}第 <b>${G.i+1}</b> / ${G.qs.length} 題</span><div class="bar"><i style="width:${G.i/G.qs.length*100}%"></i></div>${comboTag(G)}<span>得分 <b>${G.score}</b></span></div>`}
 function distractPool(){const p=pool();return p.length>=4?p:p.concat(wrongBook).concat(lessons().flatMap(l=>l.c.map(x=>({c:x[0],z:x[1]}))))}
 function ask(){
   const w=G.qs[G.i],P=distractPool(),t=G.type;let opts,html;
@@ -449,23 +460,23 @@ $("stage").addEventListener("click",e=>{
   const s=e.target.closest("[data-say]");if(s)return say(s.dataset.say);
   const o=e.target.closest(".opt");if(o&&G&&!G.locked){G.locked=true;const k=+o.dataset.k,w=G.qs[G.i],ok=G.opts[k].ok;
     document.querySelectorAll(".opt").forEach((b,j)=>{if(G.opts[j].ok)b.classList.add("good")});
-    if(ok){G.score+=10;$("fb").innerHTML=`<span style="color:var(--ok)">答對了！「${esc(w.w)}」</span>${wzLine(w)}${shortMean(w)}`;if(mode==="wrong")removeWrong(w)}
+    gHit(G,ok,o);if(ok){G.score+=10;$("fb").innerHTML=`<span style="color:var(--ok)">答對了！「${esc(w.w)}」</span>${wzLine(w)}${shortMean(w)}`;if(mode==="wrong")removeWrong(w)}
     else{o.classList.add("bad");G.miss.push(w);addWrong(w);$("fb").innerHTML=`<span style="color:var(--red)">再記一次：${esc(w.c)} 念 ${esc(w.z)}，「${esc(w.w)}」</span>${wzLine(w)}${shortMean(w)}`}
     if(AUTO)speak(w.w);try{$("fb").scrollIntoView({block:"nearest",behavior:"smooth"})}catch(e){}$("fb").insertAdjacentHTML("beforeend",`<div class="row"><button class="btn red" data-act="next">下一題 →</button></div>`);G.timer=setTimeout(next,ok?3500:6000);return}
   const a=e.target.closest("[data-act]");if(a)act(a.dataset.act);
 });
 function next(){clearTimeout(G.timer);if(G.done===G.i)return;G.done=G.i;G.i++;if(G.i>=G.qs.length)return finish();G.type==="write"?writeQ():ask()}
 function finish(){
-  const pct=G.score/(G.qs.length*10),st=pct>=.9?3:pct>=.6?2:pct>0?1:0;
-  $("stage").innerHTML=`<div class="card end"><div class="stars">${"★".repeat(st)}${"☆".repeat(3-st)}</div><div class="big">${G.score} 分</div><p>${st===3?"太厲害了，生字小達人！":st===2?"很不錯，再練一次就滿分！":"加油！多練幾次就會記住。"}</p>
+  const st=starsOf(G),ex=endExtra(G,st);
+  $("stage").innerHTML=`<div class="card end"><div class="stars">${"★".repeat(st)}${"☆".repeat(3-st)}</div><div class="big">${G.score} 分</div>${ex}<p>${st===3?"太厲害了，生字小達人！":st===2?"很不錯，再練一次就滿分！":"加油！多練幾次就會記住。"}</p>
   ${G.miss.length?`<p class="note">這些字已收進錯字本：</p><div class="wrongs kai">${G.miss.map(w=>`<span>${esc(w.c)}</span>`).join("")}</div>`:""}
-  <div class="row"><button class="btn red" data-act="again">再玩一回</button>${wrongBook.length?`<button class="btn alt" data-act="wrong">練錯字本</button>`:""}</div></div>`;
+  <div class="row">${G.miss.length&&!G.retry?`<button class="btn red" data-act="retry">🔁 錯的再挑戰</button>`:""}<button class="btn ${G.miss.length&&!G.retry?"alt":"red"}" data-act="again">再玩一回</button>${wrongBook.length?`<button class="btn alt" data-act="wrong">練錯字本</button>`:""}</div></div>`;
 }
-function act(a){if(a==="next")return next();if(a==="again")start();if(a==="wrong"){mode="wrong";store.set(mkey(),mode);tabs();start()}
+function act(a){if(a==="next")return next();if(a==="retry"&&G&&G.miss.length){G={qs:shuffle(G.miss),i:0,score:0,miss:[],type:G.type,retry:true};return G.type==="write"?writeQ():ask()}if(a==="again")start();if(a==="wrong"){mode="wrong";store.set(mkey(),mode);tabs();start()}
   if(a==="show"){$("ans").classList.add("show");$("wfb").innerHTML=`正確答案：<b class="kai" style="font-size:26px">${esc(G.qs[G.i].c)}</b>　自己比一比，寫對了嗎？${shortMean(G.qs[G.i])}`;$("judge").hidden=false}
   if(a==="clear")clearPad();
-  if(a==="right"){G.score+=10;removeWrong(G.qs[G.i]);next()}
-  if(a==="redo"){G.miss.push(G.qs[G.i]);addWrong(G.qs[G.i]);next()}}
+  if(a==="right"){gHit(G,true,$("judge"));G.score+=10;removeWrong(G.qs[G.i]);next()}
+  if(a==="redo"){gHit(G,false,null);G.miss.push(G.qs[G.i]);addWrong(G.qs[G.i]);next()}}
 let ctx,drawing=false;
 function writeQ(){
   const w=G.qs[G.i];
@@ -489,12 +500,12 @@ function memGame(){
   const cards=shuffle(pick.flatMap((w,i)=>[{id:i,t:w.c,zy:0},{id:i,t:w.z,zy:1}]));
   let open=[],moves=0,done=0,lock=false;
   const draw=()=>{$("stage").innerHTML=`<div class="hud"><span>把國字和注音配成一對</span><span>翻牌 <b>${moves}</b> 次・配對 <b>${done}</b>/${pick.length}</span></div><div class="card"><div class="mem">${cards.map((c,k)=>`<button class="mc ${c.zy?"zy":"kai"} ${c.done?"done":c.open?"open":""}" data-mk="${k}" aria-label="${c.open||c.done?esc(c.t):"蓋著的牌"}">${esc(c.t)}</button>`).join("")}</div>
-  ${done===pick.length?`<div class="end" style="margin-top:16px"><div class="stars">${moves<=pick.length*2+2?"★★★":moves<=pick.length*3?"★★☆":"★☆☆"}</div><p>全部配對完成！共翻 ${moves} 次</p><button class="btn red" data-act="again">再玩一回</button></div>`:""}</div>`};
+  ${done===pick.length?`<div class="end" style="margin-top:16px"><div class="stars">${moves<=pick.length*2+2?"★★★":moves<=pick.length*3?"★★☆":"★☆☆"}</div><p>全部配對完成！共翻 ${moves} 次</p><div class="coinwin">💰 +3 金幣</div><button class="btn red" data-act="again">再玩一回</button></div>`:""}</div>`};
   draw();
   $("stage").onclick=e=>{const b=e.target.closest("[data-mk]");if(!b||lock)return;const c=cards[+b.dataset.mk];if(c.open||c.done)return;
     c.open=true;open.push(c);
     if(open.length===2){moves++;const [a,b2]=open;
-      if(a.id===b2.id&&a.zy!==b2.zy){a.done=b2.done=true;done++;open=[];speak(pick[a.id].w);draw()}
+      if(a.id===b2.id&&a.zy!==b2.zy){a.done=b2.done=true;done++;open=[];speak(pick[a.id].w);if(done===pick.length){addCoins(3);sfx("win")}else sfx("ok");draw()}
       else{lock=true;draw();setTimeout(()=>{a.open=b2.open=false;open=[];lock=false;draw()},900)}}
     else draw()};
 }
@@ -514,6 +525,27 @@ function vPool(){const out=[];lessons().forEach((l,k)=>{if(sel.has(k))l.c.forEac
 function vAll(){const out=[];lessons().forEach(l=>l.c.forEach(x=>out.push(vItems(x,l.t))));return out}
 function exParts(x){const m=String(x||"").match(/￹(.*?)￺(.*?)￻(.*)/);return m?{h:m[1],r:m[2].trim(),c:m[3]}:null}
 const twFace=w=>`<span class="kai" style="font-size:1.15em">${esc(w.t)}</span><span class="rom">${esc(w.r)}</span>`;
+/* ---------- 遊戲感：連擊、音效、金幣（和學習遊戲樂園同一個錢包 kg_coins） ---------- */
+let AC=null;
+function tone(seq){if(!store.get("kg_sound",true))return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume();let t=AC.currentTime;for(const [f,d,ty="triangle",v=.16] of seq){const o=AC.createOscillator(),g=AC.createGain();o.type=ty;o.frequency.value=f;o.connect(g);g.connect(AC.destination);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.015);g.gain.exponentialRampToValueAtTime(.001,t+d);o.start(t);o.stop(t+d+.02);t+=d*.8}}catch(e){}}
+const SFX={ok:[[523,.12],[659,.12],[784,.2]],no:[[300,.16,"sine",.12],[250,.22,"sine",.1]],combo:[[659,.1],[784,.1],[988,.1],[1319,.25]],win:[[523,.14],[659,.14],[784,.14],[1047,.35]]};
+const sfx=n=>tone(SFX[n]||[]);
+const kgCoins=()=>Math.max(0,Math.trunc(+store.get("kg_coins",0)||0));
+/* 顯示的金幣和樂園一樣：kg_coins 加上 Phonics 各年齡的金幣 */
+const allCoins=()=>{const P=store.get("phx2",{})||{};return kgCoins()+["6","8","11","12"].reduce((t,a)=>t+Math.max(0,Math.trunc(+((P[a]||{}).coins)||0)),0)};
+function addCoins(n){if(n>0)store.set("kg_coins",kgCoins()+n);return n}
+function floatTxt(el,txt){if(!el)return;try{const r=el.getBoundingClientRect(),f=document.createElement("div");f.className="floatp";f.textContent=txt;f.style.left=(r.left+r.width/2)+"px";f.style.top=Math.max(10,r.top-6)+"px";document.body.appendChild(f);setTimeout(()=>f.remove(),950)}catch(e){}}
+function shake(el){if(!el)return;el.classList.remove("shake");void el.offsetWidth;el.classList.add("shake")}
+/* 答題結果：連續答對 3 題以上，每題多 5 分 */
+function gHit(S,ok,el){if(ok){S.right=(S.right||0)+1;S.combo=(S.combo||0)+1;S.best=Math.max(S.best||0,S.combo);const b=S.combo>=3?5:0;S.score+=b;sfx(S.combo>=3&&S.combo%3===0?"combo":"ok");floatTxt(el,"+"+(10+b)+(S.combo>=2?"　🔥"+S.combo+" 連擊":""))}else{S.combo=0;sfx("no");shake(el)}}
+const comboTag=S=>S&&S.combo>=2?`<span class="combo">🔥 ${S.combo} 連擊</span>`:"";
+function confetti(){try{if(matchMedia("(prefers-reduced-motion: reduce)").matches)return}catch(e){}const c=document.createElement("div");c.className="confetti";c.setAttribute("aria-hidden","true");const E=["⭐","🎉","✨","🌟","💰"];for(let i=0;i<24;i++){const x=document.createElement("i");x.textContent=E[i%E.length];x.style.left=Math.random()*100+"%";x.style.animationDelay=Math.random()*.6+"s";c.appendChild(x)}document.body.appendChild(c);setTimeout(()=>c.remove(),2600)}
+/* 一回合結束發金幣：和樂園小遊戲一樣，答對一題 2 枚、答錯 1 枚；「錯的再挑戰」只算答對的 */
+function endExtra(S,st){const n=S.qs.length,r=S.right||0,g=addCoins(S.retry?r:r*2+(n-r));if(st===3)confetti();sfx(st>=2?"win":"ok");
+  return `<div class="coinwin">💰 +${g} 金幣（現在有 ${allCoins()} 個）</div>${S.best>=3?`<p class="note">最高連擊 🔥 ${S.best}</p>`:""}`}
+const starsOf=S=>{const p=(S.right||0)/S.qs.length;return p>=.9?3:p>=.6?2:p>0?1:0};
+/* 數學觀念判斷：用自動出題做成「這個答案對嗎？」，每次都不一樣 */
+function tfText(s,v){return /[=＝]\s*？$/.test(s)?s.replace(/？$/,v):s+"\n答："+v}
 /* ---------- 數學自動出題 ---------- */
 const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 const pickOne=a=>a[Math.floor(Math.random()*a.length)];
@@ -551,7 +583,7 @@ FRACAS:t=>{const d1=pickOne([2,3,4,5,6]),d2=pickOne([3,4,6,8,10].filter(x=>x!==d
   const a=n1/d1,b=n2/d2;const[x,y]=a>=b?[[n1,d1],[n2,d2]]:[[n2,d2],[n1,d1]];const v=x[0]*L/x[1]-y[0]*L/y[1];return MQ(`${x[0]}/${x[1]} − ${y[0]}/${y[1]} = ？`,v?fx(v,L):"0",[`${Math.abs(x[0]-y[0])}/${Math.abs(x[1]-y[1])||1}`,fx(v+1,L),fx(v+2,L)],`通分成分母 ${L} 再相減`)},
 POLYGON:t=>{const m=R(0,2);if(m===0){const a=R(30,90),b=R(20,150-a);return MQ(`三角形兩個角是 ${a} 度和 ${b} 度，第三個角是幾度？`,180-a-b,[360-a-b,180-a,a+b],`三角形內角和 180 度：180 − ${a} − ${b}`)}
   if(m===1){const n=R(5,8);return MQ(`${n} 邊形的內角和是幾度？`,(n-2)*180,[n*180,(n-1)*180,(n-3)*180],`(${n} − 2) × 180 = ${(n-2)*180}`)}
-  const a=R(2,6),b=R(3,8);const ok=R(Math.abs(a-b)+1,a+b-1);return MQ(`兩邊長 ${a} 公分和 ${b} 公分，第三邊可以是幾公分？`,ok,[a+b,a+b+2,Math.abs(a-b)].filter(x=>x>0),`第三邊要小於 ${a+b}、大於 ${Math.abs(a-b)}`)},
+  const a=R(2,6),b=R(3,8);const ok=R(Math.abs(a-b)+1,a+b-1);return MQ(`兩邊長 ${a} 公分和 ${b} 公分，第三邊可以是幾公分？`,ok,[a+b,Math.abs(a-b)||a+b+1,a+b+2],`第三邊要小於 ${a+b}、大於 ${Math.abs(a-b)}`)},
 SECTOR:t=>{const f=pickOne([[1,2],[1,3],[1,4],[1,6],[3,4],[2,3],[1,8],[5,6]]);const ang=360*f[0]/f[1];if(Math.random()<.5)return MQ(`${f[0]}/${f[1]} 圓的圓心角是幾度？`,ang,[180*f[0]/f[1],ang+30,360-ang],`360 × ${f[0]}/${f[1]} = ${ang}`);
   return MQ(`圓心角 ${ang} 度的扇形是幾分之幾圓？`,`${f[0]}/${f[1]}`,[`${f[1]}/${f[0]}`,fx(ang,180),`1/${f[1]+1}`],`${ang} ÷ 360 = ${f[0]}/${f[1]}`)},
 SYMM:t=>{const s=pickOne([["正方形",4],["長方形",2],["正三角形",3],["正六邊形",6],["等腰三角形",1],["菱形",2],["正五邊形",5]]);if(Math.random()<.6)return MQ(`${s[0]}有幾條對稱軸？`,s[1],[s[1]+1,s[1]*2,s[1]===1?0:s[1]-1],`${s[0]}有 ${s[1]} 條對稱軸`);
@@ -596,9 +628,9 @@ BIGUNIT:t=>{const m=R(0,2);if(m===0){const k=R(1,9),mm=R(1,9)*100;return MQ(`${k
   if(m===1){const t=R(2,9);return MQ(`${t} 公噸 = 幾公斤？`,t*1000,[t*100,t*10000,t*10],"1 公噸 = 1000 公斤")}
   const h=R(2,9);return MQ(`${h} 公頃 = 幾平方公尺？`,h*10000,[h*1000,h*100,h*100000],"1 公頃 = 10000 平方公尺")},
 NUM:t=>{const m=R(0,2);if(m===0){const h=R(1,9),te=R(0,9),o=R(0,9);return MQ(`${h} 個百、${te} 個十、${o} 個一是多少？`,h*100+te*10+o,[h*10+te+o,h*100+o*10+te,h+te*10+o*100],"百位、十位、個位")}
-  if(m===1){const a=R(100,999),b=R(100,999);if(a===b)return GEN.NUM(t);return MQ(`${a} ○ ${b}，○ 裡要填？`,a>b?">":"<",[a>b?"<":">","=","+"],"先比百位，再比十位、個位")}
+  if(m===1){const a=R(100,999),b=R(100,999);if(a===b)return GEN.NUM(t);return MQ(`${a} ○ ${b}，○ 裡要填？`,a>b?">":"<",[a>b?"<":">","="],"先比百位，再比十位、個位")}
   const n=R(1,9)*100+R(0,9)*10;return MQ(`${n} 元可以換成幾張 100 元和幾個 10 元？`,`${Math.floor(n/100)} 張 100 元、${n%100/10} 個 10 元`,[`${n%100/10} 張 100 元、${Math.floor(n/100)} 個 10 元`,`${n/10} 張 100 元`,`${Math.floor(n/100)+1} 張 100 元、0 個 10 元`],"1 張 100 元 = 10 個 10 元")},
-AS2:t=>{const a=R(15,89),b=R(11,99-a>10?99-a:15);if(t==="word"){const x=R(20,80),y=R(10,x-5);return MQ(`小明有 ${x} 張貼紙，送給妹妹 ${y} 張，還剩幾張？`,x-y,[x+y,x-y+10,x-y-1],`${x} − ${y} = ${x-y}`)}
+AS2:t=>{const a=R(15,79),b=R(11,99-a);if(t==="word"){const x=R(20,80),y=R(10,x-5);return MQ(`小明有 ${x} 張貼紙，送給妹妹 ${y} 張，還剩幾張？`,x-y,[x+y,x-y+10,x-y-1],`${x} − ${y} = ${x-y}`)}
   if(Math.random()<.5)return MQ(`${a} + ${b} = ？`,a+b,[a+b-10,a+b+10,a+b+1],"個位相加滿 10 要進位");const big=Math.max(a,b),sm=Math.min(a,b);return MQ(`${big} − ${sm} = ？`,big-sm,[big-sm+10,big-sm-1,big+sm],"個位不夠減向十位借 1")},
 AS3:t=>{const a=R(120,700),b=R(100,999-a);if(t==="word")return MQ(`一盒彩色筆 ${a} 元，一本畫冊 ${b} 元，一共要付多少元？`,a+b,[a+b+100,a+b-10,Math.abs(a-b)],`${a} + ${b}`);
   if(Math.random()<.5)return MQ(`${a} + ${b} = ？`,a+b,[a+b-100,a+b+10,a+b-10],"由個位算到百位，滿十進位");const big=a+b,sm=b;return MQ(`${big} − ${sm} = ？`,big-sm,[big-sm+100,big-sm+10,big-sm-10],"不夠減就向前一位借")},
@@ -659,6 +691,11 @@ function vQuestions(m){
     if(m==="cloze")P.forEach(w=>{const p=exParts(w.x);if(p&&p.h.includes(w.t))out.push({k:"cloze",w})});
     if(m==="sce")L.forEach(l=>{if(!l.meta||!l.meta.sc)return;const ws=l.c.map(x=>vItems(x,l.t));l.meta.sc.forEach(q=>{const w=ws.find(x=>x.t===q[1]);if(w)out.push({k:"twsce",s:q[0],w,l:l.t,pool:ws.map(x=>x.t)})})});
     return out}
+  if(m==="mix"){const T=cfg.sub==="ma"?[["calc",3],["word",3],["tf",3],["m2t",2]]:[["tf",4],["sce",4],["m2t",3],["ord",1]];return T.flatMap(([t,k])=>shuffle(vQuestions(t)).slice(0,k))}
+  if(m==="tf"&&cfg.sub==="ma"){L.forEach(l=>{const X=exOf(l);if(X)X.T.forEach(t=>out.push({k:"tf",s:t[0],a:t[1],why:t[2],l:l.t}))});
+    const keys=[];L.forEach(l=>(l.mods||[]).forEach(k=>keys.push([k,l.t])));
+    for(let i=0;i<N&&keys.length;i++){const [k,t]=keys[i%keys.length];try{const q=GEN[k](Math.random()<.5?"calc":"word");const tr=Math.random()<.5,v=tr?q.a:pickOne(q.o);out.push({k:"tf",mt:1,s:tfText(q.s,v),a:tr,why:(tr?"":"正確答案是 "+q.a+"。")+(q.why||""),l:t})}catch(e){}}
+    return out}
   if((m==="calc"||m==="word")&&cfg.sub==="ma"){const keys=[];L.forEach(l=>(l.mods||[]).forEach(k=>keys.push([k,l.t])));if(!keys.length)return out;
     for(let i=0;i<N;i++){const [k,t]=keys[i%keys.length];try{const q=GEN[k](m);q.l=t;out.push(q)}catch(e){}}return out}
   L.forEach(l=>{const X=exOf(l);
@@ -688,8 +725,8 @@ function vStart(){
   const n=(mode==="ord"||mode==="cls")?6:N;
   vBegin(shuffle(qs).slice(0,Math.min(n,qs.length)));
 }
-function vBegin(qs){V={qs,i:0,score:0,miss:[]};vAsk()}
-function vHud(){return `<div class="hud"><span>第 <b>${V.i+1}</b> / ${V.qs.length} 題</span><div class="bar"><i style="width:${V.i/V.qs.length*100}%"></i></div><span>得分 <b>${V.score}</b></span></div>`}
+function vBegin(qs,retry){V={qs,i:0,score:0,miss:[],retry:!!retry};vAsk()}
+function vHud(){return `<div class="hud"><span>${V.retry?"🔁 ":""}第 <b>${V.i+1}</b> / ${V.qs.length} 題</span><div class="bar"><i style="width:${V.i/V.qs.length*100}%"></i></div>${comboTag(V)}<span>得分 <b>${V.score}</b></span></div>`}
 /* 四選一的選項（詞彙類） */
 function pick4(w,keyf){const seen=new Set([keyf(w)]),uniq=[];
   for(const x of shuffle(vPool()).concat(shuffle(vAll()))){const k=keyf(x);if(x.t!==w.t&&!seen.has(k)){seen.add(k);uniq.push(x)}if(uniq.length===3)break}
@@ -699,7 +736,7 @@ function vAsk(){
   V.q=q;V.locked=false;
   const ttsBtn=t=>`<button class="say" data-vsay="${esc(t)}">🔈 念題目</button>`;
   if(q.k==="tf"){
-    html=`<div class="prompt">這句話對嗎？</div><div class="vq vq-s">${esc(q.s)}</div>${ttsBtn(q.s)}<div class="opts tfo"><button class="opt vopt tfb" data-k="0">⭕ 對</button><button class="opt vopt tfb" data-k="1">❌ 不對</button></div>`;
+    html=`<div class="prompt">${q.mt?"算算看，這個答案對嗎？":"這句話對嗎？"}</div><div class="vq vq-s">${esc(q.s)}</div>${ttsBtn(q.s)}<div class="opts tfo"><button class="opt vopt tfb" data-k="0">⭕ 對</button><button class="opt vopt tfb" data-k="1">❌ 不對</button></div>`;
     V.opts=[{ok:q.a},{ok:!q.a}];
   }else if(q.k==="twsce"){
     const ws=vPool().concat(vAll());const others=shuffle([...new Set(q.pool.filter(t=>t!==w.t))]).slice(0,3).map(t=>ws.find(x=>x.t===t)).filter(Boolean);
@@ -744,7 +781,7 @@ function drawCls(){const C=V.cls,q=V.q,all=C.pick.every(p=>p>=0);
   ${C.res?"":`<div class="row"><button class="btn red" data-chk="1"${all?"":" disabled"}>檢查答案</button></div>`}`}
 function vAutoRead(q){const t=q.k==="tf"?"這句話對嗎？"+q.s:(q.k==="sce"||q.k==="twsce")?q.s:q.k==="ord"?"排排看，"+q.s:q.k==="cls"?"分分看，每一個屬於哪一類？":q.k==="m2t"?q.w.m:q.k==="t2m"?q.w.t:"";if(t)setTimeout(()=>say(t),250)}
 function vFeedback(ok,body,sp){if(AUTO&&sp)setTimeout(()=>say((ok?"答對了。":"再想一想。")+sp),150);
-  const q=V.q;if(ok){V.score+=10;if(mode==="wrong")removeVWrong(q)}else{V.miss.push(q);addVWrong(q)}
+  const q=V.q;gHit(V,ok,document.querySelector(ok?".vopt.good":".vopt.bad")||$("fb"));if(ok){V.score+=10;if(mode==="wrong")removeVWrong(q)}else{V.miss.push(q);addVWrong(q)}
   $("fb").innerHTML=`<div style="color:${ok?"var(--ok)":"var(--red)"};font-size:18px">${ok?"答對了！":"再想一想："}</div>${body}<div class="row"><button class="btn red" data-vact="next">${V.i+1<V.qs.length?"下一題 →":"看成績"}</button></div>`;
   try{$("fb").scrollIntoView({block:"nearest",behavior:"smooth"})}catch(_){}
 }
@@ -758,7 +795,7 @@ function vClick(e){
     const box=document.querySelector(`[data-rbox="${rd.dataset.read}"]`);if(!box)return;
     if(twSub()){const items=[...box.querySelectorAll("[data-twid]")].map(el=>({el,id:el.dataset.twid}));return seqRun(items,(it,d)=>twPlay(it.id,d),rd)}
     const items=[...box.querySelectorAll("li")].map(el=>({el,t:el.textContent}));return seqRun(items,(it,d)=>speak(it.t,d),rd)}
-  const a=e.target.closest("[data-vact]");if(a){const v=a.dataset.vact;if(v==="next")return vNext();if(v==="again")return start();if(v==="wrong"){mode="wrong";store.set(mkey(),mode);tabs();return start()}}
+  const a=e.target.closest("[data-vact]");if(a){const v=a.dataset.vact;if(v==="next")return vNext();if(v==="retry"&&V&&V.miss.length)return vBegin(shuffle(V.miss),true);if(v==="again")return start();if(v==="wrong"){mode="wrong";store.set(mkey(),mode);tabs();return start()}}
   if(!V||!V.q)return;const q=V.q;
   if(q.k==="ord"){const O=V.ord;if(O.res)return;
     const b=e.target.closest("[data-ord]");if(b){O.got.push(O.left.splice(+b.dataset.ord,1)[0]);
@@ -777,11 +814,11 @@ function vClick(e){
   if(AUTO){if(twSub())twPlay(both(q.w));else speak(q.w.t)}
 }
 function vNext(){if(V.done===V.i)return;V.done=V.i;V.i++;if(V.i<V.qs.length)return vAsk();
-  V.q=null;const pct=V.score/(V.qs.length*10),st=pct>=.9?3:pct>=.6?2:pct>0?1:0;
+  V.q=null;const st=starsOf(V),ex=endExtra(V,st);
   const nm=q=>q.w?q.w.t:q.s||q.cats.map(c=>c[0]).join("／");
-  $("stage").innerHTML=`<div class="card end"><div class="stars">${"★".repeat(st)}${"☆".repeat(3-st)}</div><div class="big">${V.score} 分</div><p>${st===3?"太厲害了！":st===2?"很不錯，再練一次就滿分！":"加油！先看「"+(twSub()?"主題重點":"重點整理")+"」再試一次。"}</p>
+  $("stage").innerHTML=`<div class="card end"><div class="stars">${"★".repeat(st)}${"☆".repeat(3-st)}</div><div class="big">${V.score} 分</div>${ex}<p>${st===3?"太厲害了！":st===2?"很不錯，再練一次就滿分！":"加油！先看「"+(twSub()?"主題重點":"重點整理")+"」再試一次。"}</p>
   ${V.miss.length?`<p class="note">這些已收進錯題本：</p><div class="wrongs mlist">${V.miss.map(q=>`<span>${esc(nm(q))}</span>`).join("")}</div>`:""}
-  <div class="row"><button class="btn red" data-vact="again">再玩一回</button>${wrongBook.length?`<button class="btn alt" data-vact="wrong">練錯題本</button>`:""}</div></div>`}
+  <div class="row">${V.miss.length&&!V.retry?`<button class="btn red" data-vact="retry">🔁 錯的再挑戰</button>`:""}<button class="btn ${V.miss.length&&!V.retry?"alt":"red"}" data-vact="again">再玩一回</button>${wrongBook.length?`<button class="btn alt" data-vact="wrong">練錯題本</button>`:""}</div></div>`}
 function addVWrong(q){const id=qid(q);if(!wrongBook.some(x=>x&&x.k&&qid(x)===id)){wrongBook.push(q);store.set(wkey(),wrongBook);tabs()}}
 function removeVWrong(q){const id=qid(q),n=wrongBook.length;wrongBook=wrongBook.filter(x=>!(x&&x.k&&qid(x)===id));if(n!==wrongBook.length){store.set(wkey(),wrongBook);tabs()}}
 /* 重點整理（自然／社會／健康）與主題重點（閩南語） */
@@ -826,12 +863,12 @@ function vMem(){
   const cards=shuffle(pick.flatMap((w,i)=>[{id:i,h:twSub()?twFace(w):esc(w.t),a:0},{id:i,h:esc(w.m),a:1}]));
   let open=[],moves=0,done=0,lock=false;
   const draw=()=>{$("stage").innerHTML=`<div class="hud"><span>把${twSub()?"台語和華語":"名詞和解釋"}配成一對</span><span>翻牌 <b>${moves}</b> 次・配對 <b>${done}</b>/${pick.length}</span></div><div class="card"><div class="mem">${cards.map((c,k)=>`<button class="mc vmc ${c.done?"done":c.open?"open":""}" data-mk="${k}" aria-label="${c.open||c.done?"已翻開":"蓋著的牌"}">${c.open||c.done?c.h:""}</button>`).join("")}</div>
-  ${done===pick.length?`<div class="end" style="margin-top:16px"><div class="stars">${moves<=pick.length*2+2?"★★★":moves<=pick.length*3?"★★☆":"★☆☆"}</div><p>全部配對完成！共翻 ${moves} 次</p><button class="btn red" data-vact="again">再玩一回</button></div>`:""}${vNote()}</div>`};
+  ${done===pick.length?`<div class="end" style="margin-top:16px"><div class="stars">${moves<=pick.length*2+2?"★★★":moves<=pick.length*3?"★★☆":"★☆☆"}</div><p>全部配對完成！共翻 ${moves} 次</p><div class="coinwin">💰 +3 金幣</div><button class="btn red" data-vact="again">再玩一回</button></div>`:""}${vNote()}</div>`};
   draw();
   $("stage").onclick=e=>{const a=e.target.closest("[data-vact]");if(a)return start();const b=e.target.closest("[data-mk]");if(!b||lock)return;const c=cards[+b.dataset.mk];if(c.open||c.done)return;
     c.open=true;open.push(c);
     if(open.length===2){moves++;const [x,y]=open;
-      if(x.id===y.id&&x.a!==y.a){x.done=y.done=true;done++;open=[];if(AUTO){if(twSub())twPlay(pick[x.id].id);else speak(pick[x.id].t)}draw()}
+      if(x.id===y.id&&x.a!==y.a){x.done=y.done=true;done++;open=[];if(done===pick.length){addCoins(3);sfx("win")}else sfx("ok");if(AUTO){if(twSub())twPlay(pick[x.id].id);else speak(pick[x.id].t)}draw()}
       else{lock=true;draw();setTimeout(()=>{x.open=y.open=false;open=[];lock=false;draw()},1100)}}
     else draw()};
 }
